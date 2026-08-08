@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: deng-finance-ai
+    runtime: python
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: python server.py
+    healthCheckPath: /api/health
+    envVars:
+      - key: EM_API_KEY
+        sync: false
+      - key: PYTHON_VERSION
+        value: "3.13"

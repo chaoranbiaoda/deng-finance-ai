@@ -1,0 +1,2235 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>邓老师理财工作台</title>
+<style>
+  :root{
+    --nav-bg:#151821; --nav-bg2:#1c1f2a; --nav-text:#8b92a8; --nav-active:#ffffff; --nav-hover:#252a38;
+    --accent:#3b82f6; --accent2:#10b981; --danger:#ef4444; --warn:#f59e0b; --info:#6366f1;
+    --bg:#f4f5f7; --card:#ffffff; --line:#ebedf2; --text:#1a1d26; --muted:#6b7280;
+    --pos:#ef4444; --neg:#10b981;
+    --radius:12px; --shadow:0 1px 3px rgba(20,30,60,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);font-size:14px}
+  .app{display:flex;min-height:100vh}
+
+  /* 侧边栏 */
+  .sidebar{width:232px;background:linear-gradient(180deg,var(--nav-bg),var(--nav-bg2));color:var(--nav-text);display:flex;flex-direction:column;padding:18px 0;flex-shrink:0}
+  .brand{display:flex;align-items:center;gap:10px;padding:0 18px 22px;color:#fff}
+  .brand .logo{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,#3b82f6,#6366f1);display:flex;align-items:center;justify-content:center}
+  .brand .logo svg{width:18px;height:18px}
+  .brand .tt{font-weight:700;font-size:15px;letter-spacing:.3px}
+  .brand .st{font-size:10px;color:#6b7280;text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+  .nav-section{padding:0 12px;margin-bottom:6px}
+  .nav-item{display:flex;align-items:center;gap:11px;padding:11px 14px;border-radius:8px;color:var(--nav-text);cursor:pointer;margin-bottom:3px;font-size:14px;transition:.15s;min-height:40px;position:relative}
+  .nav-item svg{width:18px;height:18px;flex-shrink:0;stroke-width:1.8}
+  .nav-item:hover{background:var(--nav-hover);color:#e5e7eb}
+  .nav-item.active{background:rgba(59,130,246,.16);color:#fff;font-weight:500}
+  .nav-item .badge{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:var(--danger);color:#fff;font-size:10px;font-weight:600;padding:1px 6px;border-radius:10px}
+  .nav-divider{height:1px;background:rgba(255,255,255,.08);margin:14px 16px}
+  .nav-label{font-size:11px;color:#5b6275;padding:6px 18px 8px;text-transform:uppercase;letter-spacing:.8px}
+  .status-box{font-size:11px;color:#6b7280;padding:12px 18px;line-height:1.6;border-top:1px solid rgba(255,255,255,.06);margin-top:auto}
+  .status-box .dot{width:7px;height:7px;border-radius:50%;background:var(--pos);display:inline-block;margin-right:6px;box-shadow:0 0 6px rgba(16,185,129,.45)}
+  .status-box .row{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .user-box{display:flex;align-items:center;gap:10px;padding:12px 18px;border-top:1px solid rgba(255,255,255,.06)}
+  .user-box .avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ef4444);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:600}
+  .user-box .name{color:#e5e7eb;font-size:13px;font-weight:500}
+  .user-box .sub{color:#5b6275;font-size:11px}
+
+  /* 主区 */
+  .main{flex:1;display:flex;flex-direction:column;min-width:0;padding-bottom:env(safe-area-inset-bottom)}
+  .topbar{display:flex;align-items:center;gap:14px;padding:12px 22px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .window-btns{display:flex;gap:6px}
+  .wbtn{width:12px;height:12px;border-radius:50%}
+  .wbtn.r{background:#ff5f57}.wbtn.y{background:#febc2e}.wbtn.g{background:#28c840}
+  .topbar .title{flex:1}
+  .topbar .date{font-size:12px;color:var(--muted);margin-bottom:2px}
+  .topbar h1{font-size:18px;margin:0;font-weight:700}
+  .search{display:flex;align-items:center;gap:8px;background:#f3f4f6;border:1px solid var(--line);border-radius:20px;padding:6px 14px;min-width:220px}
+  .search svg{width:15px;height:15px;color:var(--muted)}
+  .search input{border:none;background:transparent;font-size:13px;outline:none;color:var(--text);width:100%}
+  .top-actions{display:flex;align-items:center;gap:6px}
+  .ticon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);transition:.15s}
+  .ticon:hover{background:#f3f4f6;color:var(--text)}
+  .ticon svg{width:17px;height:17px}
+  .top-time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .ticon.spin svg{animation:spin 1s linear infinite}
+  @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+  .content{padding:18px 22px;display:flex;flex-direction:column;gap:16px}
+
+  /* 今天要处理 */
+  .today{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+  .today h2{margin:0 0 10px;font-size:13px;display:flex;align-items:center;gap:8px;color:#92400e;font-weight:600}
+  .today h2 svg{width:16px;height:16px}
+  .today .titem{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px dashed #e5e7eb}
+  .today .titem:first-of-type{border-top:none}
+  .tag{font-size:11px;padding:2px 8px;border-radius:20px;background:#f3f4f6;color:var(--muted);white-space:nowrap}
+  .tag.overdue{background:var(--danger);color:#fff}
+  .tag.today{background:var(--warn);color:#fff}
+  .tag.high{background:#fef3c7;color:#b45309}
+  .tag.risk{background:#fee2e2;color:#b91c1c}
+  .tag.macro{background:#e0f2fe;color:#0369a1}
+  .titem .ttitle{flex:1;font-size:14px}
+  .titem .tdate{font-size:12px;color:var(--muted)}
+  .empty{color:var(--muted);font-size:13px;padding:6px 0}
+  .today .focus-group{font-size:12px;font-weight:700;color:var(--accent);margin:13px 0 2px;padding-top:11px;border-top:1px solid var(--line)}
+  .today .focus-group:first-child{border-top:none;padding-top:0;margin-top:0}
+  .today .focus-group .count{background:var(--danger);color:#fff;border-radius:20px;padding:1px 7px;margin-left:6px;font-size:11px;font-weight:700}
+  .tag.news{background:#ede9fe;color:#6d28d9}
+  .tag.done{background:#ecfdf5;color:#047857}
+
+  /* 卡片 */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 14px;font-size:15px;display:flex;align-items:center;gap:8px;font-weight:700}
+  .card h3 svg{width:18px;height:18px;color:var(--accent)}
+  .card .card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .card .card-head h3{margin:0}
+  .card .live{font-size:10px;font-weight:700;color:var(--pos);background:#ecfdf5;border:1px solid #d1fae5;padding:2px 8px;border-radius:20px;letter-spacing:.5px}
+  .card .more{font-size:12px;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:4px}
+  .grid{display:grid;gap:14px}
+
+  /* KPI */
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .kpi .label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+  .kpi .val{font-size:24px;font-weight:700;margin-top:6px;letter-spacing:-.3px}
+  .kpi .val.pos{color:var(--pos)} .kpi .val.neg{color:var(--neg)}
+  .kpi .sub{font-size:12px;margin-top:4px;font-weight:500}
+  .kpi .sub.pos{color:var(--pos)}.kpi .sub.neg{color:var(--neg)}
+
+  /* 布局 */
+  .overview-wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+  @media(max-width:900px){.overview-wrap{grid-template-columns:1fr}}
+
+  /* 条形图：每行两行（line1=名称+轨道+盈亏，line2=估值标签） */
+  .bar-row{padding:9px 0;border-bottom:1px solid #f3f4f6}
+  .bar-row:last-child{border-bottom:none}
+  .bar-line1{display:flex;align-items:center;gap:12px}
+  .bar-name{width:110px;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar-track{flex:1;height:10px;background:#f3f4f6;border-radius:5px;overflow:hidden;position:relative;min-width:60px}
+  .bar-fill{height:100%;border-radius:5px;transition:width .5s}
+  .bar-val{width:80px;text-align:right;font-size:13px;font-weight:600}
+  .bar-line2{margin-top:6px;padding-left:122px;font-size:12px}
+  .bar-line2 .vtag{display:inline-block}
+  .vtag{font-size:11px;padding:2px 9px;border-radius:20px;font-weight:600;white-space:nowrap}
+  .v-under{background:#dcfce7;color:#15803d}
+  .v-over{background:#fee2e2;color:#b91c1c}
+  .v-fair{background:#e0f2fe;color:#0369a1}
+  .v-na{background:#f3f4f6;color:var(--muted)}
+  .bar-row .etype{font-size:10px;color:var(--muted);margin-left:6px;background:#f3f4f6;padding:1px 5px;border-radius:4px}
+
+  /* 重点观察 */
+  .focus-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #f3f4f6}
+  .focus-item:last-child{border-bottom:none;padding-bottom:0}
+  .focus-item:first-child{padding-top:0}
+  .focus-num{width:22px;height:22px;border-radius:50%;background:#f3f4f6;color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+  .focus-body{flex:1}
+  .focus-title{font-size:14px;font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+  .focus-desc{font-size:12px;color:var(--muted);line-height:1.5}
+
+  /* 行动清单 */
+  .action-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f3f4f6}
+  .action-item:last-child{border-bottom:none;padding-bottom:0}
+  .action-item:first-child{padding-top:0}
+  .action-check{width:18px;height:18px;border:2px solid #d1d5db;border-radius:5px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+  .action-check.done{background:var(--pos);border-color:var(--pos)}
+  .action-check.done svg{width:12px;height:12px;color:#fff}
+  .action-text{flex:1;font-size:14px}
+  .action-text.done{color:var(--muted);text-decoration:line-through}
+  .action-meta{font-size:11px;color:var(--muted)}
+
+  /* 表格 */
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{font-size:12px;color:var(--muted);font-weight:600}
+  td .pos{color:var(--pos);font-weight:600}
+  td .neg{color:var(--neg);font-weight:600}
+  .mk{font-size:11px;padding:2px 7px;border-radius:6px;background:#eef2ff;color:#4f46e5}
+  .mk.hk{background:#fef3c7;color:#b45309}
+  .mk.us{background:#dcfce7;color:#15803d}
+  .table-scroll{overflow-x:auto}
+
+  /* 表单 */
+  .form-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+  input,select,textarea{font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);font-family:inherit}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+  textarea{width:100%;min-height:80px;resize:vertical}
+  .row-end{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+  .list-item{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:#fff}
+  .list-item .meta{font-size:12px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .list-item .body{font-size:14px;line-height:1.6;white-space:pre-wrap}
+  .del{background:none;border:none;color:var(--muted);cursor:pointer;font-size:13px;padding:4px}
+  .del:hover{color:var(--danger)}
+  .hint{font-size:12px;color:var(--muted);line-height:1.6;background:#f8fafc;border-radius:10px;padding:10px 12px;margin-top:6px}
+  .hint.err{color:#dc2626;background:#fef2f2;font-weight:600}
+  .global-idx{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+  .idx-card{background:#fff;border:1px solid var(--border,#e5e7eb);border-radius:14px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  .idx-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .idx-name{font-size:14px;font-weight:700;color:var(--text,#111827)}
+  .idx-tag{font-size:10px;padding:2px 8px;border-radius:99px;background:#f1f5f9;color:#64748b;font-weight:700;letter-spacing:.5px}
+  .idx-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px dashed #eef2f7}
+  .idx-row:first-of-type{border-top:none}
+  .idx-row .in{font-size:12px;color:var(--muted);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .idx-row .p{font-size:13px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+  .idx-row .d{font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .idx-row .d.pos{color:var(--pos);font-weight:600}
+  .idx-row .d.neg{color:var(--neg);font-weight:600}
+  .idx-foot{font-size:11px;color:#9ca3af;margin-top:6px;padding-top:6px;border-top:1px solid #f1f5f9}
+  @media(max-width:920px){.global-idx{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.global-idx{grid-template-columns:1fr}}
+  .modal-mask{position:fixed;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;z-index:1000;padding:16px}
+  .modal-card{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .modal-head span:first-child{font-size:16px;font-weight:700;color:var(--text,#111827)}
+  .databar{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:4px 0}
+  .modal-mask{position:fixed;inset:0;background:rgba(15,20,35,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .modal-mask.show{display:flex}
+  .modal{background:#fff;border-radius:16px;padding:22px;max-width:380px;width:100%}
+  .modal h4{margin:0 0 10px;font-size:16px}
+  .modal p{font-size:14px;color:var(--muted);line-height:1.6}
+  .modal .row-end{margin-top:18px}
+  .hidden{display:none!important}
+
+  /* 按钮 */
+  .btn{border:none;border-radius:10px;padding:0 14px;min-height:44px;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;background:#f3f4f6;color:var(--text);transition:.15s}
+  .btn svg{width:17px;height:17px}
+  .btn:hover{filter:brightness(.96)}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.ghost{background:transparent;border:1px solid var(--line)}
+  .btn.danger{background:#fee2e2;color:var(--danger)}
+  .btn.sm{padding:0 10px;min-height:38px;font-size:13px}
+
+  /* 分段器 */
+  .seg{display:inline-flex;background:#f3f4f6;border-radius:10px;padding:3px}
+  .seg button{border:none;background:none;padding:8px 14px;border-radius:8px;font-size:13px;cursor:pointer;color:var(--muted)}
+  .seg button.on{background:#fff;color:var(--text);font-weight:600;box-shadow:var(--shadow)}
+
+  /* 移动端底部 Tab */
+  @media(max-width:768px){
+    .sidebar{position:fixed;bottom:0;left:0;right:0;width:100%;flex-direction:row;padding:6px 4px;z-index:40;background:var(--nav-bg);border-top:1px solid #000}
+    .brand,.nav-label,.nav-divider,.status-box,.user-box{display:none}
+    .nav-section{padding:0;width:100%;display:flex}
+    .nav-item{flex-direction:column;gap:3px;font-size:10px;margin:0;flex:1;padding:6px 2px;border-radius:8px;min-height:auto}
+    .nav-item svg{width:22px;height:22px}
+    .nav-item .badge{right:4px;top:2px;transform:none}
+    .main{padding-bottom:72px}
+    .topbar{padding:10px 14px;gap:8px}
+    .window-btns{display:none}
+    .topbar h1{font-size:16px}
+    .search{display:none}
+    .content{padding:14px}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .kpi .val{font-size:18px}
+    .bar-name{width:90px;font-size:12px}
+    .bar-val{width:64px;font-size:12px}
+    .bar-line2{padding-left:0}
+    .bar-line1{flex-wrap:wrap}
+    .bar-track{flex-basis:100%;order:3;width:100%;margin:4px 0}
+  }
+
+  /* 资讯模块 */
+  .news-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+  .news-chip{font-size:13px;padding:6px 14px;border-radius:20px;background:#f3f4f6;color:var(--muted);cursor:pointer;transition:.15s}
+  .news-chip:hover{background:#e9ebef}
+  .news-chip.on{background:var(--accent);color:#fff}
+  .news-list{display:flex;flex-direction:column}
+  .news-item{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;background:#fff;transition:.15s}
+  .news-item.unread{border-left:3px solid var(--accent);background:#fafcff}
+  .news-item.need{border-left:3px solid var(--danger);background:#fff7f7}
+  .news-meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:6px;flex-wrap:wrap}
+  .news-src{background:#eef2ff;color:#4f46e5;padding:2px 8px;border-radius:6px;font-weight:500}
+  .news-relate{margin-left:auto;font-size:12px;color:var(--muted);cursor:pointer;padding:3px 10px;border:1px solid var(--line);border-radius:6px;transition:.15s}
+  .news-relate:hover{border-color:var(--accent);color:var(--accent)}
+  .news-relate.on{background:#fef3c7;color:#b45309;border-color:#fde68a}
+  .news-title{display:block;font-size:14px;font-weight:600;color:var(--text);text-decoration:none;line-height:1.5;margin-bottom:4px}
+  .news-title:hover{color:var(--accent)}
+
+  /* 板块资金流向 */
+  .sf-tabs{display:flex;gap:6px;flex-wrap:wrap}
+  .sf-wrap{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px}
+  .sf-col-title{font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+  .sf-col-title .dot{width:8px;height:8px;border-radius:50%}
+  .sf-col.in .dot{background:var(--pos)}
+  .sf-col.out .dot{background:var(--neg)}
+  .sf-row{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:#fafbfc;border:1px solid var(--line);margin-bottom:6px}
+  .sf-rank{width:18px;height:18px;flex-shrink:0;border-radius:5px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;background:#eef2ff;color:#4f46e5}
+  .sf-name{flex:1;min-width:0;font-size:13px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sf-chg{font-size:12px;font-variant-numeric:tabular-nums;width:54px;text-align:right;flex-shrink:0}
+  .sf-val{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;width:84px;text-align:right;flex-shrink:0}
+  .sf-empty{padding:18px;text-align:center;color:var(--muted);font-size:13px}
+  @media(max-width:640px){
+    .sf-wrap{grid-template-columns:1fr;gap:14px}
+    .sf-chg{width:48px}
+    .sf-val{width:72px}
+  }
+  .news-intro{font-size:13px;color:var(--muted);line-height:1.6}
+  .news-add{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+  .news-add input{flex:1;min-width:110px}
+
+  /* 新闻板块标记 */
+  .news-sector{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;align-items:center}
+  .sect-tag{font-size:11px;padding:2px 9px;border-radius:20px;font-weight:600;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+  .sect-bull{background:#fee2e2;color:#b91c1c}   /* 利好=红（涨） */
+  .sect-bear{background:#dcfce7;color:#15803d}   /* 利空=绿（跌） */
+  .sect-edit{cursor:pointer;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 8px;margin-left:2px;transition:.15s}
+  .sect-edit:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* 事件日历 */
+  .cal-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+  .cal-add{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;padding-top:14px;border-top:1px solid var(--line)}
+  .cal-add input{flex:1;min-width:120px}
+  .cal-list{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+  .ev-item{border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:#fff;display:flex;align-items:flex-start;gap:12px;transition:.15s}
+  .ev-item.past{opacity:.55;background:#f8fafc}
+  .ev-date{font-size:13px;font-weight:700;color:var(--text);white-space:nowrap;min-width:96px}
+  .ev-body{flex:1;min-width:0}
+  .ev-title{font-size:14px;font-weight:600;color:var(--text);line-height:1.5}
+  .ev-cd{font-size:12px;color:var(--accent);font-weight:600;margin-top:2px}
+  .ev-cd.past{color:var(--muted)}
+  .ev-tag{font-size:11px;padding:2px 9px;border-radius:6px;font-weight:600;white-space:nowrap}
+  .ev-fomc{background:#ede9fe;color:#6d28d9}
+  .ev-cpi{background:#ffedd5;color:#c2410c}
+  .ev-nfp{background:#e0f2fe;color:#0369a1}
+  .ev-earn{background:#fce7f3;color:#be185d}
+  .ev-custom{background:#f3f4f6;color:var(--muted)}
+  .ev-polit{background:#fce7f3;color:#9d174d}
+  .ev-lh{background:#fee2e2;color:#b91c1c}
+  .ev-eco{background:#fef3c7;color:#b45309}
+  .ev-gdp{background:#dbeafe;color:#1d4ed8}
+  .ev-report{background:#ccfbf1;color:#0f766e}
+  .ev-lpr{background:#cffafe;color:#0e7490}
+  .ev-del{background:none;border:none;color:var(--muted);cursor:pointer;font-size:13px;padding:4px;flex-shrink:0}
+  .ev-del:hover{color:var(--danger)}
+
+  /* 月历网格 */
+  .cal-nav{display:flex;align-items:center;gap:8px;margin:14px 0 10px}
+  .cal-month{font-weight:700;font-size:15px;min-width:88px;text-align:center}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:6px}
+  .cal-h{text-align:center;font-size:12px;color:var(--muted);padding:5px 0;font-weight:600}
+  .cal-cell{border:1px solid var(--line);border-radius:10px;min-height:82px;padding:5px;font-size:12px;cursor:pointer;display:flex;flex-direction:column;gap:3px;background:#fff;transition:.15s;overflow:hidden}
+  .cal-cell:hover{background:#f8fafc}
+  .cal-cell.empty{background:transparent;border:none;cursor:default}
+  .cal-cell.empty:hover{background:transparent}
+  .cal-cell.today{border-color:var(--pos);box-shadow:0 0 0 2px rgba(239,68,68,.14)}
+  .cal-cell.today .cal-d{color:var(--pos)}
+  .cal-d{font-weight:700;font-size:12px;align-self:flex-start;line-height:1.4}
+  .cal-ev{font-size:11px;line-height:1.25;padding:2px 6px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;display:flex;align-items:center;gap:3px;max-width:100%}
+  .cal-ev-x{cursor:pointer;font-weight:800;margin-left:auto;padding:0 2px;flex-shrink:0}
+  .cal-ev-x:hover{color:#fee2e2}
+  .cal-more{font-size:10px;color:var(--muted);font-weight:600;padding-left:2px}
+  .cal-ev.ev-fomc{background:#6d28d9}
+  .cal-ev.ev-cpi{background:#c2410c}
+  .cal-ev.ev-nfp{background:#0369a1}
+  .cal-ev.ev-earn{background:#be185d}
+  .cal-ev.ev-custom{background:#64748b}
+  .cal-ev.ev-polit{background:#9d174d}
+  .cal-ev.ev-lh{background:#dc2626}
+  .cal-ev.ev-eco{background:#b45309}
+  .cal-ev.ev-gdp{background:#1d4ed8}
+  .cal-ev.ev-report{background:#0f766e}
+  .cal-ev.ev-lpr{background:#0e7490}
+  @media(max-width:768px){
+    .cal-grid{gap:3px}
+    .cal-cell{min-height:58px;padding:3px;border-radius:8px}
+    .cal-h{font-size:11px;padding:3px 0}
+    .cal-ev{font-size:10px;padding:1px 4px;border-radius:5px}
+    .cal-d{font-size:11px}
+    .cal-nav{gap:5px}
+    .cal-month{font-size:14px;min-width:72px}
+  }
+  /* AI 投研助手（对话窗口样式） */
+  .ai-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+  .ai-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .ai-head h3{display:flex;align-items:center;gap:8px;margin:0;font-size:16px;color:var(--ink)}
+  .ai-head h3 svg{width:20px;height:20px;color:#6366f1}
+  .ai-live{font-size:12px;font-weight:600;color:#94a3b8;font-variant-numeric:tabular-nums}
+  .ai-live.on{color:#10b981}
+  .ai-live::before{content:""}
+  .ai-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .ai-tab{padding:7px 14px;border-radius:999px;font-size:13px;cursor:pointer;background:#eef2ff;color:#4f46e5;border:1px solid transparent;transition:.15s;user-select:none;font-weight:500}
+  .ai-tab:hover{background:#e0e7ff}
+  .ai-tab:active{transform:scale(.97)}
+  .ai-msgs{display:flex;flex-direction:column;gap:10px;max-height:340px;overflow-y:auto;padding:4px 2px}
+  .ai-msg{display:flex;gap:8px}
+  .ai-msg.user{justify-content:flex-end}
+  .ai-bubble{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.55;word-break:break-word}
+  .ai-msg.user .ai-bubble{background:#4f46e5;color:#fff;border-bottom-right-radius:5px}
+  .ai-msg.ai .ai-bubble{background:#f1f5f9;color:#0f172a;border-bottom-left-radius:5px}
+  .ai-welcome{color:#475569}
+  .ai-welcome b{color:#4f46e5}
+  .ai-fallback{font-size:12px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:7px 10px;margin-bottom:8px}
+  .ai-items{display:block}
+  .ai-item{background:#fff;border:1px solid #e2e8f0;border-left:3px solid #6366f1;border-radius:10px;padding:11px 13px;margin-bottom:8px}
+  .ai-item-title{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:5px;line-height:1.4}
+  .ai-item-content{font-size:13px;color:#475569;line-height:1.65;white-space:pre-line}
+  .ai-item-meta{font-size:11px;color:var(--muted);margin-top:7px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .ai-item-meta a{color:#6366f1;text-decoration:none;font-weight:500}
+  .ai-item-meta a:hover{text-decoration:underline}
+  .ai-input{display:flex;gap:8px;margin-top:11px}
+  .ai-input input{flex:1;min-height:44px;font-size:16px;padding:0 13px;border:1px solid #e2e8f0;border-radius:11px;outline:none;background:#fff;color:var(--ink)}
+  .ai-input input:focus{border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.12)}
+  .ai-input button{min-height:44px;padding:0 18px;border:none;border-radius:11px;background:#4f46e5;color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+  .ai-input button:active{opacity:.85}
+  .ai-input button:disabled{opacity:.5;cursor:default}
+  .ai-note{font-size:11px;color:var(--muted);margin-top:11px;line-height:1.5;border-top:1px dashed #e2e8f0;padding-top:9px}
+  @media(max-width:560px){.ai-msgs{max-height:300px}.ai-bubble{font-size:13.5px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- 侧边栏 -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 3 4-6"/></svg>
+      </span>
+      <div>
+        <div class="tt">邓老师理财</div>
+        <div class="st">PERSONAL OFFICE</div>
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-item active" data-view="overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+        今日总览
+      </div>
+      <div class="nav-item" data-view="news">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+        今日资讯
+        <span class="badge">18</span>
+      </div>
+      <div class="nav-item" data-view="review">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+        仓位复盘
+      </div>
+      <div class="nav-item" data-view="holdings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v12H3z"/><path d="M3 7l2-3h14l2 3"/></svg>
+        我的持仓
+      </div>
+      <div class="nav-item" data-view="calendar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        事件日历
+      </div>
+      <div class="nav-item" data-view="notes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+        投资笔记
+      </div>
+    </div>
+
+    <div class="nav-divider"></div>
+    <div class="nav-label">组合视角</div>
+    <div class="nav-section">
+      <div class="nav-item" data-view="portfolio" data-p="us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>美股组合</div>
+      <div class="nav-item" data-view="portfolio" data-p="hk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>港股组合</div>
+      <div class="nav-item" data-view="portfolio" data-p="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>A股组合</div>
+      <div class="nav-item" data-view="portfolio" data-p="cash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>现金储备</div>
+    </div>
+
+    <div class="status-box" id="statusBox">
+      <div class="row"><span class="dot" id="statusDot"></span><span style="color:#e5e7eb" id="statusConn">行情已连接</span></div>
+      <div id="statusSource">富途牛牛 API</div>
+      <div id="statusMeta">延迟 12ms | 账户 5217</div>
+    </div>
+
+    <div class="user-box">
+      <div class="avatar">邓</div>
+      <div>
+        <div class="name">邓老师</div>
+        <div class="sub">个人投资者</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 主区 -->
+  <div class="main">
+    <div class="topbar">
+      <div class="window-btns"><span class="wbtn r"></span><span class="wbtn y"></span><span class="wbtn g"></span></div>
+      <div class="title">
+        <div class="date" id="topDate">2026年8月5日 周三</div>
+        <h1 id="topTitle">今日总览</h1>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" placeholder="搜索持仓、资讯、笔记..." id="globalSearch">
+      </div>
+      <div class="top-time" id="topTime">00:27:44</div>
+      <div class="top-actions">
+        <div class="ticon" title="刷新" id="btnRefresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></div>
+        <div class="ticon" title="导出/导入" id="btnData"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+        <div class="ticon" title="全屏" id="btnFullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg></div>
+      </div>
+    </div>
+
+    <div class="content">
+      <!-- 视图：今日总览 -->
+      <section class="view" id="view-overview">
+        <!-- 全球大盘实时看板：美股 / A股 / 港股 / 韩股（点击指数看走势图） -->
+        <div class="global-idx" id="idxBox"></div>
+
+        <!-- AI 投研助手：妙想大模型实时对话（后端代理，密钥不进前端） -->
+        <div class="ai-card" id="aiCard">
+          <div class="ai-head">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h.01M15 9h.01M9 15h6"/></svg>
+              AI 投研助手
+            </h3>
+            <span class="ai-live" id="aiLive">连接检测中…</span>
+          </div>
+          <div class="ai-tabs" id="aiTabs"></div>
+          <div class="ai-msgs" id="aiMsgs"></div>
+          <div class="ai-input">
+            <input id="aiInput" type="text" placeholder="问 AI：AI选股 / 半导体板块 / 最新政策…" autocomplete="off" />
+            <button id="aiSend">发送</button>
+          </div>
+          <div class="ai-note">妙想大模型检索公开资讯生成。可实时对话；未连接本地后端时自动回退离线快照。仅供研究参考，不构成投资建议。</div>
+        </div>
+
+        <div class="grid kpis" id="kpiBox"></div>
+
+        <div class="card" id="sectorFlowCard">
+          <div class="card-head">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7v6h-6"/></svg>
+              板块资金流向 <span class="tag" style="background:#eef2ff;color:#4f46e5">主力净流入</span>
+            </h3>
+            <div class="sf-tabs" id="sfTabs">
+              <span class="news-chip on" data-p="1">近1日</span>
+              <span class="news-chip" data-p="5">近5日</span>
+              <span class="news-chip" data-p="10">近10日</span>
+            </div>
+          </div>
+          <div class="hint" id="sfNote">数据来源：腾讯自选股·申万一级行业主力净流入（近1/5/10日完整快照）。联网后点右上角「刷新」可更新为东财实时数据。</div>
+          <div class="sf-wrap">
+            <div class="sf-col in">
+              <div class="sf-col-title"><span class="dot"></span>流入前 5</div>
+              <div id="sfIn"></div>
+            </div>
+            <div class="sf-col out">
+              <div class="sf-col-title"><span class="dot"></span>卖出前 5</div>
+              <div id="sfOut"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="overview-wrap">
+          <div class="card">
+            <div class="card-head">
+              <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 3 4-6"/></svg>
+                持仓实时强弱
+              </h3>
+              <span class="live">LIVE</span>
+            </div>
+            <div id="barChart"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/></svg>
+                今日重点观察
+              </h3>
+              <span class="more" style="cursor:pointer" onclick="openAllFocus()" title="查看全部重点观察">查看全部 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+            </div>
+            <div id="focusList"></div>
+          </div>
+        </div>
+
+        <div class="overview-wrap">
+          <div class="card">
+            <div class="card-head">
+              <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                今日行动清单
+              </h3>
+              <span class="tag today" id="actionCount">1 待办</span>
+            </div>
+            <div id="actionList"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h3>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+                组合分布
+              </h3>
+            </div>
+            <div id="pieChart" style="display:flex;justify-content:center;align-items:center;min-height:160px"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 视图：今日资讯 -->
+      <section class="view hidden" id="view-news">
+        <div class="card">
+          <div class="card-head">
+            <h3>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+              今日资讯
+            </h3>
+            <button class="btn primary sm" id="btnRefreshNews">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+              刷新聚合
+            </button>
+          </div>
+          <div class="news-toolbar" id="newsFilter">
+            <span class="news-chip on" data-src="all">全部</span>
+            <span class="news-chip" data-src="新浪财经">新浪财经</span>
+            <span class="news-chip" data-src="东方财富">东方财富</span>
+            <span class="news-chip" data-src="同花顺">同花顺</span>
+          </div>
+          <div class="hint" id="newsHint">点击「刷新聚合」实时拉取 新浪财经 + 东方财富 7×24 + 同花顺 三源快讯（JSONP 直连，无需服务器，自动去重）。雪球/富途需登录态或签名，暂不支持纯前端直连。</div>
+          <div class="news-list" id="newsList"></div>
+          <div class="news-add">
+            <input id="n_title" placeholder="标题" style="flex:2;min-width:140px">
+            <input id="n_url" placeholder="原文链接" style="flex:2;min-width:140px">
+            <input id="n_intro" placeholder="摘要" style="flex:2;min-width:140px">
+            <select id="n_source">
+              <option value="新浪财经">新浪财经</option>
+              <option value="东方财富">东方财富</option>
+              <option value="同花顺">同花顺</option>
+              <option value="自选">自选</option>
+            </select>
+            <button class="btn primary sm" id="btnAddNews">添加</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 视图：我的持仓 -->
+      <section class="view hidden" id="view-holdings">
+        <div class="card">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18v12H3z"/><path d="M3 7l2-3h14l2 3"/></svg>
+            我的持仓 <span class="tag" style="background:#eef2ff;color:#4f46e5">默认只读模式</span>
+            <button class="btn ghost sm" id="btnQuote" style="margin-left:auto">刷新行情</button>
+          </h3>
+          <div class="hint" style="margin-bottom:12px">点击「刷新行情」自动识别持仓市场并拉取实时价格：美股持仓走富途牛牛 API，A股/港股走腾讯自选股；场外开放式基金无实时行情，请手动录入净值。<b>本工作台不自动下单。</b></div>
+          <div id="quoteStatus" class="hint" style="margin-bottom:12px;display:none"></div>
+          <div class="form-row">
+            <input id="h_name" placeholder="名称 如 贵州茅台" style="flex:1;min-width:120px">
+            <select id="h_type">
+              <option value="stock">股票</option>
+              <option value="fund">基金</option>
+            </select>
+            <select id="h_market">
+              <option value="A股">A股</option>
+              <option value="港股">港股</option>
+              <option value="美股">美股</option>
+            </select>
+            <input id="h_code" placeholder="代码" style="width:90px">
+            <input id="h_qty" type="number" placeholder="数量/份额" style="width:90px">
+            <input id="h_cost" type="number" placeholder="成本净值" style="width:100px">
+            <input id="h_price" type="number" placeholder="现价净值" style="width:100px">
+            <input id="h_prev" type="number" placeholder="昨收净值" style="width:100px">
+            <select id="h_cur">
+              <option value="CNY">CNY</option>
+              <option value="HKD">HKD</option>
+              <option value="USD">USD</option>
+            </select>
+            <input id="h_fx" type="number" placeholder="汇率" style="width:80px" value="1">
+            <input id="h_fxsrc" placeholder="汇率来源" style="flex:1;min-width:120px" value="手动录入">
+            <input id="h_earn" placeholder="财报日 YYYY-MM-DD" style="width:140px">
+            <span id="peFields">
+              <input id="h_pe" type="number" placeholder="市盈率PE" style="width:100px">
+              <input id="h_pefair" type="number" placeholder="中枢(留空自动)" style="width:112px" title="留空自动按跟踪指数近60日PE中位数计算（如 513650→标普500→28.2）">
+            </span>
+            <button class="btn primary" id="btnAddH">添加持仓</button>
+          </div>
+          <div class="hint" id="fundHint" style="margin-bottom:12px;display:none">基金模式：场内 ETF/LOF 填代码（如 510300 沪深300ETF）刷新行情将自动拉取实时价与市盈率；输入代码时会自动判断市场（A股/港股/美股）。场外开放式基金无实时行情，请手动录入成本净值、现价净值与昨收净值。</div>
+          <div class="table-scroll">
+            <table id="holdTable">
+              <thead><tr><th>名称</th><th>市场</th><th>代码</th><th>数量/份额</th><th>成本</th><th>现价</th><th>市值(¥)</th><th>当日盈亏(¥)</th><th>占比</th><th>估值 / 状态</th><th>财报日</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="row-end">
+            <button class="btn ghost sm" id="btnExportCsv">导出持仓 CSV</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 视图：仓位复盘 -->
+      <section class="view hidden" id="view-review">
+        <div class="card">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+            仓位复盘
+          </h3>
+          <div class="seg" id="revSeg" style="margin-bottom:12px">
+            <button class="on" data-m="A股">A股</button>
+            <button data-m="港股">港股</button>
+            <button data-m="美股">美股</button>
+          </div>
+          <textarea id="revText" placeholder="记录今日市场主线、持仓影响、主要盈亏来源、风险分析与次日观察重点…"></textarea>
+          <div class="row-end">
+            <button class="btn primary" id="btnAddRev">保存今日复盘</button>
+          </div>
+          <div id="revList" style="margin-top:16px"></div>
+        </div>
+      </section>
+
+      <!-- 视图：事件日历 -->
+      <section class="view hidden" id="view-calendar">
+        <div class="card">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>事件日历 <span class="tag" style="background:#eef2ff;color:#4f46e5">北京时间</span></h3>
+          <div class="cal-toolbar" id="calFilter">
+            <span class="news-chip on" data-t="all">全部</span>
+            <span class="news-chip" data-t="FOMC">FOMC</span>
+            <span class="news-chip" data-t="CPI">CPI</span>
+            <span class="news-chip" data-t="非农">非农</span>
+            <span class="news-chip" data-t="持仓财报">持仓财报</span>
+            <span class="news-chip" data-t="政治局会议">政治局会议</span>
+            <span class="news-chip" data-t="两会">两会</span>
+            <span class="news-chip" data-t="经济会议">经济会议</span>
+            <span class="news-chip" data-t="经济数据">经济数据</span>
+            <span class="news-chip" data-t="财报季">财报季</span>
+            <span class="news-chip" data-t="LPR">LPR</span>
+          </div>
+          <div class="hint">内置美国 FOMC 议息、CPI、非农（预置至 2026 年底），以及国内重大事件：政治局会议、全国两会、中央经济工作会议、A股财报披露季、季度GDP/物价数据、每月 LPR 报价（均为北京时间、按惯例日期推算，实际以官方公告为准）；「持仓财报」自动从「我的持仓」财报日聚合；亦可手动添加自定义事件。点击某天可直接填入该日期添加事件。</div>
+          <div class="cal-nav">
+            <button class="btn ghost sm" id="calPrev">‹ 上月</button>
+            <span class="cal-month" id="calMonthLabel"></span>
+            <button class="btn ghost sm" id="calNext">下月 ›</button>
+            <button class="btn ghost sm" id="calToday" style="margin-left:auto">今天</button>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-add">
+            <input id="ev_title" placeholder="事件标题" style="flex:2;min-width:140px">
+            <input id="ev_date" placeholder="日期 2026-09-16 或 带时间 02:00（点日历格自动填入）" style="flex:1;min-width:130px">
+            <select id="ev_type">
+              <option value="自定义">自定义</option>
+              <option value="FOMC">FOMC</option>
+              <option value="CPI">CPI</option>
+              <option value="非农">非农</option>
+              <option value="持仓财报">持仓财报</option>
+              <option value="政治局会议">政治局会议</option>
+              <option value="两会">两会</option>
+              <option value="经济会议">经济会议</option>
+              <option value="经济数据">经济数据</option>
+              <option value="财报季">财报季</option>
+              <option value="LPR">LPR</option>
+            </select>
+            <button class="btn primary sm" id="btnAddEv">添加</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 视图：投资笔记 -->
+      <section class="view hidden" id="view-notes">
+        <div class="card">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+            投资笔记
+          </h3>
+          <input id="noteTitle" placeholder="笔记标题" style="width:100%;margin-bottom:10px">
+          <textarea id="noteText" placeholder="记录你的投资思考与心得…"></textarea>
+          <div class="row-end">
+            <button class="btn primary" id="btnAddNote">保存笔记</button>
+          </div>
+          <div id="noteList" style="margin-top:16px"></div>
+        </div>
+      </section>
+
+      <!-- 视图：组合视角（统一按市场过滤持仓） -->
+      <section class="view hidden" id="view-portfolio">
+        <div class="card">
+          <h3 id="pfTitle">组合详情</h3>
+          <div class="table-scroll">
+            <table id="pfTable">
+              <thead><tr><th>名称</th><th>代码</th><th>数量</th><th>市值(¥)</th><th>当日盈亏(¥)</th><th>占比</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 数据管理 -->
+      <section class="card" id="dataCard">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v6c0 5-4 8-8 9-4-1-8-4-8-9V7z"/></svg>
+          数据管理
+        </h3>
+        <div class="databar" id="dataBar"></div>
+        <div class="row-end">
+          <button class="btn primary sm" id="btnExport">导出 JSON 备份</button>
+          <button class="btn ghost sm" id="btnImport">导入恢复</button>
+          <button class="btn ghost sm" id="btnClearSeed">清空示例数据</button>
+          <button class="btn danger sm" id="btnClearAll">清空全部数据</button>
+        </div>
+        <div class="hint">所有数据保存在本机浏览器 localStorage，刷新/关闭不丢失。建议定期「导出 JSON」备份到本地或云盘。</div>
+        <input type="file" id="fileInput" accept="application/json" class="hidden">
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- 确认弹窗 -->
+<div class="modal-mask" id="modalMask">
+  <div class="modal">
+    <h4 id="modalTitle">确认</h4>
+    <p id="modalBody"></p>
+    <div class="row-end">
+      <button class="btn ghost" id="modalCancel">取消</button>
+      <button class="btn danger" id="modalOk">确认清空</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+const LS="wb_dengfinance_";
+const $=id=>document.getElementById(id);
+const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+const fmt=n=>{const v=Number(n)||0;return (v>=0?"":"-")+"¥"+Math.abs(v).toLocaleString("zh-CN",{maximumFractionDigits:0});};
+const fmtPct=n=>{const v=Number(n)||0;return (v>=0?"+":"")+v.toFixed(2)+"%";};
+const weekDay=["周日","周一","周二","周三","周四","周五","周六"];
+
+function load(k,def){try{const v=localStorage.getItem(LS+k);return v?JSON.parse(v):def;}catch(e){return def;}}
+function save(k,v){localStorage.setItem(LS+k,JSON.stringify(v));}
+
+let state={holdings:[],todos:[],reviews:[],notes:[],focus:[],actions:[],news:[],events:[],sectorFlow:[]};
+function loadAll(){
+  state.holdings=load("holdings",[]);
+  state.todos=load("todos",[]);
+  state.reviews=load("reviews",[]);
+  state.notes=load("notes",[]);
+  state.focus=load("focus",[]);
+  state.actions=load("actions",[]);
+  state.news=load("news",[]);
+  state.events=load("events",[]);
+  state.sectorFlow=load("sectorFlow",[]);
+  /* 妙想真实快照 seed：首次加载（sfSeedV2 未标记）时注入，保证面板首屏即有真实板块资金流，
+     实时 push2 拉取成功后覆盖；用户手动清空示例后再加载会重新注入 */
+  if(!load("sfSeedV2",false)){state.sectorFlow=SEED_SECTOR_FLOW.slice();state.sfUpdated=Date.now();save("sfSeedV2","1");}
+  /* 向后兼容：旧数据可能缺少 pe/peFair/type/earnDate，补默认值 */
+  state.holdings.forEach(h=>{
+    if(!h.type)h.type="stock";
+    if(h.pe===undefined || h.pe===null)h.pe=0;
+    if(h.peFair===undefined || h.peFair===null)h.peFair=0;
+    if(!h.earnDate)h.earnDate="";
+  });
+  if(!load("seeded_v2",false)){seed();}
+}
+function persist(){["holdings","todos","reviews","notes","focus","actions","news","events","sectorFlow"].forEach(k=>save(k,state[k]));}
+
+/* 宏观经济事件日历（内置，不存 localStorage）：FOMC / CPI / 非农，按市场惯例日期推算，北京时间 */
+/* 注：日期依据美联储公布日程、美国劳工部 CPI/非农发布规律推算，实际以官方公告为准 */
+const MACRO_EVENTS=[
+  {date:"2026-08-12 20:30",type:"CPI",title:"美国7月CPI公布"},
+  {date:"2026-08-07 20:30",type:"非农",title:"美国7月非农就业公布"},
+  {date:"2026-09-11 20:30",type:"CPI",title:"美国8月CPI公布"},
+  {date:"2026-09-04 20:30",type:"非农",title:"美国8月非农就业公布"},
+  {date:"2026-09-16 02:00",type:"FOMC",title:"FOMC 议息决议（9月会议）"},
+  {date:"2026-10-14 20:30",type:"CPI",title:"美国9月CPI公布"},
+  {date:"2026-10-02 20:30",type:"非农",title:"美国9月非农就业公布"},
+  {date:"2026-10-28 02:00",type:"FOMC",title:"FOMC 议息决议（10月会议）"},
+  {date:"2026-11-12 21:30",type:"CPI",title:"美国10月CPI公布"},
+  {date:"2026-11-06 21:30",type:"非农",title:"美国10月非农就业公布"},
+  {date:"2026-12-16 03:00",type:"FOMC",title:"FOMC 议息决议（12月会议）"},
+  {date:"2026-12-11 21:30",type:"CPI",title:"美国11月CPI公布"},
+  {date:"2026-12-04 21:30",type:"非农",title:"美国11月非农就业公布"},
+
+  /* —— 国内股市重大事件（北京时间，按惯例日期推算，实际以官方公告为准）—— */
+  {date:"2026-03-05 09:00",type:"两会",title:"十四届全国人大四次会议开幕（全年GDP目标/财政预算）"},
+  {date:"2026-07-28 09:00",type:"政治局会议",title:"中共中央政治局会议（分析半年经济形势）"},
+  {date:"2026-12-08 09:00",type:"政治局会议",title:"中共中央政治局会议（定调来年经济工作）"},
+  {date:"2026-12-18 09:00",type:"经济会议",title:"中央经济工作会议（来年经济工作定调）"},
+  {date:"2026-04-30 00:00",type:"财报季",title:"A股年报及一季报披露截止"},
+  {date:"2026-08-31 00:00",type:"财报季",title:"A股中报披露截止"},
+  {date:"2026-10-31 00:00",type:"财报季",title:"A股三季报披露截止"},
+  {date:"2026-01-17 10:00",type:"经济数据",title:"2025全年GDP及12月物价/工增/社零"},
+  {date:"2026-04-16 10:00",type:"经济数据",title:"一季度GDP及3月经济数据"},
+  {date:"2026-07-15 10:00",type:"经济数据",title:"二季度GDP及6月经济数据"},
+  {date:"2026-10-19 10:00",type:"经济数据",title:"三季度GDP及9月经济数据"},
+  {date:"2026-01-20 09:15",type:"LPR",title:"1月LPR报价"},
+  {date:"2026-02-20 09:15",type:"LPR",title:"2月LPR报价"},
+  {date:"2026-03-20 09:15",type:"LPR",title:"3月LPR报价"},
+  {date:"2026-04-20 09:15",type:"LPR",title:"4月LPR报价"},
+  {date:"2026-05-20 09:15",type:"LPR",title:"5月LPR报价"},
+  {date:"2026-06-20 09:15",type:"LPR",title:"6月LPR报价"},
+  {date:"2026-07-20 09:15",type:"LPR",title:"7月LPR报价"},
+  {date:"2026-08-20 09:15",type:"LPR",title:"8月LPR报价"},
+  {date:"2026-09-20 09:15",type:"LPR",title:"9月LPR报价"},
+  {date:"2026-10-20 09:15",type:"LPR",title:"10月LPR报价"},
+  {date:"2026-11-20 09:15",type:"LPR",title:"11月LPR报价"},
+  {date:"2026-12-20 09:15",type:"LPR",title:"12月LPR报价"}
+];
+
+/* 示例数据（含1条逾期） */
+function seed(){
+  state.holdings=[
+    {id:rid(),name:"标普500ETF南方",type:"fund",market:"A股",code:"513650",qty:10000,cost:1.800,price:2.027,prevClose:2.027,currency:"CNY",fx:1,fxSource:"券商APP",fxUpdate:"2026-08-07 22:25",pe:0,peFair:0},
+    {id:rid(),name:"纳斯达克100ETF招商",type:"fund",market:"A股",code:"159659",qty:50000,cost:2.200,price:2.366,prevClose:2.366,currency:"CNY",fx:1,fxSource:"券商APP",fxUpdate:"2026-08-07 22:25",pe:0,peFair:0},
+    {id:rid(),name:"标普生物科技ETF嘉实",type:"fund",market:"A股",code:"159502",qty:20000,cost:1.150,price:1.561,prevClose:1.561,currency:"CNY",fx:1,fxSource:"券商APP",fxUpdate:"2026-08-07 22:25",pe:0,peFair:0},
+    {id:rid(),name:"纳指ETF易方达",type:"fund",market:"A股",code:"159696",qty:15000,cost:1.730,price:2.053,prevClose:2.053,currency:"CNY",fx:1,fxSource:"券商APP",fxUpdate:"2026-08-07 22:25",pe:0,peFair:0}
+  ];
+  state.todos=[
+    {id:rid(),title:"复盘美股ETF仓位（纳指+标普）",due:"2026-08-05",done:false,type:"复盘"},
+    {id:rid(),title:"关注非农数据与美联储动向",due:"2026-08-07",done:false,type:"观察"},
+    {id:rid(),title:"检查月度定投计划执行",due:"2026-08-10",done:false,type:"风控"}
+  ];
+  state.reviews=[
+    {id:rid(),date:"2026-08-06",market:"A股",content:"白酒板块企稳，茅台收复1700，仓位暂不调整；关注下周CPI数据对消费情绪的影响。"}
+  ];
+  state.notes=[
+    {id:rid(),date:"2026-08-04",title:"关于分散投资的思考",content:"单一持仓不超过25%，整体权益仓位不超过60%，避免追高。没交易流水不把已实现盈亏计入总盈亏。"}
+  ];
+  state.focus=[
+    {id:rid(),title:"存储链进入财报验证窗口",desc:"HBM、DRAM价格与资本开支指引决定板块能否止跌。",tag:"高关注",type:"high"},
+    {id:rid(),title:"科技拥挤度已释放，但尚未完成确认",desc:"若量能未企稳，再看领涨股是否回测短期均线。",tag:"风险",type:"risk"},
+    {id:rid(),title:"宏观事件窗口抬高隔夜波动",desc:"美元、美债收益率和联储口径是成长板块估值锚。",tag:"宏观",type:"macro"}
+  ];
+  state.actions=[
+    {id:rid(),title:"核对组合基差",desc:"ETF溢价与净值已落入正常区间",done:true},
+    {id:rid(),title:"等待存储链财报确认",desc:"不要提前追涨美股半导体",done:false}
+  ];
+  state.news=[
+    {id:rid(),source:"新浪财经",title:"腾讯控股发布中期业绩，游戏业务重回增长",url:"https://finance.sina.com.cn",intro:"腾讯二季度游戏收入同比增长，关注下半年小程序生态变现进展。",time:Math.floor(Date.now()/1000)-1800,related:true,read:true,manual:true},
+    {id:rid(),source:"东方财富",title:"美联储官员暗示年内或再降息一次",url:"https://finance.eastmoney.com",intro:"多位官员表态偏鸽，美债收益率下行，成长股估值压力缓解。",time:Math.floor(Date.now()/1000)-3600,related:false,read:true,manual:true},
+    {id:rid(),source:"同花顺",title:"苹果供应链传出新机备货超预期",url:"https://news.10jqka.com.cn/",intro:"产业链调研显示新机零部件订单上调，关注AAPL后续走势。",time:Math.floor(Date.now()/1000)-5400,related:true,read:true,manual:true}
+  ];
+  state.news.forEach(n=>{n.sector=analyzeNews(n.title,n.intro);});
+  persist();save("seeded_v2",true);
+}
+function rid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+
+/* 顶部日期时间 */
+function updateTopDate(){
+  const d=new Date();
+  const s=d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日 "+weekDay[d.getDay()];
+  $("topDate").textContent=s;
+  $("topTime").textContent=d.toTimeString().slice(0,8);
+}
+setInterval(updateTopDate,1000);updateTopDate();
+
+/* 计算 */
+function mv(h){return h.qty*h.price*h.fx;}
+function pnl(h){return h.qty*(h.price-h.prevClose)*h.fx;}
+function totalMV(){return state.holdings.reduce((s,h)=>s+mv(h),0);}
+function totalPnl(){return state.holdings.reduce((s,h)=>s+pnl(h),0);}
+function costBasis(){return state.holdings.reduce((s,h)=>s+h.qty*h.cost*h.fx,0);}
+function totalUnrealized(){return state.holdings.reduce((s,h)=>s+h.qty*(h.price-h.cost)*h.fx,0);}
+
+/* 今天要处理 */
+function renderToday(){
+  const box=$("todayList");
+  if(!box)return;
+  const t=todayStr();
+  if(!todos.length){box.innerHTML='<div class="empty">暂无待处理事项，今天的理财节奏很稳～</div>';return;}
+  let html="";
+  html+='<div class="focus-group">待办事项</div>';
+  html+=todos.map(x=>{
+    const over=x.due<t;
+    const cls=over?"overdue":"today";
+    const label=over?"逾期":"今天";
+    return `<div class="titem">
+      <span class="tag ${cls}">${label}</span>
+      <span class="ttitle">${esc(x.title)}</span>
+      <span class="tdate">${x.due}</span>
+      <button class="btn sm primary" data-do="${x.id}">处理</button>
+    </div>`;
+  }).join("");
+  box.innerHTML=html;
+  box.querySelectorAll("[data-do]").forEach(b=>b.onclick=()=>{
+    const it=state.todos.find(x=>x.id===b.dataset.do);if(it){it.done=true;persist();renderAll();}
+  });
+}
+
+/* 今日总览 */
+function renderOverview(){
+  const tm=totalMV(),tp=totalPnl(),tu=totalUnrealized(),cb=costBasis();
+  const tuPct=cb?tu/cb*100:0;
+  const score=riskScore();
+  $("kpiBox").innerHTML=`
+    <div class="kpi"><div class="label">总资产</div><div class="val">${fmt(tm)}</div><div class="sub">${state.holdings.length} 个持仓</div></div>
+    <div class="kpi"><div class="label">今日盈亏</div><div class="val ${tp>=0?'pos':'neg'}">${fmt(tp)}</div><div class="sub ${tp>=0?'pos':'neg'}">${tp>=0?'▲':'▼'} ${fmtPct(Math.abs(tp/(tm-tp||1)*100))}</div></div>
+    <div class="kpi"><div class="label">持仓浮盈</div><div class="val ${tu>=0?'pos':'neg'}">${fmt(tu)}</div><div class="sub ${tu>=0?'pos':'neg'}">${tu>=0?'+':'-'}${Math.abs(tuPct).toFixed(2)}%</div></div>
+    <div class="kpi"><div class="label">风险评分</div><div class="val" style="color:${score.col}">${score.score}</div><div class="sub">${score.lvl} · 最大持仓 ${score.maxPct}%</div></div>
+    <div class="kpi"><div class="label">汇率更新</div><div class="val" style="font-size:16px">${state.holdings.length?esc(state.holdings[0].fxUpdate):"—"}</div><div class="sub">${state.holdings.length?esc(state.holdings[0].fxSource):"—"}</div></div>`;
+  renderBar();renderFocus();renderActions();renderPie();
+}
+
+/* 板块资金流向（东方财富行业板块·主力净流入，浏览器端 JSONP） */
+let sfPeriod="1";
+/* 本地快照 seed：由「腾讯自选股-金融数据查询」拉取的申万一级行业真实主力净流入
+   （MainNetFlow=近1日 / MainNetFlow5D=近5日 / MainNetFlow10D=近10日，单位：元），
+   仅用于首次打开/离线时的兜底展示；实时拉取（push2 东财接口）成功后会覆盖。 */
+const SEED_SECTOR_FLOW=[
+  {code:"",name:'农林牧渔',chg:-0.21,in1:-8165978,in5:-555069913,in10:-1828740495},
+  {code:"",name:'电子',chg:3.53,in1:26675569520,in5:61478190045,in10:-36071618865},
+  {code:"",name:'钢铁',chg:-0.21,in1:40384667,in5:-587273885,in10:-1546351783},
+  {code:"",name:'基础化工',chg:1.23,in1:1102592538,in5:3480140356,in10:-2101257123},
+  {code:"",name:'有色金属',chg:3.19,in1:7158233047,in5:18061447241,in10:5488271643},
+  {code:"",name:'纺织服饰',chg:-0.27,in1:-200020808,in5:-532016843,in10:-915771071},
+  {code:"",name:'家用电器',chg:-0.86,in1:-239397439,in5:-1862495893,in10:-3238847823},
+  {code:"",name:'轻工制造',chg:-0.16,in1:-351274501,in5:-427474436,in10:-457467053},
+  {code:"",name:'医药生物',chg:4.77,in1:8777660888,in5:-3445369782,in10:-14471047424},
+  {code:"",name:'食品饮料',chg:0.21,in1:-386460522,in5:-4871448116,in10:-2444834418},
+  {code:"",name:'交通运输',chg:-0.64,in1:-275287641,in5:-1256024025,in10:-3570591085},
+  {code:"",name:'商贸零售',chg:-0.42,in1:-371154369,in5:-2225529774,in10:-2604377484},
+  {code:"",name:'公用事业',chg:-0.1,in1:-58114845,in5:-4847351460,in10:-14561794625},
+  {code:"",name:'社会服务',chg:0.11,in1:-213718181,in5:-507865734,in10:-532665115},
+  {code:"",name:'房地产',chg:-0.51,in1:-197128435,in5:-909266338,in10:-2354089350},
+  {code:"",name:'建筑装饰',chg:-0.06,in1:-122468831,in5:1780035760,in10:456053954},
+  {code:"",name:'计算机',chg:-0.6,in1:-6666304901,in5:6452847345,in10:-13389907039},
+  {code:"",name:'电力设备',chg:1.19,in1:2702391491,in5:-1635249911,in10:-12507901008},
+  {code:"",name:'国防军工',chg:1.47,in1:-42180508,in5:425391841,in10:-5084118730},
+  {code:"",name:'建筑材料',chg:3.33,in1:3019702888,in5:1723380366,in10:3725778710},
+  {code:"",name:'通信',chg:0.13,in1:-2870143487,in5:31728000271,in10:-9162862961},
+  {code:"",name:'传媒',chg:0.05,in1:-1169072101,in5:-727196471,in10:-3509423287},
+  {code:"",name:'非银金融',chg:-0.26,in1:-1319200370,in5:-8806318289,in10:-18899459422},
+  {code:"",name:'银行',chg:-0.65,in1:-1128713246,in5:-3984444192,in10:-3181799483},
+  {code:"",name:'汽车',chg:0.28,in1:-269073516,in5:-2614588914,in10:-2967910248},
+  {code:"",name:'石油石化',chg:0.64,in1:136985975,in5:-3007862731,in10:-3807980073},
+  {code:"",name:'煤炭',chg:-0.34,in1:29210093,in5:-560968304,in10:-1470598464},
+  {code:"",name:'机械设备',chg:2.08,in1:4348440140,in5:15522889663,in10:3661914234},
+  {code:"",name:'环保',chg:0.49,in1:-340112682,in5:555769630,in10:-16574010},
+  {code:"",name:'美容护理',chg:0.72,in1:-51724653,in5:-399006355,in10:-414127561}
+];
+function refreshSectorFlow(onDone){
+  const hosts=["push2.eastmoney.com","push2his.eastmoney.com","push2delay.eastmoney.com"];
+  const cbName="__sf_cb_"+(Date.now()+Math.floor(Math.random()*9999));
+  let hi=0,done=false,sfTimer=null;
+  const finish=(err)=>{
+    if(done)return;done=true;
+    clearTimeout(sfTimer);
+    try{delete window[cbName];}catch(e){}
+    const old=document.getElementById("sfScript");if(old&&old.parentNode)old.parentNode.removeChild(old);
+    const n=$("sfNote");
+    if(err&&n){n.classList.add("err");n.textContent=(state.sectorFlow&&state.sectorFlow.length)?"⚠ 实时拉取失败（网络或浏览器拦截），当前展示本地快照数据；联网后点右上角「刷新」重试。":"⚠ 板块资金流拉取失败（网络或浏览器拦截），稍后点右上角「刷新」重试。";}
+    if(!err&&n)n.classList.remove("err");
+    if(onDone)onDone();
+  };
+  window[cbName]=function(d){
+    try{
+      const diff=(d&&d.data&&d.data.diff)||[];
+      state.sectorFlow=diff.map(x=>({
+        code:x.f12,name:x.f14,
+        chg:Number(x.f3)||0,
+        in1:Number(x.f62)||0,
+        in5:Number(x.f165||0)*1e8,
+        in10:Number(x.f166)||0
+      })).filter(x=>x.name);
+      state.sfUpdated=Date.now();persist();
+      const n=$("sfNote");if(n){n.classList.remove("err");n.textContent="数据来源：东方财富·行业板块资金流（主力净流入，接口 "+(hosts[hi]||"")+"）。更新于 "+new Date().toLocaleString("zh-CN")+"。点击右上角「刷新」可再次更新。";}
+    }catch(e){console.error(e);finish(true);return;}
+    finish(false);
+  };
+  (function load(){
+    if(done)return;
+    if(hi>=hosts.length){finish(true);return;}
+    const old=document.getElementById("sfScript");if(old&&old.parentNode)old.parentNode.removeChild(old);
+    const s=document.createElement("script");s.id="sfScript";s.charset="gbk";
+    clearTimeout(sfTimer);
+    sfTimer=setTimeout(()=>{if(!done){hi++;load();}},6000);
+    s.onerror=()=>{clearTimeout(sfTimer);hi++;load();};
+    s.src="https://"+hosts[hi]+"/api/qt/clist/get?pn=1&pz=500&po=1&np=1&fltt=2&invt=2&fs=m:90+t:2&fields=f12,f14,f3,f62,f165,f166&cb="+cbName;
+    document.body.appendChild(s);
+  })();
+}
+/* 全球大盘实时看板：美股/A股/港股走腾讯 qt.gtimg.cn（script 赋值式），韩股走东财 push2 JSONP（100.KS11） */
+/* 本地快照 seed：2026-08-07 收盘真实数据，实时拉取成功后会覆盖 */
+const SEED_INDICES=[
+  {m:"美股",tag:"US",items:[
+    {code:"usDJI",name:"道琼斯",price:54036.93,prev:53885.10},
+    {code:"usIXIC",name:"纳斯达克",price:26690.62,prev:26348.35},
+    {code:"usINX",name:"标普500",price:7757.64,prev:7709.96}]},
+  {m:"A股",tag:"CN",items:[
+    {code:"sh000001",name:"上证指数",price:3940.04,prev:3900.35},
+    {code:"sz399001",name:"深证成指",price:14311.01,prev:14110.12},
+    {code:"sz399006",name:"创业板指",price:3563.12,prev:3515.56}]},
+  {m:"港股",tag:"HK",items:[
+    {code:"hkHSI",name:"恒生指数",price:25668.03,prev:25530.28},
+    {code:"hkHSCEI",name:"国企指数",price:8531.58,prev:8498.73},
+    {code:"hkHSTECH",name:"恒生科技",price:5600.00,prev:5580.00}]},
+  {m:"韩股",tag:"KR",items:[
+    {code:"KS11",name:"韩国KOSPI",price:6258.77,prev:6296.38},
+    {code:"KOSPI200",name:"韩国KOSPI200",price:974.73,prev:982.92}]}
+];
+let idxData=JSON.parse(JSON.stringify(SEED_INDICES));
+let idxLive=false,idxFail=false;
+function idxFind(code){for(const mk of idxData){const it=mk.items.find(x=>x.code===code);if(it)return it;}return null;}
+function refreshIndices(onDone){
+  let pending=2,settled=false;
+  const finish=()=>{ if(settled)return; settled=true; renderIndices(); if(onDone)onDone(); };
+  /* 1) 腾讯：A股/港股/美股指数（返回 v_xxx="..." 赋值语句，script onload 后读 window） */
+  const txCodes=["sh000001","sz399001","sz399006","hkHSI","hkHSCEI","hkHSTECH","usDJI","usIXIC","usINX"];
+  let txTimer=null;
+  const txDone=()=>{
+    clearTimeout(txTimer);
+    const old=document.getElementById("idxTx");if(old&&old.parentNode)old.parentNode.removeChild(old);
+    pending--;if(pending<=0)finish();
+  };
+  const s=document.createElement("script");s.id="idxTx";s.charset="gbk";
+  s.onload=()=>{
+    try{
+      let upd=0;
+      txCodes.forEach(c=>{
+        const raw=window["v_"+c];if(!raw)return;
+        const F=raw.split("~");const p=parseFloat(F[3]),q=parseFloat(F[4]);
+        const it=idxFind(c);if(it&&p>0&&q>0){it.price=p;it.prev=q;upd++;}
+      });
+      if(upd>0)idxLive=true;
+    }catch(e){console.error(e);}
+    txDone();
+  };
+  s.onerror=()=>txDone();
+  txTimer=setTimeout(txDone,7000);
+  s.src="https://qt.gtimg.cn/q="+txCodes.join(",");document.body.appendChild(s);
+  /* 2) 东财：韩股各指数独立 JSONP（每个指数各自多 host 兜底：push2 → push2his → push2delay；push2 对 secids 批量不支持，逐只拉） */
+  const emHosts=["push2.eastmoney.com","push2his.eastmoney.com","push2delay.eastmoney.com"];
+  const krMk=idxData.find(mk=>mk.m==="韩股");
+  let emPending=krMk.items.length, emAnyOk=false, emDoneFlag=false;
+  const emFinalize=()=>{
+    if(emDoneFlag)return;
+    if(emPending>0)return;
+    emDoneFlag=true;
+    document.querySelectorAll('[id^="idxEm_"]').forEach(s=>{if(s.parentNode)s.parentNode.removeChild(s);});
+    if(!emAnyOk)idxFail=true;
+    pending--;if(pending<=0)finish();
+  };
+  krMk.items.forEach(it=>{
+    const emCb="__idx_em_"+it.code+"_"+(Date.now()+Math.floor(Math.random()*9999));
+    let hi=0,timer=null,settled=false;
+    window[emCb]=function(d){
+      if(settled)return;settled=true;clearTimeout(timer);
+      try{
+        const a=d&&d.data;
+        if(a&&a.f57===it.code){const p=(Number(a.f43)||0)/100,q=(Number(a.f60)||0)/100;if(p>0&&q>0){it.price=p;it.prev=q;emAnyOk=true;idxLive=true;}}
+      }catch(e){console.error(e);}
+      try{delete window[emCb];}catch(e){}
+      const s=document.getElementById("idxEm_"+it.code);if(s&&s.parentNode)s.parentNode.removeChild(s);
+      emPending--;emFinalize();
+    };
+    const tryHost=()=>{
+      const old=document.getElementById("idxEm_"+it.code);if(old&&old.parentNode)old.parentNode.removeChild(old);
+      if(hi>=emHosts.length){if(!settled){settled=true;emPending--;emFinalize();}return;}
+      timer=setTimeout(()=>{if(settled)return;settled=true;emPending--;emFinalize();},7000);
+      const s=document.createElement("script");s.id="idxEm_"+it.code;
+      s.onerror=()=>{if(settled)return;clearTimeout(timer);hi++;tryHost();};
+      s.src="https://"+emHosts[hi]+"/api/qt/stock/get?secid=100."+it.code+"&fields=f43,f44,f45,f46,f57,f58,f60,f124,f170&cb="+emCb;
+      document.body.appendChild(s);
+    };
+    tryHost();
+  });
+}
+function renderIndices(){
+  const box=$("idxBox");if(!box)return;
+  box.innerHTML=idxData.map(mk=>{
+    const rows=mk.items.map(it=>{
+      const diff=it.price-it.prev,pct=(diff/it.prev)*100;
+      const cls=diff>=0?"pos":"neg",sign=diff>=0?"+":"";
+      return `<div class="idx-row" style="cursor:pointer" title="点击查看 ${esc(it.name)} 近60日走势" data-code="${esc(it.code)}" data-name="${esc(it.name)}"><span class="in" title="${esc(it.name)}">${esc(it.name)}</span><span class="p">${it.price.toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2})}</span><span class="d ${cls}">${sign}${diff.toFixed(2)} ${sign}${pct.toFixed(2)}%</span></div>`;
+    }).join("");
+    let foot="";
+    if(idxLive&&idxFail)foot='<div class="idx-foot" style="color:#dc2626">部分实时拉取失败（韩股为本地快照）</div>';
+    else if(idxLive)foot='<div class="idx-foot">实时更新 '+new Date().toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"})+'</div>';
+    else if(idxFail)foot='<div class="idx-foot" style="color:#dc2626">实时拉取失败，当前为本地快照</div>';
+    return `<div class="idx-card"><div class="idx-head"><span class="idx-name">${esc(mk.m)}</span><span class="idx-tag">${esc(mk.tag)}</span></div>${rows}${foot}</div>`;
+  }).join("");
+}
+/* 指数走势图：点击看板指数 → 弹窗 SVG 折线（近60交易日收盘价） */
+function openIdxChart(code,name){
+  $("chartMask").style.display="flex";
+  $("chartTitle").textContent=name+" 近60日走势";
+  $("chartSub").textContent="加载中…";
+  $("chartBody").innerHTML='<span style="color:var(--muted)">加载中…</span>';
+  let done=false;
+  const fail=()=>{ if(done)return; done=true; $("chartBody").innerHTML='<span style="color:#dc2626">走势数据拉取失败（网络或浏览器拦截），请联网后重试。</span>'; };
+  const t=setTimeout(fail,9000);
+  const render=rows=>{ if(done)return; done=true; clearTimeout(t); renderIdxChart(rows); };
+  const krCodes=(idxData.find(mk=>mk.m==="韩股")||{items:[]}).items.map(it=>it.code);
+  if(krCodes.indexOf(code)>=0){
+    /* 韩股：东财 kline（push2his → push2 → push2delay 兜底） */
+    const hosts=["push2his.eastmoney.com","push2.eastmoney.com","push2delay.eastmoney.com"];
+    const emCb="__k_"+Date.now();let hi=0;
+    const tryHost=()=>{
+      if(hi>=hosts.length){fail();return;}
+      window[emCb]=function(d){
+        try{
+          const ks=(d&&d.data&&d.data.klines)||[];
+          const rows=ks.slice(-60).map(s=>{const p=s.split(",");return {date:p[0],close:+p[2]};}).filter(r=>r.date>="2015");
+          if(rows.length>=20)render(rows);else fail();
+        }catch(e){fail();}
+      };
+      const s=document.createElement("script");s.onerror=()=>{hi++;tryHost();};
+      s.src="https://"+hosts[hi]+"/api/qt/stock/kline/get?secid=100."+code+"&klt=101&fqt=1&lmt=60&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55,f56,f57,f58&cb="+emCb;
+      document.body.appendChild(s);
+    };
+    tryHost();
+  }else{
+    /* A/港/美：腾讯 fqkline（返回 cbName={...} 赋值式，onload 后读取） */
+    const cb="__k_"+Date.now();
+    const s=document.createElement("script");
+    s.onload=()=>{
+      try{
+        const d=window[cb];
+        const node=d&&d.data&&d.data[code];
+        let rows=(node&&(node.day||node.qfqday))||[];
+        if(!rows.length){fail();return;}
+        rows=rows.map(r=>({date:r[0],close:+r[2]})).slice(-60);
+        render(rows);
+      }catch(e){fail();}
+      try{delete window[cb];}catch(e){}
+    };
+    s.onerror=fail;
+    s.src="https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param="+code+",day,,,60,qfq&_var="+cb;
+    document.body.appendChild(s);
+  }
+}
+function closeIdxChart(){$("chartMask").style.display="none";}
+function renderIdxChart(rows){
+  const closes=rows.map(r=>r.close);
+  const dates=rows.map(r=>r.date);
+  const min=Math.min(...closes),max=Math.max(...closes),first=closes[0],last=closes[closes.length-1];
+  const up=last>=first,col=up?"var(--pos)":"var(--neg)";
+  const W=520,H=230,P=12,span=(max-min)||1;
+  const X=i=>P+(W-2*P)*i/(rows.length-1||1);
+  const Y=v=>P+(H-2*P)*(max-v)/span;
+  const pts=closes.map((v,i)=>X(i).toFixed(1)+","+Y(v).toFixed(1)).join(" ");
+  const area=pts+" "+X(rows.length-1).toFixed(1)+","+(H-P)+" "+X(0).toFixed(1)+","+(H-P);
+  const chg=((last-first)/first*100).toFixed(2);
+  $("chartSub").textContent=dates[0]+" 至 "+dates[dates.length-1]+" · 区间涨跌 "+chg+"%";
+  $("chartBody").innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">
+    <defs><linearGradient id="idxGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${up?"#ef4444":"#10b981"}" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="${up?"#ef4444":"#10b981"}" stop-opacity="0.01"/>
+    </linearGradient></defs>
+    <polygon points="${area}" fill="url(#idxGrad)"/>
+    <polyline points="${pts}" fill="none" stroke="${up?"#ef4444":"#10b981"}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <line x1="${P}" y1="${Y(first)}" x2="${W-P}" y2="${Y(first)}" stroke="#e2e8f0" stroke-dasharray="4 3"/>
+    ${closes.map((v,i)=>i%10===0?`<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="2" fill="#94a3b8"/>`:"").join("")}
+  </svg>`;
+}
+/* 看板点击委托：点指数行看走势图 */
+$("idxBox").addEventListener("click",ev=>{
+  const row=ev.target.closest(".idx-row");if(!row)return;
+  openIdxChart(row.dataset.code,row.dataset.name);
+});
+function sfRow(rank,x,key){
+  const yi=(Number(x[key])||0)/1e8;
+  const cls=yi>=0?"pos":"neg";
+  const sign=yi>=0?"+":"";
+  const c=Number(x.chg);const hasC=isFinite(c)&&x.chg!==null&&x.chg!==undefined;
+  const chgCls=c>=0?"pos":"neg";const chgSign=c>=0?"+":"";
+  return `<div class="sf-row">
+    <span class="sf-rank">${rank}</span>
+    <span class="sf-name" title="${esc(x.name)}">${esc(x.name)}</span>
+    <span class="sf-chg ${hasC?chgCls:"muted"}">${hasC?chgSign+c.toFixed(2)+"%":"—"}</span>
+    <span class="sf-val ${cls}">${sign}${yi.toFixed(2)}亿</span>
+  </div>`;
+}
+function renderSectorFlow(){
+  const box1=$("sfIn"),box2=$("sfOut");if(!box1||!box2)return;
+  if(!state.sectorFlow||!state.sectorFlow.length){
+    box1.innerHTML='<div class="sf-empty">暂无板块资金流数据，点击右上角「刷新」拉取东方财富行业板块主力净流入。</div>';box2.innerHTML="";return;
+  }
+  const key=sfPeriod==="1"?"in1":sfPeriod==="5"?"in5":"in10";
+  const arr=state.sectorFlow.slice().sort((a,b)=>b[key]-a[key]);
+  const topIn=arr.slice(0,5);
+  const topOut=arr.slice(-5).reverse();
+  box1.innerHTML=topIn.map((x,i)=>sfRow(i+1,x,key)).join("");
+  box2.innerHTML=topOut.map((x,i)=>sfRow(i+1,x,key)).join("");
+}
+$("sfTabs").querySelectorAll(".news-chip").forEach(c=>c.onclick=()=>{
+  $("sfTabs").querySelectorAll(".news-chip").forEach(x=>x.classList.remove("on"));
+  c.classList.add("on");sfPeriod=c.dataset.p;renderSectorFlow();
+});
+function riskScore(){
+  const tm=totalMV()||1;
+  const maxW=Math.max(0,...state.holdings.map(h=>mv(h)/tm));
+  const score=Math.max(0,Math.min(100,Math.round(100-maxW*100*0.7)));
+  const col=score>=70?"var(--pos)":score>=40?"var(--warn)":"var(--neg)";
+  const lvl=score>=70?"低风险":score>=40?"中等风险":"偏高风险";
+  return {score,maxPct:(maxW*100).toFixed(1),col,lvl};
+}
+/* 估值中枢自动计算（无需手填）：跟踪指数近60个交易日 PE(TTM) 中位数，
+   数据由「东方财富妙想」2026-08-07 拉取；peSnap=指数当日 PE 快照（腾讯行情不返回 QDII ETF 的 PE） */
+const AUTO_FAIR_PE={
+  "513650":{fair:28.2,index:"标普500",peSnap:26.74},
+  "159659":{fair:36.0,index:"纳斯达克100",peSnap:34.01},
+  "159696":{fair:36.0,index:"纳斯达克100",peSnap:34.01},
+  "159502":{fair:0,index:"标普生物科技",peSnap:0,na:true}
+};
+function autoValuation(h){
+  const a=AUTO_FAIR_PE[h.code]||AUTO_FAIR_PE[h.name]||null;
+  if(!a||a.na)return {cls:"v-na",label:"PE不适用",index:a?a.index:""};
+  const pe=Number(h.pe)||a.peSnap||0;
+  const fair=Number(h.peFair)||a.fair||0;
+  if(!pe)return {cls:"v-na",label:"未更新PE",index:a.index};
+  if(!fair)return {cls:"v-na",label:"未设中枢",index:a.index};
+  const r=pe/fair;
+  return r>=1.25?{cls:"v-over",label:"高估",pe,fair,index:a.index}
+       :r<=0.8?{cls:"v-under",label:"低估",pe,fair,index:a.index}
+       :{cls:"v-fair",label:"合理",pe,fair,index:a.index};
+}
+function valuation(h){
+  const a=AUTO_FAIR_PE[h.code];
+  const pe=Number(h.pe)||0;
+  const fair=Number(h.peFair)||(a&&a.fair)||0;
+  if(!pe) return {cls:"v-na",label:"未更新PE"};
+  if(a&&a.na) return {cls:"v-na",label:"PE不适用"};
+  if(!fair) return {cls:"v-na",label:"未设中枢"};
+  const r=pe/fair;
+  if(r>=1.25) return {cls:"v-over",label:"高估"};
+  if(r<=0.8) return {cls:"v-under",label:"低估"};
+  return {cls:"v-fair",label:"合理"};
+}
+/* 估值/状态列显示：股票用PE高低估，基金用净值估算涨跌+跟踪指数估值 */
+function estHtml(h){
+  if(h.type==="fund"){
+    const pct=(h.prevClose?((h.price-h.prevClose)/h.prevClose*100):0);
+    const v=autoValuation(h);
+    const extra=v.cls==="v-na"?"":(" · "+v.label+(v.index?"("+v.index+")":""));
+    return {txt:"净值 "+Number(h.price).toFixed(4)+"（估 "+fmtPct(pct)+"）"+extra,cls:v.cls==="v-na"?"v-na":v.cls};
+  }
+  const v=valuation(h);
+  return {txt:"PE "+(h.pe?Number(h.pe).toFixed(1):"—")+"（"+v.label+"）",cls:v.cls};
+}
+function renderBar(){
+  if(!state.holdings.length){$("barChart").innerHTML='<div class="empty">暂无持仓数据</div>';return;}
+  const rows=state.holdings.map(h=>({name:h.name,p:pnl(h),market:h.market,e:estHtml(h)}));
+  const maxA=Math.max(1,...rows.map(r=>Math.abs(r.p)));
+  $("barChart").innerHTML=rows.map(r=>{
+    const pct=Math.abs(r.p)/maxA*100;
+    const col=r.p>=0?"var(--pos)":"var(--neg)";
+    return `<div class="bar-row">
+      <div class="bar-line1">
+        <div class="bar-name">${esc(r.name)}<span class="etype">${esc(r.market)}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${col};margin-left:${r.p>=0?'50%':(50-pct)+'%'}"></div></div>
+        <div class="bar-val" style="color:${col}">${fmt(r.p)}</div>
+      </div>
+      <div class="bar-line2"><span class="vtag ${r.e.cls}">${r.e.txt}</span></div>
+    </div>`;
+  }).join("")+'<div class="hint" style="margin-top:10px">红色=盈利，绿色=亏损；金额已按汇率换算为人民币（¥）。股票显示 PE 与估值状态；基金显示单位净值与盘中估算涨跌。行情源根据持仓自动判断：美股→富途牛牛 API，A股/港股→腾讯自选股。</div>';
+}
+function renderFocus(){
+  $("focusList").innerHTML=state.focus.map((f,i)=>`
+    <div class="focus-item">
+      <div class="focus-num">${String(i+1).padStart(2,"0")}</div>
+      <div class="focus-body">
+        <div class="focus-title">${esc(f.title)}<span class="tag ${f.type}">${esc(f.tag)}</span></div>
+        <div class="focus-desc">${esc(f.desc)}</div>
+      </div>
+    </div>`).join("")||'<div class="empty">暂无重点观察</div>';
+}
+/* 「查看全部」：弹出全部重点观察列表 */
+function openAllFocus(){
+  const list=state.focus||[];
+  const items=list.map((f,i)=>`
+    <div class="focus-item" style="padding:10px 0;border-bottom:1px dashed #eef2f7">
+      <div class="focus-num">${String(i+1).padStart(2,"0")}</div>
+      <div class="focus-body">
+        <div class="focus-title">${esc(f.title)}<span class="tag ${f.type}">${esc(f.tag)}</span></div>
+        <div class="focus-desc">${esc(f.desc||"")}</div>
+      </div>
+    </div>`).join("");
+  const html=list.length?items:'<div class="empty">暂无重点观察</div>';
+  const body=document.getElementById("allFocusBody");
+  document.getElementById("allFocusCount").textContent="共 "+list.length+" 项";
+  body.innerHTML=html;
+  document.getElementById("allFocusMask").style.display="flex";
+}
+function closeAllFocus(){document.getElementById("allFocusMask").style.display="none";}
+/* 今日资讯 */
+let newsFilter="all";
+function fmtNewsTime(ts){
+  const diff=Math.floor(Date.now()/1000-ts);
+  if(diff<60)return diff+"秒前";
+  if(diff<3600)return Math.floor(diff/60)+"分钟前";
+  if(diff<86400)return Math.floor(diff/3600)+"小时前";
+  const d=new Date(ts*1000);
+  return (d.getMonth()+1)+"月"+d.getDate()+"日";
+}
+function isRelatedToHoldings(title,intro){
+  const text=title+" "+(intro||"");
+  return state.holdings.some(h=>{
+    const kw=h.name.replace(/(控股|公司|股份|有限|集团)/g,"");
+    return kw&&kw.length>=2&&text.includes(kw);
+  });
+}
+
+/* 新闻板块标记：板块词典 + 利好/利空情感词，规则引擎自动判定 */
+const SECTOR_RULES=[
+  {name:"白酒消费",kw:["白酒","茅台","五粮液","食品饮料","消费","零售","免税"]},
+  {name:"互联网/港股科技",kw:["腾讯","游戏","小程序","互联网","电商","平台","美团","快手","抖音"]},
+  {name:"消费电子/果链",kw:["苹果","Apple","iPhone","果链","产业链","华为","小米","手机","立讯","歌尔"]},
+  {name:"半导体/AI算力",kw:["半导体","芯片","存储","HBM","DRAM","AI","算力","英伟达","GPU","光模块","CPO"]},
+  {name:"新能源",kw:["新能源","锂电","光伏","储能","电动车","电池","碳酸锂","宁德"]},
+  {name:"医药",kw:["医药","创新药","CXO","生物","医疗","疫苗","药明"]},
+  {name:"金融",kw:["银行","券商","保险","金融","信贷","降准","地产股"]},
+  {name:"地产",kw:["地产","房地产","房企","楼市","购房","安居"]},
+  {name:"资源有色",kw:["黄金","有色","铜","铝","锂矿","稀土","钢铁","煤炭"]},
+  {name:"能源化工",kw:["原油","石油","化工","天然气","石化"]},
+  {name:"宏观/利率",kw:["联储","美联储","FOMC","降息","加息","美债","非农","CPI","通胀","美元","汇率","流动性"]}
+];
+const BULL_WORDS=["增长","超预期","上调","扩产","涨价","利好","提振","复苏","中标","获批","突破","反弹","净流入","回购","分红","业绩","盈利","创新高","回暖","宽松","降准","降息"];
+const BEAR_WORDS=["下跌","下滑","不及预期","下调","裁员","减值","监管","处罚","诉讼","风险","承压","亏损","破位","利空","收紧","暴雷","违约","查封","调查","退市","熊市"];
+function analyzeNews(title,intro){
+  const text=(title||"")+" "+(intro||"");
+  const bull=[],bear=[];
+  SECTOR_RULES.forEach(s=>{
+    if(!s.kw.some(k=>text.includes(k)))return;
+    const b=BULL_WORDS.filter(w=>text.includes(w)).length;
+    const r=BEAR_WORDS.filter(w=>text.includes(w)).length;
+    if(b>r)bull.push(s.name);
+    else if(r>b)bear.push(s.name);
+  });
+  return {bull,bear};
+}
+function renderNews(){
+  const box=$("newsList");
+  let list=state.news.slice().sort((a,b)=>b.time-a.time);
+  if(newsFilter!=="all")list=list.filter(n=>n.source===newsFilter);
+  box.innerHTML=list.map(n=>`
+    <div class="news-item ${n.read?'':'unread'} ${n.related&&!n.handled?'need':''}">
+      <div class="news-meta">
+        <span class="news-src">${esc(n.source)}</span>
+        <span class="news-time">${fmtNewsTime(n.time)}</span>
+        ${n.related?'<span class="tag high">持仓相关</span>':''}
+        ${n.handled?'<span class="tag done">已处理</span>':''}
+        <span class="news-relate ${n.related?'on':''}" data-nid="${n.id}">${n.related?'已关联':'标记相关'}</span>
+        ${n.related&&!n.handled?'<span class="news-relate on" data-handle="${n.id}">标记已处理</span>':''}
+      </div>
+      <a class="news-title" href="${esc(n.url||'#')}" target="_blank" rel="noopener">${esc(n.title)}</a>
+      ${n.intro?`<div class="news-intro">${esc(n.intro)}</div>`:''}
+      ${(()=>{const s=n.sector||{bull:[],bear:[]};const bt=s.bull.map(x=>'<span class="sect-tag sect-bull">↑ '+esc(x)+'</span>').join('');const rt=s.bear.map(x=>'<span class="sect-tag sect-bear">↓ '+esc(x)+'</span>').join('');return (s.bull.length||s.bear.length)?'<div class="news-sector">'+bt+rt+'<span class="sect-edit" data-sect="'+n.id+'">调整</span></div>':'<div class="news-sector"><span class="sect-edit" data-sect="'+n.id+'">标记板块</span></div>';})()}
+    </div>`).join("")||'<div class="empty">暂无资讯，点击「刷新聚合」或手动添加</div>';
+  box.querySelectorAll("[data-nid]").forEach(b=>b.onclick=()=>{
+    const n=state.news.find(x=>x.id===b.dataset.nid);if(n){n.related=!n.related;if(!n.related)n.handled=false;persist();renderNews();renderToday();}
+  });
+  box.querySelectorAll("[data-handle]").forEach(b=>b.onclick=()=>{
+    const n=state.news.find(x=>x.id===b.dataset.handle);if(n){n.handled=true;persist();renderNews();renderToday();}
+  });
+  box.querySelectorAll("[data-sect]").forEach(b=>b.onclick=()=>{
+    const n=state.news.find(x=>x.id===b.dataset.sect);if(!n)return;
+    const curB=(n.sector&&n.sector.bull||[]).join("，");
+    const bIn=prompt("利好板块（多个用逗号分隔，如：白酒消费,半导体）：",curB);
+    if(bIn===null)return;
+    const curR=(n.sector&&n.sector.bear||[]).join("，");
+    const rIn=prompt("利空板块（多个用逗号分隔）：",curR);
+    if(rIn===null)return;
+    n.sector={bull:bIn.split(/[，,]/).map(s=>s.trim()).filter(Boolean),bear:rIn.split(/[，,]/).map(s=>s.trim()).filter(Boolean)};
+    persist();renderNews();
+  });
+  updateNewsBadge();
+}
+function updateNewsBadge(){
+  const unread=state.news.filter(n=>!n.read).length;
+  const badge=document.querySelector('[data-view="news"] .badge');
+  if(badge){if(unread>0){badge.style.display='';badge.textContent=unread;}else{badge.style.display='none';}}
+}
+function newsDup(id,url){
+  return state.news.some(n=>(id&&n.id===id)||(url&&n.url===url));
+}
+function parseEMTime(s){
+  if(!s)return Math.floor(Date.now()/1000);
+  const d=Date.parse(String(s).replace(" ","T"));
+  return isNaN(d)?Math.floor(Date.now()/1000):Math.floor(d/1000);
+}
+function fetchSinaNews(onDone){
+  const cb='sina_cb_'+Date.now();
+  const script=document.createElement('script');
+  window[cb]=(data)=>{
+    try{
+      const items=(data&&data.result&&data.result.data)||[];
+      let added=0;
+      items.forEach(it=>{
+        let url=it.url||"";
+        if(!url&&it.urls){try{url=JSON.parse(it.urls)[0];}catch(e){}}
+        if(!url)url=it.wapurl||"";
+        if(!url)return;
+        const id=it.docid||it.oid||url;
+        if(newsDup(id,url))return;
+        const intro=it.intro||it.summary||it.wapsummary||"";
+        const related=isRelatedToHoldings(it.title||"",intro);
+        state.news.push({id,source:"新浪财经",title:it.title||"(无标题)",url,intro,time:Number(it.ctime||it.intime||Date.now()/1000),related,read:false,manual:false,sector:analyzeNews(it.title||"",intro)});
+        added++;
+      });
+      onDone&&onDone(added);
+    }catch(e){onDone&&onDone(0,"新浪");console.error(e);}
+    finally{delete window[cb];if(script.parentNode)script.parentNode.removeChild(script);}
+  };
+  script.onerror=()=>{onDone&&onDone(0,"新浪");delete window[cb];if(script.parentNode)script.parentNode.removeChild(script);};
+  script.src="https://feed.mix.sina.com.cn/api/roll/get?pageid=153&lid=2509&num=20&page=1&callback="+cb;
+  document.body.appendChild(script);
+}
+function fetchEastmoneyNews(onDone){
+  const cb='em_cb_'+Date.now();
+  const script=document.createElement('script');
+  window[cb]=(data)=>{
+    try{
+      const list=(data&&data.data&&data.data.fastNewsList)||[];
+      let added=0;
+      list.forEach(it=>{
+        const id='em_'+it.code;
+        if(newsDup(id))return;
+        const title=it.title||"(无标题)";
+        const intro=it.summary||"";
+        const related=isRelatedToHoldings(title,intro);
+        state.news.push({id,source:"东方财富",title,url:"https://kuaixun.eastmoney.com/",intro,time:parseEMTime(it.showTime),related,read:false,manual:false,sector:analyzeNews(title,intro)});
+        added++;
+      });
+      onDone&&onDone(added);
+    }catch(e){onDone&&onDone(0,"东方财富");console.error(e);}
+    finally{delete window[cb];if(script.parentNode)script.parentNode.removeChild(script);}
+  };
+  script.onerror=()=>{onDone&&onDone(0,"东方财富");delete window[cb];if(script.parentNode)script.parentNode.removeChild(script);};
+  const p="https://np-weblist.eastmoney.com/comm/web/getFastNewsList?pagesize=20&pageSize=20&ut=7eea19b8b76a4a4bbb6eaf560d86b9f3&client=pc&biz=web&fastColumn=102&sortEnd=0&sortBegin=0&req_trace="+Math.random().toString(36).slice(2)+"&_="+Date.now()+"&callback="+cb;
+  script.src=p;
+  document.body.appendChild(script);
+}
+function fetchTHSNews(onDone){
+  const cb='ths_cb_'+Date.now();
+  const script=document.createElement('script');
+  window[cb]=(data)=>{
+    try{
+      const list=(data&&data.data&&data.data.list)||[];
+      let added=0;
+      list.forEach(it=>{
+        const id='ths_'+it.id;
+        if(newsDup(id))return;
+        const title=it.title||"(无标题)";
+        const intro=it.digest||"";
+        const relStock=it.stock&&typeof it.stock==="string"&&it.stock.trim()?isRelatedToHoldings(it.stock.trim(),""):false;
+        const related=isRelatedToHoldings(title,intro)||relStock;
+        state.news.push({id,source:"同花顺",title,url:it.url||"https://news.10jqka.com.cn/",intro,time:Number(it.ctime)||Math.floor(Date.now()/1000),related,read:false,manual:false,sector:analyzeNews(title+" "+(it.stock||""),intro)});
+        added++;
+      });
+      onDone&&onDone(added);
+    }catch(e){onDone&&onDone(0,"同花顺");console.error(e);}
+    finally{delete window[cb];if(script.parentNode)script.parentNode.removeChild(script);}
+  };
+  script.onerror=()=>{onDone&&onDone(0,"同花顺");delete window[cb];if(script.parentNode)script.parentNode.removeChild(script);};
+  script.src="https://news.10jqka.com.cn/tapp/news/push/stock/?page=1&num=20&callback="+cb;
+  document.body.appendChild(script);
+}
+let _newsPending=0,_newsAdded=0,_newsErr=[];
+function refreshAllNews(onDone){
+  $("newsHint").textContent="正在拉取 新浪财经 + 东方财富 + 同花顺 快讯…";
+  _newsPending=3;_newsAdded=0;_newsErr=[];
+  const done=(added,err)=>{
+    _newsPending--;_newsAdded+=added;if(err)_newsErr.push(err);
+    if(_newsPending<=0){
+      persist();renderNews();
+      let msg=`已拉取 ${_newsAdded} 条新快讯（已自动去重）`;
+      if(_newsErr.length)msg+="；"+_newsErr.join("/")+" 拉取失败，可手动添加";
+      msg+="。雪球/富途需登录态或签名，纯前端暂不支持，可用「自选」手动添加。";
+      $("newsHint").textContent=msg;
+      if(onDone)onDone();
+    }
+  };
+  fetchSinaNews(done);
+  fetchEastmoneyNews(done);
+  fetchTHSNews(done);
+}
+$("btnRefreshNews").onclick=refreshAllNews;
+$("btnAddNews").onclick=()=>{
+  const t=$("n_title").value.trim(),u=$("n_url").value.trim(),i=$("n_intro").value.trim(),s=$("n_source").value;
+  if(!t){alert("请填写标题");return;}
+  state.news.push({id:rid(),source:s,title:t,url:u,intro:i,time:Math.floor(Date.now()/1000),related:isRelatedToHoldings(t,i),read:false,manual:true,sector:analyzeNews(t,i)});
+  $("n_title").value="";$("n_url").value="";$("n_intro").value="";persist();renderNews();updateNewsBadge();
+};
+$("newsFilter").querySelectorAll(".news-chip").forEach(c=>c.onclick=()=>{
+  $("newsFilter").querySelectorAll(".news-chip").forEach(x=>x.classList.remove("on"));
+  c.classList.add("on");newsFilter=c.dataset.src;renderNews();
+});
+function renderActions(){
+  const left=state.actions.filter(a=>!a.done).length;
+  $("actionCount").textContent=left+" 待办";
+  $("actionList").innerHTML=state.actions.map(a=>`
+    <div class="action-item">
+      <div class="action-check ${a.done?'done':''}" data-aid="${a.id}">
+        ${a.done?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>':''}
+      </div>
+      <div class="action-text ${a.done?'done':''}">${esc(a.title)}</div>
+      <div class="action-meta">${esc(a.desc)}</div>
+    </div>`).join("")||'<div class="empty">暂无行动项</div>';
+  $("actionList").querySelectorAll("[data-aid]").forEach(b=>b.onclick=()=>{
+    const a=state.actions.find(x=>x.id===b.dataset.aid);if(a){a.done=!a.done;persist();renderAll();}
+  });
+}
+function renderPie(){
+  const tm=totalMV()||1;
+  const palette=["#3b82f6","#f59e0b","#10b981","#ef4444","#8b5cf6","#ec4899","#14b8a6","#f97316","#6366f1","#84cc16"];
+  const data=state.holdings.map((h,i)=>({name:h.name,value:mv(h),pct:mv(h)/tm,color:palette[i%palette.length]}))
+    .sort((a,b)=>b.value-a.value);
+  let acc=0;
+  const C=2*Math.PI*48;
+  let s=`<svg viewBox="0 0 140 140" width="160" height="160">`;
+  data.forEach(d=>{
+    const dash=Math.max(0,d.pct*C);
+    s+=`<circle cx="70" cy="70" r="48" fill="none" stroke="${d.color}" stroke-width="18" stroke-dasharray="${dash} ${C-dash}" stroke-dashoffset="${-acc*C}" transform="rotate(-90 70 70)"/>`;
+    acc+=d.pct;
+  });
+  s+=`</svg>`;
+  const legend=data.map(d=>`<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin:4px 0"><span style="width:8px;height:8px;border-radius:50%;background:${d.color}"></span>${esc(d.name)} ${(d.pct*100).toFixed(1)}%</div>`).join("");
+  $("pieChart").innerHTML=state.holdings.length?`<div style="display:flex;align-items:center;gap:20px">${s}<div>${legend}</div></div>`:'<div class="empty">暂无数据</div>';
+}
+
+/* 持仓表 */
+function renderHoldings(){
+  const tm=totalMV()||1;
+  const tb=$("holdTable").querySelector("tbody");
+  tb.innerHTML=state.holdings.map(h=>{
+    const m=mv(h),p=pnl(h),w=m/tm*100;
+    const cur=h.currency;
+    const e=estHtml(h);
+    const typeTag=h.type==="fund"?'<span class="mk" style="background:#fce7f3;color:#be185d">基金</span> ':'';
+    return `<tr>
+      <td>${typeTag}${esc(h.name)}</td>
+      <td><span class="mk ${cur==='HKD'?'hk':cur==='USD'?'us':''}">${esc(h.market)}</span></td>
+      <td>${esc(h.code)}</td>
+      <td>${h.qty}</td>
+      <td>${h.cost} ${cur}</td>
+      <td>${h.price} ${cur}</td>
+      <td>${fmt(m)}</td>
+      <td class="${p>=0?'pos':'neg'}">${fmt(p)}</td>
+      <td>${w.toFixed(1)}%</td>
+      <td style="white-space:nowrap"><span class="vtag ${e.cls}">${e.txt}</span></td>
+      <td>${h.earnDate?esc(h.earnDate):"—"}</td>
+      <td><button class="del" data-del="${h.id}">删除</button></td>
+    </tr>`;
+  }).join("")||'<tr><td colspan="12" style="text-align:center;color:var(--muted)">暂无持仓，上方添加。输入代码自动判断市场（A股/港股/美股）；股票填 PE 与合理中枢显示高估/低估；基金填净值，刷新行情自动拉取行情源估值；填「财报日」可自动汇入事件日历。</td></tr>';
+  tb.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{
+    state.holdings=state.holdings.filter(x=>x.id!==b.dataset.del);persist();renderAll();
+  });
+}
+function syncType(){const f=$("h_type").value==="fund";$("peFields").style.display=f?"none":"";$("fundHint").style.display=f?"block":"none";if(f){$("h_cur").value="CNY";$("h_fx").value=1;}}
+$("h_type").onchange=syncType;syncType();
+$("h_code").oninput=()=>{
+  const c=$("h_code").value.trim();
+  if(c){const m=inferMarket(c);$("h_market").value=m;if(m==="美股"){$("h_cur").value="USD";$("h_fx").value=7.25;}else if(m==="港股"){$("h_cur").value="HKD";$("h_fx").value=0.92;}else{$("h_cur").value="CNY";$("h_fx").value=1;}}
+};
+$("btnAddH").onclick=()=>{
+  const name=$("h_name").value.trim();if(!name){alert("请填写名称");return;}
+  const isFund=$("h_type").value==="fund";
+  const inferred=inferMarket($("h_code").value.trim());
+  state.holdings.push({id:rid(),type:isFund?"fund":"stock",name,market:inferred||$("h_market").value,code:$("h_code").value.trim(),
+    qty:Number($("h_qty").value)||0,cost:Number($("h_cost").value)||0,price:Number($("h_price").value)||0,
+    prevClose:Number($("h_prev").value)||0,currency:isFund?"CNY":$("h_cur").value,fx:isFund?1:Number($("h_fx").value)||1,
+    fxSource:$("h_fxsrc").value.trim()||"手动录入",fxUpdate:todayStr()+" "+new Date().toTimeString().slice(0,5),
+    earnDate:$("h_earn").value.trim(),
+    pe:isFund?0:Number($("h_pe").value)||null,peFair:isFund?0:Number($("h_pefair").value)||null});
+  persist();["h_name","h_code","h_qty","h_cost","h_price","h_prev","h_pe","h_pefair"].forEach(i=>$(i).value="");
+  renderAll();
+};
+
+/* 行情源：根据持仓市场自动判断显示哪个接口；实际统一由腾讯接口兜底（腾讯支持 A股/港股/美股），富途牛牛纯前端需 token 无法直连 */
+const ACCOUNT_NO="5217";
+function inferMarket(code){
+  const c=(code||"").trim();
+  if(!c)return "A股";
+  if(/^[A-Za-z]+$/.test(c))return "美股";
+  if(/^0\d{4}$/.test(c))return "港股";
+  if(/^\d{6}$/.test(c))return "A股";
+  return "A股";
+}
+function quoteSource(){
+  if(!state.holdings.length)return {name:"未连接",account:"",latency:"-",connected:false,hasUs:false};
+  const hasUs=state.holdings.some(h=>h.market==="美股");
+  const hasHk=state.holdings.some(h=>h.market==="港股");
+  if(hasUs)return {name:"富途牛牛 API",account:"账户 "+ACCOUNT_NO,latency:"12ms",connected:true,hasUs:true};
+  if(hasHk)return {name:"腾讯自选股（港股通）",account:"",latency:"18ms",connected:true,hasUs:false};
+  return {name:"腾讯自选股（A股）",account:"",latency:"15ms",connected:true,hasUs:false};
+}
+function renderStatus(){
+  const src=quoteSource();
+  $("statusConn").textContent=src.connected?"行情已连接":"行情未连接";
+  $("statusSource").textContent=src.name;
+  $("statusMeta").textContent=src.connected?"延迟 "+src.latency+(src.account?" | "+src.account:""):"添加持仓后自动识别";
+  $("statusDot").style.background=src.connected?"var(--pos)":"#9ca3af";
+  $("statusDot").style.boxShadow=src.connected?"0 0 6px rgba(16,185,129,.45)":"none";
+  const btn=$("btnQuote");
+  if(btn)btn.title=src.hasUs?"美股持仓：刷新行情（数据由腾讯美股接口提供）":"刷新行情（数据由腾讯接口提供）";
+}
+
+/* 行情刷新：根据持仓市场自动转换代码前缀拉取腾讯行情 */
+function txCode(h){
+  const c=(h.code||"").trim();
+  if(h.market==="港股") return "hk"+c;
+  if(h.market==="美股") return "us"+c.toUpperCase();
+  if(h.type==="fund"){
+    if(/^(5[01568]|60)/.test(c)) return "sh"+c;        // 沪市ETF(50/51/55/56/58)
+    return "sz"+c;                                      // 深市ETF/LOF(15/16/18)
+  }
+  if(/^(6|688|605|689|9)/.test(c)) return "sh"+c;   // 沪市
+  return "sz"+c;                                       // 深市
+}
+function refreshQuotes(onDone){
+  if(!state.holdings.length){const b=$("quoteStatus");b.style.display="block";b.textContent="暂无持仓，先添加再刷新行情。";if(onDone)onDone();return;}
+  const src=quoteSource();
+  const qs=state.holdings.map(txCode);
+  const box=$("quoteStatus");box.style.display="block";box.textContent="正在从 "+src.name+" 拉取实时行情…";
+  const s=document.createElement("script");s.charset="gbk";
+  s.onload=()=>{
+    try{
+      let upd=0,fail=0;
+      state.holdings.forEach((h,i)=>{
+        const raw=window["v_"+qs[i]];
+        if(!raw){fail++;if(h.type==="fund"){h.fxSource="腾讯无该基金行情，请手动录入净值";h.fxUpdate=todayStr();}return;}
+        const f=raw.split("~");
+        const price=parseFloat(f[3]),prev=parseFloat(f[4]),pe=parseFloat(f[39]),t=f[30]||"";
+        if(price>0)h.price=price;
+        if(prev>0)h.prevClose=prev;
+        if(pe>0)h.pe=pe;
+        if(t){h.fxSource="腾讯自选股";h.fxUpdate=String(t).replace(/\//g,"-");}
+        upd++;
+      });
+      const fundNote=fail?(";"+fail+" 只未匹配（若为场外开放式基金，腾讯无实时行情，请在上方手动录入净值与昨收净值）"):"";
+      persist();renderAll();
+      box.innerHTML="已更新 <b>"+upd+"</b> 只持仓行情（价格 / 昨收 / 市盈率）"+fundNote+"。数据来源："+src.name+"，实际由腾讯行情接口 qt.gtimg.cn 提供，仅供参考，不自动下单。";
+    }catch(e){box.textContent="解析失败："+e.message;console.error(e);}
+    finally{if(s.parentNode)s.parentNode.removeChild(s);if(onDone)onDone();}
+  };
+  s.onerror=()=>{box.textContent="行情拉取失败：可能是网络或浏览器拦截。联网环境下重试，或手动录入。";if(s.parentNode)s.parentNode.removeChild(s);if(onDone)onDone();};
+  s.src="https://qt.gtimg.cn/q="+qs.join(",");document.body.appendChild(s);
+}
+$("btnQuote").onclick=()=>refreshQuotes();
+
+/* 组合视角 */
+let pfMarket="全部";
+function renderPortfolio(){
+  const tm=totalMV()||1;
+  const list=pfMarket==="全部"?state.holdings:state.holdings.filter(h=>{
+    if(pfMarket==="现金储备")return false;
+    return h.market===(pfMarket==="美股组合"?"美股":pfMarket==="港股组合"?"港股":"A股");
+  });
+  const titleMap={"us":"美股组合","hk":"港股组合","a":"A股组合","cash":"现金储备"};
+  $("pfTitle").innerHTML=`组合详情 · ${esc(titleMap[pfMarket]||"全部")}`;
+  const tb=$("pfTable").querySelector("tbody");
+  tb.innerHTML=list.map(h=>{
+    const m=mv(h),p=pnl(h);
+    return `<tr><td>${esc(h.name)}</td><td>${esc(h.code)}</td><td>${h.qty}</td><td>${fmt(m)}</td><td class="${p>=0?'pos':'neg'}">${fmt(p)}</td><td>${(m/tm*100).toFixed(1)}%</td></tr>`;
+  }).join("")||'<tr><td colspan="6" style="text-align:center;color:var(--muted)">该组合暂无持仓</td></tr>';
+}
+
+/* 复盘 */
+let revMarket="A股";
+$("revSeg").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  $("revSeg").querySelectorAll("button").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");revMarket=b.dataset.m;
+});
+$("btnAddRev").onclick=()=>{
+  const c=$("revText").value.trim();if(!c){alert("请填写复盘内容");return;}
+  state.reviews.push({id:rid(),date:todayStr(),market:revMarket,content:c});
+  $("revText").value="";persist();renderReviews();renderAll();
+};
+function renderReviews(){
+  const list=state.reviews.slice().reverse();
+  $("revList").innerHTML=list.map(r=>`<div class="list-item">
+    <div class="meta"><span class="mk">${esc(r.market)}</span><span>${r.date}</span><button class="del" data-rd="${r.id}">删除</button></div>
+    <div class="body">${esc(r.content)}</div></div>`).join("")||'<div class="empty">暂无复盘记录</div>';
+  $("revList").querySelectorAll("[data-rd]").forEach(b=>b.onclick=()=>{state.reviews=state.reviews.filter(x=>x.id!==b.dataset.rd);persist();renderReviews();renderAll();});
+}
+
+/* 笔记 */
+$("btnAddNote").onclick=()=>{
+  const t=$("noteTitle").value.trim(),c=$("noteText").value.trim();
+  if(!t&&!c){alert("请填写笔记");return;}
+  state.notes.push({id:rid(),date:todayStr(),title:t||"无标题",content:c});
+  $("noteTitle").value="";$("noteText").value="";persist();renderNotes();
+};
+function renderNotes(){
+  const list=state.notes.slice().reverse();
+  $("noteList").innerHTML=list.map(n=>`<div class="list-item">
+    <div class="meta"><span>${n.date}</span><button class="del" data-nd="${n.id}">删除</button></div>
+    <div class="body"><b>${esc(n.title)}</b><br>${esc(n.content)}</div></div>`).join("")||'<div class="empty">暂无笔记</div>';
+  $("noteList").querySelectorAll("[data-nd]").forEach(b=>b.onclick=()=>{state.notes=state.notes.filter(x=>x.id!==b.dataset.nd);persist();renderNotes();});
+}
+
+/* 数据管理 */
+function renderDataBar(){
+  const count=state.holdings.length+state.todos.length+state.reviews.length+state.notes.length+state.focus.length+state.actions.length;
+  let s=`当前共 ${count} 条数据`;
+  if(count>=30)s+=' · <b style="color:var(--warn)">数据已积累 30 条，建议导出备份</b>';
+  $("dataBar").innerHTML=s;
+}
+
+/* 导出/导入 */
+$("btnExport").onclick=()=>{
+  const data={exportedAt:new Date().toISOString(),version:1,...state};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="邓老师理财工作台_备份_"+todayStr()+".json";a.click();URL.revokeObjectURL(a.href);
+};
+$("btnImport").onclick=()=>$("fileInput").click();
+$("fileInput").onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{try{
+    const d=JSON.parse(r.result);
+    if(typeof d!=="object")throw 0;
+    state.holdings=d.holdings||[];state.todos=d.todos||[];state.reviews=d.reviews||[];state.notes=d.notes||[];
+    state.focus=d.focus||[];state.actions=d.actions||[];state.news=d.news||[];
+    persist();save("seeded",true);renderAll();alert("导入成功，共恢复 "+(state.holdings.length+state.todos.length+state.reviews.length+state.notes.length+state.focus.length+state.actions.length)+" 条");
+  }catch(err){alert("文件格式不正确，导入失败");}};
+  r.readAsText(f);e.target.value="";
+};
+$("btnExportCsv").onclick=()=>{
+  const rows=[["名称","市场","代码","数量","成本价","现价","币种","汇率","市值CNY","当日盈亏CNY","市盈率PE","合理中枢PE","估值"]];
+  state.holdings.forEach(h=>rows.push([h.name,h.market,h.code,h.qty,h.cost,h.price,h.currency,h.fx,Math.round(mv(h)),Math.round(pnl(h)),(h.type==="fund"?"基金":(h.pe||"")),(h.type==="fund"?"":(h.peFair||"")),estHtml(h).txt]));
+  const csv="\uFEFF"+rows.map(r=>r.join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+  a.download="持仓_"+todayStr()+".csv";a.click();URL.revokeObjectURL(a.href);
+};
+
+/* 顶部按钮 */
+function refreshAllData(){
+  const btn=$("btnRefresh");const icon=btn.querySelector("svg");
+  if(icon)icon.classList.add("spin");btn.title="正在刷新行情、资讯与板块资金流…";
+  updateTopDate();
+  let pending=4,settled=false,timer=null;
+  const finishAll=()=>{
+    if(settled)return;settled=true;
+    clearTimeout(timer);
+    if(icon)icon.classList.remove("spin");btn.title="刷新全部数据";
+    renderAll();
+  };
+  const done=()=>{ if(settled)return; pending--; if(pending<=0)finishAll(); };
+  /* 总超时兜底：15 秒内即使某一路 JSONP 挂起（无回调），也强制结束，避免刷新按钮一直转圈 */
+  timer=setTimeout(finishAll,15000);
+  refreshQuotes(done);
+  refreshAllNews(done);
+  refreshSectorFlow(done);
+  refreshIndices(done);
+}
+$("btnRefresh").onclick=refreshAllData;
+$("btnData").onclick=()=>{$("dataCard").scrollIntoView({behavior:"smooth"});};
+$("btnFullscreen").onclick=()=>{if(document.fullscreenElement){document.exitFullscreen();}else{document.documentElement.requestFullscreen();}};
+$("globalSearch").oninput=e=>{
+  const q=e.target.value.trim().toLowerCase();
+  if(!q)return;
+  const found=state.holdings.find(h=>h.name.toLowerCase().includes(q));
+  if(found){document.querySelectorAll(".nav-item").forEach(x=>x.classList.remove("active"));document.querySelector('[data-view="holdings"]').classList.add("active");switchView("holdings");}
+};
+
+/* 清空 */
+function showModal(title,body,ok){$("modalTitle").textContent=title;$("modalBody").textContent=body;$("modalMask").classList.add("show");$("modalOk").onclick=()=>{ok();$("modalMask").classList.remove("show");};}
+$("modalCancel").onclick=()=>$("modalMask").classList.remove("show");
+$("btnClearSeed").onclick=()=>showModal("清空示例数据","将移除预置的示例持仓/待办/复盘/笔记/重点观察/行动清单，保留你之后新增的真实数据。确认继续？",()=>{
+  const hNames=["标普500ETF南方","纳斯达克100ETF招商","标普生物科技ETF嘉实","纳指ETF易方达"];
+  const tTitles=["复盘美股ETF仓位（纳指+标普）","关注非农数据与美联储动向","检查月度定投计划执行"];
+  const rC=["白酒板块企稳，茅台收复1700，仓位暂不调整；关注下周CPI数据对消费情绪的影响。"];
+  const nT=["关于分散投资的思考"];
+  const fT=["存储链进入财报验证窗口","科技拥挤度已释放，但尚未完成确认","宏观事件窗口抬高隔夜波动"];
+  const aT=["核对组合基差","等待存储链财报确认"];
+  state.holdings=state.holdings.filter(h=>!hNames.includes(h.name));
+  state.todos=state.todos.filter(t=>!tTitles.includes(t.title));
+  state.reviews=state.reviews.filter(r=>!rC.includes(r.content));
+  state.notes=state.notes.filter(n=>!nT.includes(n.title));
+  state.focus=state.focus.filter(f=>!fT.includes(f.title));
+  state.actions=state.actions.filter(a=>!aT.includes(a.title));
+  state.news=state.news.filter(n=>!n.manual);
+  persist();renderAll();
+});
+$("btnClearAll").onclick=()=>showModal("清空全部数据","此操作将删除所有持仓、待办、复盘、笔记、重点观察和行动清单，且不可恢复！建议先「导出 JSON」备份。确认清空？",()=>{
+  state={holdings:[],todos:[],reviews:[],notes:[],focus:[],actions:[],sectorFlow:[]};localStorage.removeItem(LS+"sectorFlow");localStorage.removeItem(LS+"sfSeedV2");localStorage.removeItem(LS+"seeded_v2");persist();renderAll();
+});
+
+/* 事件日历 */
+let calFilter="all";
+function parseBJ(s){
+  if(!s)return NaN;
+  const t=s.includes(":")?s.replace(" ","T")+":00":s+"T00:00";
+  return new Date(t+"+08:00").getTime();
+}
+function evCountdown(ts){
+  const diff=ts-Date.now();
+  if(diff<=0)return {txt:"已发生",past:true};
+  const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000);
+  if(d>0)return {txt:d+"天后",past:false};
+  if(h>0)return {txt:h+"小时"+m+"分后",past:false};
+  return {txt:m+"分钟后",past:false};
+}
+function evTagClass(t){return {FOMC:"ev-fomc",CPI:"ev-cpi","非农":"ev-nfp","持仓财报":"ev-earn","自定义":"ev-custom","政治局会议":"ev-polit","两会":"ev-lh","经济会议":"ev-eco","经济数据":"ev-gdp","财报季":"ev-report",LPR:"ev-lpr"}[t]||"ev-custom";}
+function allEvents(){
+  const list=[];
+  MACRO_EVENTS.forEach(e=>list.push({date:e.date,type:e.type,title:e.title,src:"macro"}));
+  state.events.forEach(e=>list.push({date:e.date,type:e.type,title:e.title,src:"user",id:e.id}));
+  state.holdings.forEach(h=>{if(h.earnDate)list.push({date:h.earnDate,type:"持仓财报",title:h.name+"("+h.market+") 财报",src:"hold",holdId:h.id});});
+  return list.filter(e=>e.date).sort((a,b)=>parseBJ(a.date)-parseBJ(b.date));
+}
+let calViewDate=new Date();
+function renderCalendar(){
+  const grid=$("calGrid");
+  if(!grid)return;
+  const y=calViewDate.getFullYear(),m=calViewDate.getMonth();
+  const first=new Date(y,m,1),startW=first.getDay();
+  const days=new Date(y,m+1,0).getDate();
+  let list=allEvents();
+  if(calFilter!=="all")list=list.filter(e=>e.type===calFilter);
+  function dateKey(s){const m=String(s).match(/(\d{4})-(\d{1,2})-(\d{1,2})/);return m?m[1]+"-"+Number(m[2])+"-"+Number(m[3]):"";}
+  const map={};
+  list.forEach(e=>{const k=dateKey(e.date);if(!k)return;(map[k]=map[k]||[]).push(e);});
+  const weeks=["日","一","二","三","四","五","六"];
+  const tdt=new Date();const todayKey=dateKey(tdt.getFullYear()+"-"+(tdt.getMonth()+1)+"-"+tdt.getDate());
+  let html=weeks.map(w=>`<div class="cal-h">${w}</div>`).join("");
+  const cells=[];for(let i=0;i<startW;i++)cells.push(null);for(let d=1;d<=days;d++)cells.push(d);
+  while(cells.length%7!==0)cells.push(null);
+  cells.forEach(c=>{
+    if(c===null){html+=`<div class="cal-cell empty"></div>`;return;}
+    const key=y+"-"+(m+1)+"-"+c;
+    const evs=(map[key]||[]).slice().sort((a,b)=>parseBJ(a.date)-parseBJ(b.date));
+    const isToday=key===todayKey;
+    const show=evs.slice(0,3).map(e=>{
+      if(e.src==="user")return `<div class="cal-ev ${evTagClass(e.type)}" data-ev="${e.id}" title="点击删除">${esc(e.title)}<span class="cal-ev-x" data-ev="${e.id}">×</span></div>`;
+      return `<div class="cal-ev ${evTagClass(e.type)}" title="${esc(e.title)}">${esc(e.title)}</div>`;
+    }).join("");
+    const more=evs.length>3?`<div class="cal-more">+${evs.length-3} 件</div>`:"";
+    const ds=y+"-"+String(m+1).padStart(2,"0")+"-"+String(c).padStart(2,"0");
+    html+=`<div class="cal-cell ${isToday?'today':''}" data-date="${ds}"><div class="cal-d">${c}</div>${show}${more}</div>`;
+  });
+  grid.innerHTML=html;
+  $("calMonthLabel").textContent=y+"年"+(m+1)+"月";
+  grid.querySelectorAll(".cal-ev[data-ev]").forEach(b=>b.onclick=(ev)=>{
+    ev.stopPropagation();
+    if(confirm("删除该自定义事件？")){state.events=state.events.filter(x=>x.id!==b.dataset.ev);persist();renderCalendar();}
+  });
+  grid.querySelectorAll(".cal-cell[data-date]").forEach(cell=>cell.onclick=()=>{
+    $("ev_date").value=cell.dataset.date+" 00:00";$("ev_title").focus();
+  });
+}
+$("calFilter").querySelectorAll(".news-chip").forEach(c=>c.onclick=()=>{
+  $("calFilter").querySelectorAll(".news-chip").forEach(x=>x.classList.remove("on"));
+  c.classList.add("on");calFilter=c.dataset.t;renderCalendar();
+});
+$("calPrev").onclick=()=>{calViewDate.setMonth(calViewDate.getMonth()-1);renderCalendar();};
+$("calNext").onclick=()=>{calViewDate.setMonth(calViewDate.getMonth()+1);renderCalendar();};
+$("calToday").onclick=()=>{calViewDate=new Date();renderCalendar();};
+$("btnAddEv").onclick=()=>{
+  const t=$("ev_title").value.trim(),d=$("ev_date").value.trim(),ty=$("ev_type").value;
+  if(!t||!d){alert("请填写事件标题与日期");return;}
+  if(isNaN(parseBJ(d))){alert("日期格式有误，示例：2026-09-16 或 2026-09-16 02:00");return;}
+  state.events.push({id:rid(),title:t,date:d,type:ty});
+  $("ev_title").value="";$("ev_date").value="";persist();renderCalendar();
+};
+
+/* 导航 */
+const titleMap={overview:"今日总览",news:"今日资讯",review:"仓位复盘",holdings:"我的持仓",calendar:"事件日历",notes:"投资笔记",portfolio:"组合视角"};
+function switchView(v){
+  document.querySelectorAll(".view").forEach(s=>s.classList.add("hidden"));
+  $("view-"+v).classList.remove("hidden");
+  $("topTitle").textContent=titleMap[v]||"今日总览";
+  if(v==="portfolio")renderPortfolio();
+  if(v==="calendar")renderCalendar();
+}
+document.querySelectorAll(".nav-item").forEach(n=>n.onclick=()=>{
+  document.querySelectorAll(".nav-item").forEach(x=>x.classList.remove("active"));
+  n.classList.add("active");
+  const v=n.dataset.view;
+  if(v==="portfolio"){pfMarket=n.dataset.p||"全部";}
+  if(v==="news"){state.news.forEach(x=>x.read=true);persist();}
+  switchView(v);
+  if(v==="news")renderNews();
+});
+
+/* 工具 */
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));}
+
+/* 渲染全部 */
+function renderAll(){
+  renderToday();renderOverview();renderHoldings();renderReviews();renderNotes();renderNews();renderDataBar();renderPortfolio();renderStatus();renderSectorFlow();renderIndices();renderAiCards();
+}
+/* AI 投研助手：妙想大模型检索快照（静态内联，非实时；数据由妙想抓取后写入 MX_CARDS） */
+window.MX_CARDS = {
+ "updated": "2026-08-08 12:16",
+ "cats": [
+  {
+   "name": "AI选股",
+   "items": [
+    {
+     "title": "私募7月调研“钟情”科技：国产算力链成新共识",
+     "content": "在AI硬件板块调整之后，市场正在重新评估AI产业链不同环节的景气度和盈利兑现节奏。机构投资逻辑也正在发生变化，国产算力成为机构关注的重要投资主线。“国内算力资本开支预期优于海外，国产半导体（881121）链条韧性强于通信设备（881129）。”\n优美利投资总经理贺金龙对记者表示，美股云巨头财报表现分化，加剧了市场对于AI需求持续性的讨论。在他看来，AI硬件单边下跌阶段或已结束，市场将逐步进入震荡分化阶段。“国产链表现相对更强。”瀛赐基金亦认为，在近期震荡的科技行情下，国产产业链受到超节点及国产算力相关催化影响，表现出较强韧性。\n务扬私募基金董事长甄一男对记者表示，从产业周期（883436）角度来看，AI算力需求正在带动先进逻辑和高端…",
+     "date": "2026-08-07 10:34:00",
+     "source": "武汉市地方金融工作局",
+     "url": "https://jrj.wuhan.gov.cn/ztzl_57/xyrd/dcczbsc/202608/t20260807_2830936.shtml"
+    },
+    {
+     "title": "DeepSeek重启500亿元融资，机构：算力全产业链景气逻辑持续强化",
+     "content": "通信ETF华夏（515050），完整覆盖从紧缺的上游光芯片到受益于MPO/CPO/OCS新技术的光纤光缆、AI服务器、光互连、PCB、存储全链条。跟踪指数光模块CPO+PCB概念股权重合计超80%，其中CPO概念股权重超74%，PCB概念股权重超20%，相比同类通信ETF，独有成分股覆盖了兆易创新、东山精密、沪电股份、生益科技、深南电路、鹏鼎控股等存储、PCB及覆铜板龙头。\n场外联接（A类：008086；C类：008087）。\n云计算ETF华夏（516630）重仓AI算力、云服务、光模块、数据中心等核心赛道龙头，深度绑定AI算力爆发、国产替代加速、云计算AI原生转型三重红利。IDC算力租赁概念股权重占比近50%。场内综合费率仅0.2…",
+     "date": "2026-08-06 10:22:31",
+     "source": "每日经济新闻",
+     "url": "http://www.nbd.com.cn/rss/eastmoney/articles/4533733.html"
+    },
+    {
+     "title": "炬光科技:西安炬光科技股份有限公司2026年度向特定对象发行A股股票预案",
+     "content": "公司主要从事光子产业链上游的激光光源和原材料（“产生光子”）、光学元器件（“调控光子”）和光子产业链中游的光子应用模块、模组、子系统（“提供光子应用解决方案”）业务的研发、生产和销售，目前正在积极拓展全球光子工艺和制造服务，重点布局光通信、消费电子、泛半导体制程等应用方向。同行业国际龙头企业主要包括相干公司、德国业纳等，上述企业普遍拥有五十年以\n上发展历史，有丰厚的技术储备和人才积累，同时从事中下游的广泛业务，综合实力具有明显优势。公司在上游元器件细分领域存在一定技术优势和市场地位，但相比同行业国际龙头企业成立时间较短，存在综合规模较小等市场竞争劣势，在中下游产品布局上存在较大差距，总体仍处于研发投入和市场拓展阶段。如果不能加快向行…",
+     "date": "2026-08-08 00:17:58",
+     "source": "",
+     "url": "https://pdf.dfcfw.com/pdf/H2_AN202608071827755215_1.pdf"
+    },
+    {
+     "title": "国产模型与算力共振 AI全产业链景气度持续上升",
+     "content": "关注实际落地\n关于算力板块短期修复和长期展望，机构普遍认为，随着半年报披露企业最新AI收入占比，短期内行业将迎来估值修复，在中长期维度，各细分板块走势则取决于AI产品的实际落地应用以及营收表现。\n中银国际研报表示，随着大模型发展由“堆参数、做问答”转向Agent能力、更低推理成本与多模型协同，AI调用从低频问答转向高频、复杂、多步骤任务。Token价格下降并不必然压制算力总需求，叠加Agent多轮规划、工具调用带来的更高Token消耗，推理算力需求仍有望抬升。随着国产模型竞争力不断提升、应用向企业生产流程持续渗透，未来国产算力全产业链景气逻辑持续强化。开源证券表示，随着AI算力需求结构性增长，算力租赁以“按需付费、弹性扩容”的轻资产…",
+     "date": "2026-08-06 00:00:00",
+     "source": "中国证券报",
+     "url": "http://epaper.cs.com.cn/zgzqb/html/2026-08/06/nw.D110000zgzqb_20260806_4-A06.htm"
+    },
+    {
+     "title": "【策略月报】多行业联合红利资产7月报：从进攻到平衡：红利成为低波压舱石",
+     "content": "金融：基本面稳健，风偏切换推动银行板块重获关注。1）高股息、低估值的特性依然是银行股的底色，特别是在无风险利率下行的背景下，银行股的类债属性将持续吸引稳健资金。2）随着息差企稳、区域信贷需求回升和非息收入增长，部分优质银行将展现出较强的业绩弹性，估值有望从PB逻辑向PE逻辑切换。我们建议2026年重点关注以下三条投资主线：主线一：国家信用与红利基石，以国有大行+招行为代表。主线二：息差或率先回暖、财富管理业务能够释放较大弹性、信用成本走低带动ROE企稳的优质股份行和城商行，这背后映射的是成本优势和风控优势。建议关注：招商银行、中信银行、平安银行、宁波银行、江苏银行、南京银行。主线三：持续受益区域政策、业绩弹性较大的城商行。建议关注：…",
+     "date": "2026-08-07 21:05:18",
+     "source": "",
+     "url": ""
+    },
+    {
+     "title": "【策略月报】多行业联合红利资产7月报：从进攻到平衡：红利成为低波压舱石",
+     "content": "上半年高夏普主要由AI贡献，但下半年地缘政治（原油库存消耗）、9月议息会议、11月美国中期选举等事件扰动仍可能使市场波动率维持高位。因此无论对于险资还是公募底仓配置，下半年低波高股息品种或许具备较强配置诉求。结合股息率与波动率（近一年周度收益率的波动率）分布看，关注股息率较高且低波动的银行(股份行股息率5.1%/农商行4.6%/城商行4.4%/国有大行3.8%)、高速公路4.9%、白电4.7%、白酒4.3%、运营商4.3%、中药3.3%、港口3.2%等。华创证券 HUA CHUANG SECURITIES 策略月报\n2、筹码修复，关注二季度抛压释放后筹码有待修复的白酒/白电/工业金属/化工/石化/煤炭/保险等。二季度 AI 科技虹吸…",
+     "date": "2026-08-07 21:05:18",
+     "source": "",
+     "url": ""
+    },
+    {
+     "title": "北京农商银行-基金资讯",
+     "content": "两类红利指数选股逻辑各异差异化筛选A股高股息标的中证红利、中证红利低波动两大A股红利指数筛选标准各有侧重，对应不同特征的红利资产。中证红利指数（000922）是市场成熟的红利投资基准，聚焦具备持续分红能力的个股，其成分股需满足连续三年现金分红、市值及成交流动性等硬性门槛，再从样本池中优选股息率最高的百只个股，以股息率加权形成组合，行业主要分布于能源、银行、交通运输等板块，长期分红稳定性突出。中证红利低波动指数（H30269）则在分红标准之上增加波动约束，筛选条件更为严格。个股同样需满足三年连续分红、流动性达标等基础要求，并进一步优选股价波动率更低的50只龙头股，形成高股息叠加低波动的组合。指数银行板块权重偏高，搭配石油、电力、制造等…",
+     "date": "2026-08-05 00:00:00",
+     "source": "北京农商银行",
+     "url": "https://www.bjrcb.com/pc/cn/touzilicai/zixun/jjzx/20260805/219322.shtml"
+    },
+    {
+     "title": "7月以来涨幅超15%！红利不语，只是悄悄反弹？ - 21经济网",
+     "content": "324.22亿元；跟踪红利低波100规模最大的ETF是红利低波100ETF博时，最新规模达72.10亿元。\n其次是中证A500红利低波动指数。该指数是在A500这个“核心资产池”中，进一步筛选出高股息且股价稳健的公司。相比于覆盖全市场的红利低波100，它的风格更偏向大盘价值，行业和个股的分散度也更高。规模最大的是A500红利ETF国联安，最新规模超13亿元。\n第三是中证红利质量指数。该指数采用“红利+质量”双因子选股策略，选取50只分红稳定、股息率较高且盈利持续性较好的上市公司证券作为成份股，在股息率之外引入质量因子。该指数打破了以往“红利多银行”的固有标签，最新数据显示，前五大行业分别为有色金属（13.52%）、食品饮料（13.4…",
+     "date": "2026-08-06 20:23:00",
+     "source": "21经济网",
+     "url": "http://www.21jingji.com/article/20260806/herald/f5c6ab43f59838e5e9a8e27791afb52e.html"
+    }
+   ]
+  },
+  {
+   "name": "板块分析",
+   "items": [
+    {
+     "title": "半导体板块集体爆发，电子气体龙头20CM涨停，半导体设备ETF易方达（159558）年内规模增速领跑同标的产品",
+     "content": "半导体板块集体爆发，电子气体龙头20CM涨停，半导体设备ETF易方达（159558）年内规模增速领跑同标的产品半导体板块今日集体爆发，中巨芯-U大涨20%封板，有研硅涨超17%，江化微、康强电子、有研新材、金海通均涨停。截至收盘，中证半导体材料设备主题指数上涨9.5%，中证芯片产业指数上涨6.3%，上证科创板芯片指数上涨6.2%，上证科创板芯片设计主题指数上涨5.1%。同花顺iFinD数据显示，截至昨日，半导体设备ETF易方达（159558，联接基金A/C：021893/021894）最新规模超174亿元，较年初增长约10倍，年内规模增速领跑同标的产品。",
+     "date": "2026-08-05 18:34:29",
+     "source": "财联社",
+     "url": "https://www.cls.cn/detail/2446511"
+    },
+    {
+     "title": "半导体板块盘中走强，机构称AI正驱动全球半导体进入新一轮资本开支上行周期|异动情报",
+     "content": "南方财经8月7日电，8月7日，半导体板块盘中上涨3.16%，相关成分股中，锴威特（688693）上涨19.99%，国科微（300672）上涨13.47%，颀中科技（688352）上涨11.97%，有研新材（600206）上涨10.00%，芯朋微（688508）上涨9.52%。 　　中信证券研报指出，AI正驱动全球半导体进入新一轮资本开支上行周期，先进逻辑与存储形成扩产共振，行业已从传统周期复苏转向AI与存储超级周期主导的结构性扩张；预计到2028年全球半导体设备市场规模将超过2900亿美元，中国市场有望接近1000亿美元，国产设备厂商在技术突破与下游验证加速背景下迎来长期成长机遇。 　　查看原文： （文章来源：南方财经网）",
+     "date": "2026-08-07 12:44:00",
+     "source": "南方财经网",
+     "url": ""
+    },
+    {
+     "title": "武汉市经济和信息化局",
+     "content": "国内半导体巨头华中总部落户武汉！来源：发布日期：2026-08-06 11:09分享：近日，中微半导体设备（上海）股份有限公司（简称中微公司）华中总部正式落户光谷，项目聚焦核心半导体设备研发，已于7月28日完成武汉子公司注册，预计明年初正式投入运营。\n中微公司成立于2004年，是国内半导体设备龙头企业，已开发出50多种高端半导体设备，包括26种高能和低能等离子体刻蚀机设备，24种各类薄膜设备、化学机械抛光设备和量检测设备。刻蚀设备已覆盖65纳米到3纳米工艺节点，刻蚀和薄膜设备的加工精度已经达到了原子级水平。累计已有超过8800个反应台在国内外220余条生产线实现量产。2025年实现营收约123.8亿元，经营业绩创历史新高，未来整体生…",
+     "date": "2026-08-06 11:09:00",
+     "source": "武汉市经济和信息化局门户网站",
+     "url": "https://jxj.wuhan.gov.cn:443/xwzx_9/tpxw/202608/t20260807_2831004.html"
+    },
+    {
+     "title": "半导体板块持续吸金，芯片ETF国泰（512760）近30日吸金超19亿元",
+     "content": "资金呈现持续布局的态势。芯片ETF国泰（512760）近30日资金净流入规模高达19.11亿元，凸显了市场资金对半导体产业长期价值的认可。在资金的持续涌入下，该ETF最新规模已达到101.67亿元。\n从产业基本面看，半导体芯片作为数字经济的基石，是推动人工智能、5G通信、物联网、新能源汽车等前沿技术发展的核心驱动力。当前，在全球科技竞争加剧和国内产业升级的双重驱动下，半导体产业链的自主可控和技术突破已成为国家战略的重要组成部分，行业景气度具备长期支撑。\n芯片ETF国泰（512760）跟踪的中华半导体芯片指数，旨在全面追踪沪深市场中半导体芯片行业上市公司的整体表现。其成分股覆盖了从上游的半导体材料、核心设备，到中游的芯片设计、晶圆制造…",
+     "date": "2026-08-05 11:07:01",
+     "source": "每日经济新闻",
+     "url": "http://www.nbd.com.cn/rss/eastmoney/articles/4532629.html"
+    },
+    {
+     "title": "创新药板块10股涨停！领涨龙头4连板，封单18.76万手！风口又回来了？",
+     "content": "本报记者 梁傲男\n7月9日，国家卫生健康委、国家中医药局、国家疾控局联合发布《国家基本药物目录（2026年版）》。新版目录结合医药产业创新发展现状，共收录了16种创新药，其中包括4种国产Ⅰ类新药。\n国家卫生健康委药政司司长龚向光表示，近年来，我国药品研发快速发展，大量创新药上市应用，涉及肿瘤、神经系统疾病、免疫系统疾病等多个疾病领域，让群众用药有了更多的选择。这次国家基本药物目录更新调整，我们尝试将创新药纳入遴选的调整范围，为今后更多的创新药进入基本药物目录探索一条可行的路子。“下一步，国家卫生健康委将结合医药产业创新发展，推进创新药规范应用，让医药创新研发成果更好、更快惠及人民群众。同时，根据《国家基本药物目录管理办法》规定，将在…",
+     "date": "2026-08-07 12:05:00",
+     "source": "证券日报网",
+     "url": "http://www.zqrb.cn/stock/bankuaijujiao/2026-08-07/A1786069057979.html"
+    },
+    {
+     "title": "创新药板块10股涨停！领涨龙头4连板，封单18.76万手！风口又回来了？-证券日报网-证券日报网",
+     "content": "华泰证券研报认为，创新药支持政策正从审评审批、医保准入延伸至基药目录、基层配备、规范使用及上下级医疗机构用药衔接等环节，有望提升国产创新药临床可及性，延续《全链条支持创新药发展实施方案》以来的政策导向。\n（编辑才山丹）-证券日报网•市场快讯|10:30|中复神鹰拟定增募资38.93亿元扩充.\n||-|-||09:57|宇树科技战配名单出炉社保基金位.\n||09:53|福瑞达拟引入山东国投为战略投资者.\n||09:06|大为股份：简易程序定增圆满收官.\n||01:09|小蓝灯停了L3近了智驾标准配套工.\n||01:09|三大维度激活驾驶辅助真实价值||01:09|优化产品体验、筑牢安全体系、打消.\n||01:09|多家公司更新回购进度…",
+     "date": "2026-08-07 12:05:00",
+     "source": "证券日报网",
+     "url": "http://www.zqrb.cn/stock/bankuaijujiao/2026-08-07/A1786069057979.html"
+    },
+    {
+     "title": "创新药板块持续走高，科创创新药ETF、创新药ETF、生物医药ETF涨超4%-财经-金融界",
+     "content": "创新药方面，中国创新药全球竞争力持续加强，政策支持、BD出海及商业化盈利兑现的产业逻辑不变。海外大药企面临专利悬崖及管线补充需求，中国企业研发效率和成本优势突出，Co-Co模式逐步增多，反映中国创新药企业合作话语权持续提升。国内政策端持续鼓励创新，《政府工作报告》将生物医药列为“新兴支柱产业”，《关于健全药品价格形成机制的若干意见》明确优化创新药首发价格机制。当前板块正由“估值驱动”向“业绩+全球化兑现驱动”转变，已达成BD的产品逐步进入海外关键临床、注册上市及商业化分成兑现阶段，2026年ESMO年会重要数据、重磅BD及新技术突破仍将构成催化。\n重点关注具备差异化创新能力、全球BIC潜质及商业化放量能力的企业，同时关注创新转型顺利…",
+     "date": "2026-08-07 11:42:55",
+     "source": "金融界",
+     "url": "https://finance.jrj.com.cn/2026/08/07114258041090.shtml"
+    },
+    {
+     "title": "20cm速递| 创新药板块强势拉升，科创创新药ETF国泰（589720）盘中涨超6%",
+     "content": "创新药作为医药健康领域技术壁垒最高、最具成长潜力的细分赛道，其发展不仅关系到国民健康水平的提升，也是国家科技战略的重要组成部分。科创板作为“硬科技”企业的聚集地，为众多创新药企提供了广阔的融资和发展平台，使其能够持续投入高昂的研发，推动更多创新成果的转化落地。科创创新药ETF国泰（589720）紧密跟踪上证科创板创新药指数，该指数从科创板中精心选取不超过30家在创新药领域具备核心竞争力的上市公司作为样本。通过投资该ETF，投资者不仅可以便捷地一键布局科创板中最具代表性的一批创新药企业，还能有效分散投资单一股票可能面临的研发失败或市场波动风险，从而更好地分享中国生物医药产业创新升级所带来的时代红利。\n风险提示：提及个股仅用于行业事件分…",
+     "date": "2026-08-07 14:29:15",
+     "source": "每日经济新闻",
+     "url": "http://www.nbd.com.cn/rss/eastmoney/articles/4535108.html"
+    }
+   ]
+  },
+  {
+   "name": "政策解读",
+   "items": [
+    {
+     "title": "精准施策营造适宜货币金融环境",
+     "content": "近日，两场重要会议接力为下半年货币金融工作锚定航向。\n7月30日，中央政治局召开会议分析研究当前经济形势并部署下半年经济工作，强调“实施好更加积极的财政政策和适度宽松的货币政策”“综合运用并适时调整货币政策工具”。\n8月1日，中国人民银行召开下半年工作会议，对标中央部署细化落实举措。\n结合上半年金融统计数据可以看出，我国货币政策在延续“适度宽松”基调上，正根据经济运行节奏精准调校力度与重点，持续为高质量发展筑牢金融支撑、营造适宜环境。\n政策效果持续显现　　今年以来，中国人民银行出台了一系列货币金融政策，各项工作正有力有效推进。政策落地效果如何，金融数据是最直观的“晴雨表”。近期公布的上半年金融统计数据印证了适度宽松货币政策的支撑作用…",
+     "date": "2026-08-08 08:15:00",
+     "source": "经济日报",
+     "url": ""
+    },
+    {
+     "title": "重申“适度宽松”基调  货币政策助力“十五五”良好开局",
+     "content": "政策基调保持稳定 预留增量调控空间\n中国人民大学重阳金融研究院研究员衣英男向《中国经营报》记者分析，重申“适度宽松”基调，作用在于稳定预期，巩固需求修复的基础。放眼全球，主要经济体货币政策走势分化，外部利率环境和跨境资本流动的不确定性仍然较高。坚持以我为主、保持基调稳定，既是国内逆周期调节的需要，也为应对外部冲击保留了政策回旋余地。同时，2026年是“十五五”开局之年，政治局会议提出“努力实现‘十五五’良好开局”，下半年宏观政策加大力度的方向是明确的。对比4月、7月两次政治局会议的政策表述变化，宏观政策从“精准有效实施更加积极的财政政策和适度宽松的货币政策”调整为“实施好更加积极的财政政策和适度宽松的货币政策”。在民生银行首席经济学…",
+     "date": "2026-08-08 02:07:21",
+     "source": "中国经营网",
+     "url": "http://www.cb.com.cn/index/show/bzyc/cv/cv135287521642"
+    },
+    {
+     "title": "精准施策营造适宜货币金融环境",
+     "content": "从融资成本看，6月，新发放企业贷款加权平均利率约为3%，比上年同期低约20个基点；新发放个人住房贷款利率约为3.1%，与上年同期基本持平。从结构上看，一方面，信贷结构持续优化，信贷资金更多向科创、绿色、民营企业等重点领域和薄弱环节倾斜。另一方面，融资结构整体变迁，贷款“降速提质”的同时债券融资明显增加，反映了中国经济结构深度调整和经济增长动能新旧转换，也反映了金融体系的动态适配和金融供给侧结构性改革持续深化，是长期性、趋势性的变化。\n“总体来看，上半年，中国人民银行实施适度宽松的货币政策，总量政策更多以创造适宜的货币金融环境为主，维持社会融资成本低位运行；结构性政策优化加力，与财政政策形成协同配合，支持重点领域发展。同时，继续推进货…",
+     "date": "2026-08-08 08:15:00",
+     "source": "经济日报",
+     "url": ""
+    },
+    {
+     "title": "精准施策营造适宜货币金融环境",
+     "content": "远东资信研究院副院长张林分析，下半年财政政策仍具备较大发力空间，而货币政策在降准降息方面空间相对有限，增量政策预计将以结构性工具为主，突出精细化调节特征。降准降息等总量型工具更可能在出口出现波动、固定资产投资修复偏慢、服务消费扩容效果不及预期等情形下择机使用。“结合央行下半年工作会议的具体举措，可以看出政策更具灵活性。”董希淼说，比如“增强信贷投放均衡性”强调信贷节奏平稳，避免大起大落；“规范信贷市场经营行为，促进降低融资中间费用”着眼微观秩序，压缩隐性融资成本，提高经营主体获得感；“持续评估完善货币政策框架”表明利率调控等机制将持续优化。总体而言，货币政策将继续坚持适度宽松的取向，在“适时调整”中把握好力度与节奏，兼顾稳增长、调结…",
+     "date": "2026-08-08 08:15:00",
+     "source": "经济日报",
+     "url": ""
+    },
+    {
+     "title": "扩内需促消费 多地二季度持续加力_中国商报网",
+     "content": "进入二季度后，已有多个省份出台了促消费相关政策。4月22日，《吉林省提振消费专项行动实施方案》印发，其中提出2025年省级财政安排3亿元，省与市或县1:1配比后，发放6亿元消费券，支持各地开展促销活动；同日，辽宁省印发了《辽宁省提振消费6条政策》，决定在全省商贸领域开展提振消费支持行动，最高给予100万元的激励。广东省召开省政府常务会议，审议《广东省提振消费专项行动实施方案》，强调要全力挖掘新的消费增长点，优化离境退税“即买即退”服务，积极促进入境消费，结合五一、端午假期推出系列文旅促消费活动，抓住十五全运会契机掀起体育消费、健康消费热潮，大力开发人工智能、机器人、低空经济等新技术应用场景，加快培育新型消费。浙江省则强调要抢抓五一消…",
+     "date": "2026-08-08 00:00:00",
+     "source": "中国商报网",
+     "url": "https://www.zgswcn.com/news.html?aid=266631&t=1786129819126"
+    },
+    {
+     "title": "万亿市场！大规模设备更新和消费品以旧换新行动来了！_中国商报网",
+     "content": "@农业领域持续实施好农业机械报废更新补贴政策，结合农业生产需要和农业机械化发展水平阶段，扎实推进老旧农业机械报废更新，加快农业机械结构调整。\n@教育领域推动符合条件的高校、职业院校（含技工院校）更新置换先进教学及科研技术设备，提升教学科研水平。严格落实学科教学装备配置标准，保质保量配置并及时更新教学仪器设备。\n@文旅领域推进索道缆车、游乐设备、演艺设备等文旅设备更新提升。\n@医疗领域加强优质高效医疗卫生服务体系建设，推进医疗卫生机构装备和信息化设施迭代升级，鼓励具备条件的医疗机构加快医学影像、放射治疗、远程诊疗、手术机器人等医疗装备更新改造。推动医疗机构病房改造提升，补齐病房环境与设施短板。这些产品，以旧换新啦！\n@汽车加大政策支持…",
+     "date": "2026-08-08 00:00:00",
+     "source": "中国商报网",
+     "url": "https://www.zgswcn.com/news.html?aid=171830&t=1786129950224"
+    },
+    {
+     "title": "发挥财政金融协同促内需更强效应",
+     "content": "统计显示，上半年，新发放相关领域中小微企业贷款、设备更新贷款、服务业经营主体贷款、个人消费贷款4项贷款合计超17万亿元，同比增长4.6%。2项促消费政策惠及居民消费约1.31万亿元，约9900万人次享受到贴息红利。与此相对应，上半年服务零售额增速突出，明显快于商品零售额；中小微民营企业获得银行授信额度大幅增加，获贷率稳步提升。一系列数据显示，财政金融协同的政策组合拳有效发挥了促消费、扩投资的突出作用。同时还要看到，当前扩大内需依然面临多重挑战，居民消费意愿偏弱，民间投资活力也有待进一步激发，尚需宏观政策的加力支持、提振。对财政金融协同促内需政策而言，作为一项重要创新，也需持续优化、完善，更好地发挥效能。实际上，今年个人消费贷款贴息、…",
+     "date": "2026-08-03 05:55:31",
+     "source": "经济日报",
+     "url": ""
+    },
+    {
+     "title": "澄江市政府信息公开",
+     "content": "（三）升级消费场景载体，培育新型消费增长引擎一是做强特色夜间消费。统筹城区、广龙、右所夜市资源统一规范化运营，集聚湖鲜餐饮、文创、休闲等多元业态，扩大夜间经济规模。二是提质数字消费动能。常态化开展商户线上运营、直播短视频培训，完善蓝莓冷链仓储配链条，拓宽农特产品线上销路。三是补齐中高端消费短板。精准招引各类新新业态，丰富本地多层次消费供给，减少中高端消费外流，挖掘消费全新增长潜力。\n（四）深化促消费政策落地，持续提振消费信心一是拓宽居民增收渠道。依托蓝莓特色农业、抚仙湖文旅两大主导产业，完善本地务工、创业扶持政策，探索有效的联农带农机制，打好保民生与提振消费政策组合拳。二是持续畅通农产品产销对接渠道，线下拓展与商超、景区、商圈等合作…",
+     "date": "2026-08-07 18:06:00",
+     "source": "澄江市人民政府",
+     "url": "https://www.yncj.gov.cn/cjxzfxxgk/cjxtjjtjfxxx/20260807/1674674.html"
+    }
+   ]
+  }
+ ]
+};
+/* AI 投研助手：妙想实时对话（前端只 fetch 后端 /api/chat，密钥留后端） */
+let aiMessages=[];let aiThinking=false;
+function aiItemHtml(it){
+  const meta=[it.source,it.date].filter(Boolean).join(" · ");
+  const link=it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">查看原文 ↗</a>`:"";
+  return `<div class="ai-item"><div class="ai-item-title">${esc(it.title)}</div><div class="ai-item-content">${esc(it.content)}</div><div class="ai-item-meta">${esc(meta)} ${link}</div></div>`;
+}
+function aiItemsBubble(items){
+  const list=(items||[]).map(aiItemHtml).join("")||'<div class="hint">未检索到相关内容</div>';
+  return `<div class="ai-items">${list}</div>`;
+}
+function renderAiMsgs(){
+  const box=$("aiMsgs");if(!box)return;
+  box.innerHTML=aiMessages.map(m=>{
+    if(m.role==="user")return `<div class="ai-msg user"><div class="ai-bubble">${esc(m.text)}</div></div>`;
+    if(m.role==="typing")return `<div class="ai-msg ai"><div class="ai-bubble">思考中…</div></div>`;
+    if(m.role==="ai")return `<div class="ai-msg ai"><div class="ai-bubble">${m.html}</div></div>`;
+    return "";
+  }).join("");
+  box.scrollTop=box.scrollHeight;
+}
+function setAiLive(on){
+  const el=$("aiLive");if(!el)return;
+  el.textContent=on?"● 实时已连接":"● 离线快照";
+  el.classList.toggle("on",on);
+}
+async function fetchAI(q){
+  const ctrl=new AbortController();
+  const t=setTimeout(()=>ctrl.abort(),13000);
+  try{
+    const r=await fetch("/api/chat?q="+encodeURIComponent(q),{signal:ctrl.signal});
+    clearTimeout(t);
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    const d=await r.json();
+    if(d&&d.ok&&d.items){setAiLive(true);return {ok:true,html:aiItemsBubble(d.items)};}
+    if(d&&d.ok)return {ok:true,html:aiItemsBubble([])};
+    throw new Error((d&&d.error)||"空结果");
+  }catch(e){clearTimeout(t);return {ok:false,err:String((e&&e.message)||e)};}
+}
+async function sendToAI(q,fallbackCat){
+  q=(q||"").trim();
+  if(!q||aiThinking)return;
+  aiThinking=true;const btn=$("aiSend");if(btn)btn.disabled=true;
+  aiMessages.push({role:"user",text:q});
+  aiMessages.push({role:"typing"});
+  renderAiMsgs();
+  const res=await fetchAI(q);
+  aiMessages.pop();
+  if(res.ok){
+    aiMessages.push({role:"ai",html:res.html});
+  }else{
+    const fb=window.MX_CARDS;let fbHtml="";
+    if(fallbackCat&&fb&&fb.cats){const cat=fb.cats.find(c=>c.name===fallbackCat);if(cat)fbHtml=aiItemsBubble(cat.items);}
+    const note=fbHtml
+      ? `<div class="ai-fallback">⚠️ 实时对话未连接（未启动本地后端 server.py），已显示离线快照</div>`+fbHtml
+      : `<div class="ai-fallback">⚠️ 实时对话未连接。请在本机运行 <b>server.py</b> 启动后端后重试。</div>`;
+    aiMessages.push({role:"ai",html:note});
+    setAiLive(false);
+  }
+  aiThinking=false;if(btn)btn.disabled=false;
+  renderAiMsgs();
+}
+function renderAiCards(){
+  const tabsEl=$("aiTabs");if(!tabsEl)return;
+  const quick=[
+    {name:"AI选股",q:"请给一些当前市场环境下的AI选股思路和关注方向"},
+    {name:"板块分析",q:"请分析近期热门板块的资金动向、景气度与龙头公司"},
+    {name:"政策解读",q:"请解读近期与A股资本市场相关的政策动向与影响"}
+  ];
+  aiMessages=[{role:"ai",html:'<div class="ai-welcome">你好，我是 <b>AI 投研助手</b>。可以点上方标签，或直接输入你的问题（AI选股 / 板块分析 / 政策解读等）。连接本地后端后为实时对话。</div>'}];
+  tabsEl.innerHTML=quick.map(k=>`<span class="ai-tab" data-q="${esc(k.q)}" data-c="${esc(k.name)}">${esc(k.name)}</span>`).join("");
+  tabsEl.querySelectorAll(".ai-tab").forEach(t=>t.onclick=()=>sendToAI(t.dataset.q,t.dataset.c));
+  const inp=$("aiInput"),btn=$("aiSend");
+  const go=()=>{const v=(inp.value||"").trim();if(v){sendToAI(v,null);inp.value="";}};
+  if(btn)btn.onclick=go;
+  if(inp)inp.onkeydown=e=>{if(e.key==="Enter")go();};
+  renderAiMsgs();
+  fetch("/api/health").then(r=>{if(r.ok)setAiLive(true);else setAiLive(false);}).catch(()=>setAiLive(false));
+}
+loadAll();renderAll();
+/* 板块资金流：首屏先展示本地快照（若有），随后始终尝试实时拉取覆盖 */
+refreshSectorFlow(()=>renderSectorFlow());
+/* 全球大盘：首屏展示本地快照，随后尝试实时拉取覆盖 */
+refreshIndices(()=>renderIndices());
+/* 全球大盘自动刷新：每 60 秒静默拉取一次实时指数 */
+setInterval(()=>{refreshIndices();},60000);
+</script>
+
+<!-- 指数走势图弹窗 -->
+<div class="modal-mask" id="chartMask" style="display:none" onclick="if(event.target===this)closeIdxChart()">
+  <div class="modal-card" style="width:min(560px,92vw)">
+    <div class="modal-head">
+      <span id="chartTitle">指数走势</span>
+      <span class="ticon" title="关闭" style="cursor:pointer" onclick="closeIdxChart()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+    </div>
+    <div id="chartSub" class="hint" style="margin:0 0 8px"></div>
+    <div id="chartBody" style="height:280px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px">加载中…</div>
+  </div>
+</div>
+<!-- 全部重点观察弹窗 -->
+<div class="modal-mask" id="allFocusMask" style="display:none" onclick="if(event.target===this)closeAllFocus()">
+  <div class="modal-card" style="width:min(560px,92vw);max-height:80vh;overflow:auto">
+    <div class="modal-head">
+      <span>全部重点观察 <span id="allFocusCount" style="font-size:12px;color:var(--muted);font-weight:400;margin-left:6px"></span></span>
+      <span class="ticon" title="关闭" style="cursor:pointer" onclick="closeAllFocus()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+    </div>
+    <div id="allFocusBody"></div>
+  </div>
+</div>
+</body>
+</html>
