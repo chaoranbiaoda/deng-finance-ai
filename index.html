@@ -343,40 +343,34 @@
   }
   /* AI 投研助手（对话窗口样式） */
   .ai-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
-  .ai-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .ai-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
   .ai-head h3{display:flex;align-items:center;gap:8px;margin:0;font-size:16px;color:var(--ink)}
   .ai-head h3 svg{width:20px;height:20px;color:#6366f1}
-  .ai-live{font-size:12px;font-weight:600;color:#94a3b8;font-variant-numeric:tabular-nums}
-  .ai-live.on{color:#10b981}
-  .ai-live::before{content:""}
-  .ai-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-  .ai-tab{padding:7px 14px;border-radius:999px;font-size:13px;cursor:pointer;background:#eef2ff;color:#4f46e5;border:1px solid transparent;transition:.15s;user-select:none;font-weight:500}
+  .ai-live{font-size:12px;font-weight:600;color:#10b981;font-variant-numeric:tabular-nums}
+  .ai-sub{font-size:12px;color:var(--muted);margin-bottom:11px;font-variant-numeric:tabular-nums}
+  .ai-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .ai-tab{padding:7px 15px;border-radius:999px;font-size:13px;cursor:pointer;background:#eef2ff;color:#4f46e5;border:1px solid transparent;transition:.15s;user-select:none;font-weight:500}
   .ai-tab:hover{background:#e0e7ff}
+  .ai-tab.on{background:#4f46e5;color:#fff;box-shadow:0 2px 6px rgba(79,70,229,.3)}
   .ai-tab:active{transform:scale(.97)}
-  .ai-msgs{display:flex;flex-direction:column;gap:10px;max-height:340px;overflow-y:auto;padding:4px 2px}
-  .ai-msg{display:flex;gap:8px}
-  .ai-msg.user{justify-content:flex-end}
-  .ai-bubble{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.55;word-break:break-word}
-  .ai-msg.user .ai-bubble{background:#4f46e5;color:#fff;border-bottom-right-radius:5px}
-  .ai-msg.ai .ai-bubble{background:#f1f5f9;color:#0f172a;border-bottom-left-radius:5px}
-  .ai-welcome{color:#475569}
-  .ai-welcome b{color:#4f46e5}
-  .ai-fallback{font-size:12px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:7px 10px;margin-bottom:8px}
-  .ai-items{display:block}
-  .ai-item{background:#fff;border:1px solid #e2e8f0;border-left:3px solid #6366f1;border-radius:10px;padding:11px 13px;margin-bottom:8px}
-  .ai-item-title{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:5px;line-height:1.4}
-  .ai-item-content{font-size:13px;color:#475569;line-height:1.65;white-space:pre-line}
-  .ai-item-meta{font-size:11px;color:var(--muted);margin-top:7px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .ai-body{display:flex;flex-direction:column;gap:11px;max-height:560px;overflow-y:auto;padding-right:4px}
+  .ai-item{background:#fff;border:1px solid #e2e8f0;border-left:3px solid #6366f1;border-radius:10px;padding:12px 14px}
+  .ai-item-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .ai-item-title{font-size:14.5px;font-weight:600;color:var(--ink);line-height:1.4}
+  .ai-tag{font-size:10.5px;padding:2px 8px;border-radius:6px;background:#eef2ff;color:#4f46e5;font-weight:600;white-space:nowrap;flex-shrink:0;margin-top:2px}
+  .ai-item-content{font-size:13px;color:#475569;line-height:1.7;white-space:pre-line}
+  .ai-item-meta{font-size:11px;color:var(--muted);margin-top:8px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
   .ai-item-meta a{color:#6366f1;text-decoration:none;font-weight:500}
   .ai-item-meta a:hover{text-decoration:underline}
-  .ai-input{display:flex;gap:8px;margin-top:11px}
-  .ai-input input{flex:1;min-height:44px;font-size:16px;padding:0 13px;border:1px solid #e2e8f0;border-radius:11px;outline:none;background:#fff;color:var(--ink)}
-  .ai-input input:focus{border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,.12)}
-  .ai-input button{min-height:44px;padding:0 18px;border:none;border-radius:11px;background:#4f46e5;color:#fff;font-size:15px;font-weight:600;cursor:pointer}
-  .ai-input button:active{opacity:.85}
-  .ai-input button:disabled{opacity:.5;cursor:default}
-  .ai-note{font-size:11px;color:var(--muted);margin-top:11px;line-height:1.5;border-top:1px dashed #e2e8f0;padding-top:9px}
-  @media(max-width:560px){.ai-msgs{max-height:300px}.ai-bubble{font-size:13.5px}}
+  .ai-stocks{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}
+  .ai-stocks th,.ai-stocks td{padding:7px 9px;text-align:left;border-bottom:1px solid #eef2f7}
+  .ai-stocks th{font-size:11px;color:var(--muted);font-weight:600;background:#f8fafc}
+  .ai-stocks td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .ai-stocks td.note{color:var(--muted);font-size:11px}
+  .ai-stocks .up{color:#ef4444;font-weight:600}
+  .ai-stocks .down{color:#10b981;font-weight:600}
+  .ai-note{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.55;border-top:1px dashed #e2e8f0;padding-top:9px}
+  @media(max-width:560px){.ai-body{max-height:480px}}
 </style>
 </head>
 <body>
@@ -467,25 +461,22 @@
     <div class="content">
       <!-- 视图：今日总览 -->
       <section class="view" id="view-overview">
-        <!-- 全球大盘实时看板：美股 / A股 / 港股 / 韩股（点击指数看走势图） -->
+        <!-- 全球大盘看板（通达信问小达快照）：美股 / A股 / 港股 / 韩股（点击指数看近30日走势） -->
         <div class="global-idx" id="idxBox"></div>
 
-        <!-- AI 投研助手：妙想大模型实时对话（后端代理，密钥不进前端） -->
+        <!-- AI 投研助手：通达信问小达生成快照（助理调用 tdx 工具实时生成后注入） -->
         <div class="ai-card" id="aiCard">
           <div class="ai-head">
             <h3>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h.01M15 9h.01M9 15h6"/></svg>
               AI 投研助手
             </h3>
-            <span class="ai-live" id="aiLive">连接检测中…</span>
+            <span class="ai-live">数据源：通达信问小达</span>
           </div>
+          <div class="ai-sub" id="aiUpdated"></div>
           <div class="ai-tabs" id="aiTabs"></div>
-          <div class="ai-msgs" id="aiMsgs"></div>
-          <div class="ai-input">
-            <input id="aiInput" type="text" placeholder="问 AI：AI选股 / 半导体板块 / 最新政策…" autocomplete="off" />
-            <button id="aiSend">发送</button>
-          </div>
-          <div class="ai-note">妙想大模型检索公开资讯生成。可实时对话；未连接本地后端时自动回退离线快照。仅供研究参考，不构成投资建议。</div>
+          <div class="ai-body" id="aiBody"></div>
+          <div class="ai-note">内容由助理通过 <b>通达信问小达</b> 实时生成并注入，对我说「刷新投研助手」即可更新。数据来自公开资讯，仅供研究参考，不构成投资建议。</div>
         </div>
 
         <div class="grid kpis" id="kpiBox"></div>
@@ -1029,56 +1020,45 @@ function refreshSectorFlow(onDone){
     document.body.appendChild(s);
   })();
 }
-/* 全球大盘实时看板：美股/A股/港股走腾讯 qt.gtimg.cn（script 赋值式），韩股走东财 push2 JSONP（100.KS11） */
-/* 本地快照 seed：2026-08-07 收盘真实数据，实时拉取成功后会覆盖 */
-const SEED_INDICES=[
+/* 全球大盘看板：美股/A股/港股 行情与近30日走势均来自「通达信问小达」
+   说明：通达信接口需登录鉴权，浏览器无法实时直连，故由助理调用 tdx 工具抓取后注入快照；
+        对我说「刷新环球市场」即可让我重新抓取最新数据并重部署。
+   韩股（韩国KOSPI）通达信问小达未收录，保留东方财富实时拉取作为兜底。 */
+const IDX_UPDATED="2026-08-08 21:00";
+/* 通达信快照：美股=纳斯达克 / A股=上证指数 / 港股=恒生指数（各市场旗舰指数） */
+const TDX_INDICES=[
   {m:"美股",tag:"US",items:[
-    {code:"usDJI",name:"道琼斯",price:54036.93,prev:53885.10},
-    {code:"usIXIC",name:"纳斯达克",price:26690.62,prev:26348.35},
-    {code:"usINX",name:"标普500",price:7757.64,prev:7709.96}]},
+    {code:"usIXIC",name:"纳斯达克",price:26690.62,prev:26348.35}]},
   {m:"A股",tag:"CN",items:[
-    {code:"sh000001",name:"上证指数",price:3940.04,prev:3900.35},
-    {code:"sz399001",name:"深证成指",price:14311.01,prev:14110.12},
-    {code:"sz399006",name:"创业板指",price:3563.12,prev:3515.56}]},
+    {code:"sh000001",name:"上证指数",price:3940.04,prev:3900.35}]},
   {m:"港股",tag:"HK",items:[
-    {code:"hkHSI",name:"恒生指数",price:25668.03,prev:25530.28},
-    {code:"hkHSCEI",name:"国企指数",price:8531.58,prev:8498.73},
-    {code:"hkHSTECH",name:"恒生科技",price:5600.00,prev:5580.00}]},
+    {code:"hkHSI",name:"恒生指数",price:25668.03,prev:25530.28}]}
+];
+/* 韩股：通达信未收录，沿用本地快照 + 东方财富实时兜底 */
+const KR_INDICES=[
   {m:"韩股",tag:"KR",items:[
     {code:"KS11",name:"韩国KOSPI",price:6258.77,prev:6296.38},
     {code:"KOSPI200",name:"韩国KOSPI200",price:974.73,prev:982.92}]}
 ];
-let idxData=JSON.parse(JSON.stringify(SEED_INDICES));
+let idxData=TDX_INDICES.concat(KR_INDICES).map(mk=>({m:mk.m,tag:mk.tag,items:mk.items.map(it=>({...it}))}));
+let idxKlines={}; /* code -> [近30日收盘序列]，由通达信注入 */
 let idxLive=false,idxFail=false;
 function idxFind(code){for(const mk of idxData){const it=mk.items.find(x=>x.code===code);if(it)return it;}return null;}
+/* 注入通达信快照（助理抓取后写入，刷新时覆盖） */
+function applyTdxIndices(){
+  TDX_INDICES.forEach(mk=>mk.items.forEach(it=>{const t=idxFind(it.code);if(t){t.price=it.price;t.prev=it.prev;}}));
+}
+/* 注入通达信近30日K线（助理抓取后写入） */
+function setTdxKline(code,closes){if(Array.isArray(closes)&&closes.length)idxKlines[code]=closes;}
+/* 预置：助理本次抓取的通达信近30日收盘（数据截至 2026-08-07 收盘） */
+setTdxKline("usIXIC",[25297.62,25820.14,26213.72,26040.03,25832.67,26121.16,25818.69,25870.65,26206.89,26281.61,25873.18,26107.01,26269.23,25881.95,25520.24,25508.07,25837.21,25690.90,25137.69,24975.82,24932.08,24876.91,24442.94,25122.18,25373.85,25913.90,26584.99,26363.44,26348.35,26690.62]);
+setTdxKline("sh000001",[4073.90,4094.40,4112.45,4028.90,4043.64,4041.24,3990.24,3970.88,4036.59,3996.16,3913.79,3967.13,3955.58,3882.41,3764.15,3796.28,3864.37,3867.03,3876.78,3814.20,3858.25,3813.31,3828.47,3804.69,3832.26,3809.66,3822.28,3878.43,3900.35,3940.04]);
+setTdxKline("hkHSI",[22671.86,23026.68,22881.02,23055.03,23350.03,23616.32,23496.89,24199.46,24030.18,24175.12,24213.72,24340.73,24681.10,25008.60,24562.24,25143.05,25132.29,24892.66,25210.81,24963.23,25207.18,25310.85,25807.92,25858.88,25884.43,26009.40,25852.92,25915.82,25530.28,25668.03]);
 function refreshIndices(onDone){
-  let pending=2,settled=false;
+  applyTdxIndices(); // 美股/A股/港股：应用通达信快照（无需联网）
+  let pending=1,settled=false;
   const finish=()=>{ if(settled)return; settled=true; renderIndices(); if(onDone)onDone(); };
-  /* 1) 腾讯：A股/港股/美股指数（返回 v_xxx="..." 赋值语句，script onload 后读 window） */
-  const txCodes=["sh000001","sz399001","sz399006","hkHSI","hkHSCEI","hkHSTECH","usDJI","usIXIC","usINX"];
-  let txTimer=null;
-  const txDone=()=>{
-    clearTimeout(txTimer);
-    const old=document.getElementById("idxTx");if(old&&old.parentNode)old.parentNode.removeChild(old);
-    pending--;if(pending<=0)finish();
-  };
-  const s=document.createElement("script");s.id="idxTx";s.charset="gbk";
-  s.onload=()=>{
-    try{
-      let upd=0;
-      txCodes.forEach(c=>{
-        const raw=window["v_"+c];if(!raw)return;
-        const F=raw.split("~");const p=parseFloat(F[3]),q=parseFloat(F[4]);
-        const it=idxFind(c);if(it&&p>0&&q>0){it.price=p;it.prev=q;upd++;}
-      });
-      if(upd>0)idxLive=true;
-    }catch(e){console.error(e);}
-    txDone();
-  };
-  s.onerror=()=>txDone();
-  txTimer=setTimeout(txDone,7000);
-  s.src="https://qt.gtimg.cn/q="+txCodes.join(",");document.body.appendChild(s);
-  /* 2) 东财：韩股各指数独立 JSONP（每个指数各自多 host 兜底：push2 → push2his → push2delay；push2 对 secids 批量不支持，逐只拉） */
+  /* 韩股：东方财富实时兜底（通达信问小达未收录该市场） */
   const emHosts=["push2.eastmoney.com","push2his.eastmoney.com","push2delay.eastmoney.com"];
   const krMk=idxData.find(mk=>mk.m==="韩股");
   let emPending=krMk.items.length, emAnyOk=false, emDoneFlag=false;
@@ -1087,17 +1067,17 @@ function refreshIndices(onDone){
     if(emPending>0)return;
     emDoneFlag=true;
     document.querySelectorAll('[id^="idxEm_"]').forEach(s=>{if(s.parentNode)s.parentNode.removeChild(s);});
-    if(!emAnyOk)idxFail=true;
+    if(emAnyOk)idxLive=true; else idxFail=true;
     pending--;if(pending<=0)finish();
   };
   krMk.items.forEach(it=>{
     const emCb="__idx_em_"+it.code+"_"+(Date.now()+Math.floor(Math.random()*9999));
-    let hi=0,timer=null,settled=false;
+    let hi=0,timer=null,st=false;
     window[emCb]=function(d){
-      if(settled)return;settled=true;clearTimeout(timer);
+      if(st)return;st=true;clearTimeout(timer);
       try{
         const a=d&&d.data;
-        if(a&&a.f57===it.code){const p=(Number(a.f43)||0)/100,q=(Number(a.f60)||0)/100;if(p>0&&q>0){it.price=p;it.prev=q;emAnyOk=true;idxLive=true;}}
+        if(a&&a.f57===it.code){const p=(Number(a.f43)||0)/100,q=(Number(a.f60)||0)/100;if(p>0&&q>0){it.price=p;it.prev=q;emAnyOk=true;}}
       }catch(e){console.error(e);}
       try{delete window[emCb];}catch(e){}
       const s=document.getElementById("idxEm_"+it.code);if(s&&s.parentNode)s.parentNode.removeChild(s);
@@ -1105,10 +1085,10 @@ function refreshIndices(onDone){
     };
     const tryHost=()=>{
       const old=document.getElementById("idxEm_"+it.code);if(old&&old.parentNode)old.parentNode.removeChild(old);
-      if(hi>=emHosts.length){if(!settled){settled=true;emPending--;emFinalize();}return;}
-      timer=setTimeout(()=>{if(settled)return;settled=true;emPending--;emFinalize();},7000);
+      if(hi>=emHosts.length){if(!st){st=true;emPending--;emFinalize();}return;}
+      timer=setTimeout(()=>{if(st)return;st=true;emPending--;emFinalize();},7000);
       const s=document.createElement("script");s.id="idxEm_"+it.code;
-      s.onerror=()=>{if(settled)return;clearTimeout(timer);hi++;tryHost();};
+      s.onerror=()=>{if(st)return;clearTimeout(timer);hi++;tryHost();};
       s.src="https://"+emHosts[hi]+"/api/qt/stock/get?secid=100."+it.code+"&fields=f43,f44,f45,f46,f57,f58,f60,f124,f170&cb="+emCb;
       document.body.appendChild(s);
     };
@@ -1121,28 +1101,30 @@ function renderIndices(){
     const rows=mk.items.map(it=>{
       const diff=it.price-it.prev,pct=(diff/it.prev)*100;
       const cls=diff>=0?"pos":"neg",sign=diff>=0?"+":"";
-      return `<div class="idx-row" style="cursor:pointer" title="点击查看 ${esc(it.name)} 近60日走势" data-code="${esc(it.code)}" data-name="${esc(it.name)}"><span class="in" title="${esc(it.name)}">${esc(it.name)}</span><span class="p">${it.price.toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2})}</span><span class="d ${cls}">${sign}${diff.toFixed(2)} ${sign}${pct.toFixed(2)}%</span></div>`;
+      return `<div class="idx-row" style="cursor:pointer" title="点击查看 ${esc(it.name)} 近30日走势" data-code="${esc(it.code)}" data-name="${esc(it.name)}"><span class="in" title="${esc(it.name)}">${esc(it.name)}</span><span class="p">${it.price.toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2})}</span><span class="d ${cls}">${sign}${diff.toFixed(2)} ${sign}${pct.toFixed(2)}%</span></div>`;
     }).join("");
     let foot="";
-    if(idxLive&&idxFail)foot='<div class="idx-foot" style="color:#dc2626">部分实时拉取失败（韩股为本地快照）</div>';
-    else if(idxLive)foot='<div class="idx-foot">实时更新 '+new Date().toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"})+'</div>';
-    else if(idxFail)foot='<div class="idx-foot" style="color:#dc2626">实时拉取失败，当前为本地快照</div>';
+    if(mk.m==="韩股"){
+      foot='<div class="idx-foot">'+(idxLive?'东方财富实时 · 通达信未收录':(idxFail?'本地快照 · 通达信未收录，实时拉取失败':'东方财富实时 · 通达信未收录'))+'</div>';
+    }else{
+      foot='<div class="idx-foot">通达信问小达 · 快照 '+IDX_UPDATED+'</div>';
+    }
     return `<div class="idx-card"><div class="idx-head"><span class="idx-name">${esc(mk.m)}</span><span class="idx-tag">${esc(mk.tag)}</span></div>${rows}${foot}</div>`;
   }).join("");
 }
 /* 指数走势图：点击看板指数 → 弹窗 SVG 折线（近60交易日收盘价） */
 function openIdxChart(code,name){
   $("chartMask").style.display="flex";
-  $("chartTitle").textContent=name+" 近60日走势";
+  $("chartTitle").textContent=name+" 近30日走势";
   $("chartSub").textContent="加载中…";
   $("chartBody").innerHTML='<span style="color:var(--muted)">加载中…</span>';
-  let done=false;
-  const fail=()=>{ if(done)return; done=true; $("chartBody").innerHTML='<span style="color:#dc2626">走势数据拉取失败（网络或浏览器拦截），请联网后重试。</span>'; };
-  const t=setTimeout(fail,9000);
-  const render=rows=>{ if(done)return; done=true; clearTimeout(t); renderIdxChart(rows); };
   const krCodes=(idxData.find(mk=>mk.m==="韩股")||{items:[]}).items.map(it=>it.code);
   if(krCodes.indexOf(code)>=0){
-    /* 韩股：东财 kline（push2his → push2 → push2delay 兜底） */
+    /* 韩股：东方财富 kline（push2his → push2 → push2delay 兜底），通达信未收录 */
+    let done=false;
+    const fail=()=>{ if(done)return; done=true; $("chartBody").innerHTML='<span style="color:#dc2626">韩股走势拉取失败（网络或浏览器拦截），请联网后重试。</span>'; };
+    const t=setTimeout(fail,9000);
+    const render=rows=>{ if(done)return; done=true; clearTimeout(t); renderIdxChart(rows); };
     const hosts=["push2his.eastmoney.com","push2.eastmoney.com","push2delay.eastmoney.com"];
     const emCb="__k_"+Date.now();let hi=0;
     const tryHost=()=>{
@@ -1160,23 +1142,13 @@ function openIdxChart(code,name){
     };
     tryHost();
   }else{
-    /* A/港/美：腾讯 fqkline（返回 cbName={...} 赋值式，onload 后读取） */
-    const cb="__k_"+Date.now();
-    const s=document.createElement("script");
-    s.onload=()=>{
-      try{
-        const d=window[cb];
-        const node=d&&d.data&&d.data[code];
-        let rows=(node&&(node.day||node.qfqday))||[];
-        if(!rows.length){fail();return;}
-        rows=rows.map(r=>({date:r[0],close:+r[2]})).slice(-60);
-        render(rows);
-      }catch(e){fail();}
-      try{delete window[cb];}catch(e){}
-    };
-    s.onerror=fail;
-    s.src="https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param="+code+",day,,,60,qfq&_var="+cb;
-    document.body.appendChild(s);
+    /* 美股/A股/港股：使用通达信注入的近30日收盘序列（无需联网） */
+    const closes=idxKlines[code];
+    if(closes&&closes.length>=2){
+      renderIdxChart(closes.map(c=>({date:"",close:c})));
+    }else{
+      $("chartBody").innerHTML='<span style="color:#dc2626">该指数暂无通达信走势数据。</span>';
+    }
   }
 }
 function closeIdxChart(){$("chartMask").style.display="none";}
@@ -1191,7 +1163,8 @@ function renderIdxChart(rows){
   const pts=closes.map((v,i)=>X(i).toFixed(1)+","+Y(v).toFixed(1)).join(" ");
   const area=pts+" "+X(rows.length-1).toFixed(1)+","+(H-P)+" "+X(0).toFixed(1)+","+(H-P);
   const chg=((last-first)/first*100).toFixed(2);
-  $("chartSub").textContent=dates[0]+" 至 "+dates[dates.length-1]+" · 区间涨跌 "+chg+"%";
+  const ds=dates.filter(Boolean);
+  $("chartSub").textContent=(ds.length>=2?(ds[0]+" 至 "+ds[ds.length-1]+" · "):"")+"区间涨跌 "+chg+"%";
   $("chartBody").innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">
     <defs><linearGradient id="idxGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="${up?"#ef4444":"#10b981"}" stop-opacity="0.18"/>
@@ -1933,68 +1906,167 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;","
 function renderAll(){
   renderToday();renderOverview();renderHoldings();renderReviews();renderNotes();renderNews();renderDataBar();renderPortfolio();renderStatus();renderSectorFlow();renderIndices();renderAiCards();
 }
-/* AI 投研助手：妙想大模型检索快照（静态内联，非实时；数据由妙想抓取后写入 MX_CARDS） */
-window.MX_CARDS = {
- "updated": "2026-08-08 12:16",
+/* AI 投研助手：通达信问小达生成快照（由助理注入，非实时接口；数据写入 TDX_CARDS） */
+window.TDX_CARDS = {
+ "updated": "2026-08-08 21:00",
+ "source": "通达信问小达",
  "cats": [
   {
    "name": "AI选股",
    "items": [
     {
-     "title": "私募7月调研“钟情”科技：国产算力链成新共识",
-     "content": "在AI硬件板块调整之后，市场正在重新评估AI产业链不同环节的景气度和盈利兑现节奏。机构投资逻辑也正在发生变化，国产算力成为机构关注的重要投资主线。“国内算力资本开支预期优于海外，国产半导体（881121）链条韧性强于通信设备（881129）。”\n优美利投资总经理贺金龙对记者表示，美股云巨头财报表现分化，加剧了市场对于AI需求持续性的讨论。在他看来，AI硬件单边下跌阶段或已结束，市场将逐步进入震荡分化阶段。“国产链表现相对更强。”瀛赐基金亦认为，在近期震荡的科技行情下，国产产业链受到超节点及国产算力相关催化影响，表现出较强韧性。\n务扬私募基金董事长甄一男对记者表示，从产业周期（883436）角度来看，AI算力需求正在带动先进逻辑和高端…",
-     "date": "2026-08-07 10:34:00",
-     "source": "武汉市地方金融工作局",
-     "url": "https://jrj.wuhan.gov.cn/ztzl_57/xyrd/dcczbsc/202608/t20260807_2830936.shtml"
+     "type": "screener",
+     "title": "主力净流入 且 MACD金叉",
+     "desc": "A股共命中 127 只，取主力净额居前 10 只（数据截至 2026-08-07 收盘）",
+     "stocks": [
+      {
+       "code": "002281",
+       "name": "光迅科技",
+       "price": "193.04",
+       "chg": "10.00",
+       "note": "主力净额23.6亿"
+      },
+      {
+       "code": "600176",
+       "name": "中国巨石",
+       "price": "44.38",
+       "chg": "8.83",
+       "note": "主力净额11.9亿"
+      },
+      {
+       "code": "300223",
+       "name": "北京君正",
+       "price": "144.05",
+       "chg": "5.15",
+       "note": "主力净额6.1亿"
+      },
+      {
+       "code": "002636",
+       "name": "金安国纪",
+       "price": "65.40",
+       "chg": "9.02",
+       "note": "主力净额5.7亿"
+      },
+      {
+       "code": "603256",
+       "name": "宏和科技",
+       "price": "158.80",
+       "chg": "6.76",
+       "note": "主力净额5.3亿"
+      },
+      {
+       "code": "300666",
+       "name": "江丰电子",
+       "price": "252.54",
+       "chg": "5.83",
+       "note": "主力净额5.3亿"
+      },
+      {
+       "code": "001309",
+       "name": "德明利",
+       "price": "404.16",
+       "chg": "4.10",
+       "note": "主力净额5.2亿"
+      },
+      {
+       "code": "002371",
+       "name": "北方华创",
+       "price": "751.99",
+       "chg": "1.28",
+       "note": "主力净额4.8亿"
+      },
+      {
+       "code": "603186",
+       "name": "华正新材",
+       "price": "143.00",
+       "chg": "10.00",
+       "note": "主力净额4.6亿"
+      },
+      {
+       "code": "688766",
+       "name": "普冉股份",
+       "price": "393.63",
+       "chg": "5.02",
+       "note": "主力净额4.3亿"
+      }
+     ]
     },
     {
-     "title": "DeepSeek重启500亿元融资，机构：算力全产业链景气逻辑持续强化",
-     "content": "通信ETF华夏（515050），完整覆盖从紧缺的上游光芯片到受益于MPO/CPO/OCS新技术的光纤光缆、AI服务器、光互连、PCB、存储全链条。跟踪指数光模块CPO+PCB概念股权重合计超80%，其中CPO概念股权重超74%，PCB概念股权重超20%，相比同类通信ETF，独有成分股覆盖了兆易创新、东山精密、沪电股份、生益科技、深南电路、鹏鼎控股等存储、PCB及覆铜板龙头。\n场外联接（A类：008086；C类：008087）。\n云计算ETF华夏（516630）重仓AI算力、云服务、光模块、数据中心等核心赛道龙头，深度绑定AI算力爆发、国产替代加速、云计算AI原生转型三重红利。IDC算力租赁概念股权重占比近50%。场内综合费率仅0.2…",
-     "date": "2026-08-06 10:22:31",
-     "source": "每日经济新闻",
-     "url": "http://www.nbd.com.cn/rss/eastmoney/articles/4533733.html"
-    },
-    {
-     "title": "炬光科技:西安炬光科技股份有限公司2026年度向特定对象发行A股股票预案",
-     "content": "公司主要从事光子产业链上游的激光光源和原材料（“产生光子”）、光学元器件（“调控光子”）和光子产业链中游的光子应用模块、模组、子系统（“提供光子应用解决方案”）业务的研发、生产和销售，目前正在积极拓展全球光子工艺和制造服务，重点布局光通信、消费电子、泛半导体制程等应用方向。同行业国际龙头企业主要包括相干公司、德国业纳等，上述企业普遍拥有五十年以\n上发展历史，有丰厚的技术储备和人才积累，同时从事中下游的广泛业务，综合实力具有明显优势。公司在上游元器件细分领域存在一定技术优势和市场地位，但相比同行业国际龙头企业成立时间较短，存在综合规模较小等市场竞争劣势，在中下游产品布局上存在较大差距，总体仍处于研发投入和市场拓展阶段。如果不能加快向行…",
-     "date": "2026-08-08 00:17:58",
-     "source": "",
-     "url": "https://pdf.dfcfw.com/pdf/H2_AN202608071827755215_1.pdf"
-    },
-    {
-     "title": "国产模型与算力共振 AI全产业链景气度持续上升",
-     "content": "关注实际落地\n关于算力板块短期修复和长期展望，机构普遍认为，随着半年报披露企业最新AI收入占比，短期内行业将迎来估值修复，在中长期维度，各细分板块走势则取决于AI产品的实际落地应用以及营收表现。\n中银国际研报表示，随着大模型发展由“堆参数、做问答”转向Agent能力、更低推理成本与多模型协同，AI调用从低频问答转向高频、复杂、多步骤任务。Token价格下降并不必然压制算力总需求，叠加Agent多轮规划、工具调用带来的更高Token消耗，推理算力需求仍有望抬升。随着国产模型竞争力不断提升、应用向企业生产流程持续渗透，未来国产算力全产业链景气逻辑持续强化。开源证券表示，随着AI算力需求结构性增长，算力租赁以“按需付费、弹性扩容”的轻资产…",
-     "date": "2026-08-06 00:00:00",
-     "source": "中国证券报",
-     "url": "http://epaper.cs.com.cn/zgzqb/html/2026-08/06/nw.D110000zgzqb_20260806_4-A06.htm"
-    },
-    {
-     "title": "【策略月报】多行业联合红利资产7月报：从进攻到平衡：红利成为低波压舱石",
-     "content": "金融：基本面稳健，风偏切换推动银行板块重获关注。1）高股息、低估值的特性依然是银行股的底色，特别是在无风险利率下行的背景下，银行股的类债属性将持续吸引稳健资金。2）随着息差企稳、区域信贷需求回升和非息收入增长，部分优质银行将展现出较强的业绩弹性，估值有望从PB逻辑向PE逻辑切换。我们建议2026年重点关注以下三条投资主线：主线一：国家信用与红利基石，以国有大行+招行为代表。主线二：息差或率先回暖、财富管理业务能够释放较大弹性、信用成本走低带动ROE企稳的优质股份行和城商行，这背后映射的是成本优势和风控优势。建议关注：招商银行、中信银行、平安银行、宁波银行、江苏银行、南京银行。主线三：持续受益区域政策、业绩弹性较大的城商行。建议关注：…",
-     "date": "2026-08-07 21:05:18",
-     "source": "",
-     "url": ""
-    },
-    {
-     "title": "【策略月报】多行业联合红利资产7月报：从进攻到平衡：红利成为低波压舱石",
-     "content": "上半年高夏普主要由AI贡献，但下半年地缘政治（原油库存消耗）、9月议息会议、11月美国中期选举等事件扰动仍可能使市场波动率维持高位。因此无论对于险资还是公募底仓配置，下半年低波高股息品种或许具备较强配置诉求。结合股息率与波动率（近一年周度收益率的波动率）分布看，关注股息率较高且低波动的银行(股份行股息率5.1%/农商行4.6%/城商行4.4%/国有大行3.8%)、高速公路4.9%、白电4.7%、白酒4.3%、运营商4.3%、中药3.3%、港口3.2%等。华创证券 HUA CHUANG SECURITIES 策略月报\n2、筹码修复，关注二季度抛压释放后筹码有待修复的白酒/白电/工业金属/化工/石化/煤炭/保险等。二季度 AI 科技虹吸…",
-     "date": "2026-08-07 21:05:18",
-     "source": "",
-     "url": ""
-    },
-    {
-     "title": "北京农商银行-基金资讯",
-     "content": "两类红利指数选股逻辑各异差异化筛选A股高股息标的中证红利、中证红利低波动两大A股红利指数筛选标准各有侧重，对应不同特征的红利资产。中证红利指数（000922）是市场成熟的红利投资基准，聚焦具备持续分红能力的个股，其成分股需满足连续三年现金分红、市值及成交流动性等硬性门槛，再从样本池中优选股息率最高的百只个股，以股息率加权形成组合，行业主要分布于能源、银行、交通运输等板块，长期分红稳定性突出。中证红利低波动指数（H30269）则在分红标准之上增加波动约束，筛选条件更为严格。个股同样需满足三年连续分红、流动性达标等基础要求，并进一步优选股价波动率更低的50只龙头股，形成高股息叠加低波动的组合。指数银行板块权重偏高，搭配石油、电力、制造等…",
-     "date": "2026-08-05 00:00:00",
-     "source": "北京农商银行",
-     "url": "https://www.bjrcb.com/pc/cn/touzilicai/zixun/jjzx/20260805/219322.shtml"
-    },
-    {
-     "title": "7月以来涨幅超15%！红利不语，只是悄悄反弹？ - 21经济网",
-     "content": "324.22亿元；跟踪红利低波100规模最大的ETF是红利低波100ETF博时，最新规模达72.10亿元。\n其次是中证A500红利低波动指数。该指数是在A500这个“核心资产池”中，进一步筛选出高股息且股价稳健的公司。相比于覆盖全市场的红利低波100，它的风格更偏向大盘价值，行业和个股的分散度也更高。规模最大的是A500红利ETF国联安，最新规模超13亿元。\n第三是中证红利质量指数。该指数采用“红利+质量”双因子选股策略，选取50只分红稳定、股息率较高且盈利持续性较好的上市公司证券作为成份股，在股息率之外引入质量因子。该指数打破了以往“红利多银行”的固有标签，最新数据显示，前五大行业分别为有色金属（13.52%）、食品饮料（13.4…",
-     "date": "2026-08-06 20:23:00",
-     "source": "21经济网",
-     "url": "http://www.21jingji.com/article/20260806/herald/f5c6ab43f59838e5e9a8e27791afb52e.html"
+     "type": "screener",
+     "title": "高股息 且 低PE",
+     "desc": "A股共命中 100 只，取前 10 只（股息率/动态PE，数据截至 2026-08-07）",
+     "stocks": [
+      {
+       "code": "603113",
+       "name": "金能科技",
+       "price": "4.50",
+       "chg": "-1.10",
+       "note": "股息率6.3%"
+      },
+      {
+       "code": "603801",
+       "name": "志邦家居",
+       "price": "5.77",
+       "chg": "-2.37",
+       "note": "股息率6.8%"
+      },
+      {
+       "code": "000913",
+       "name": "钱江摩托",
+       "price": "11.48",
+       "chg": "-1.96",
+       "note": "股息率9.6%"
+      },
+      {
+       "code": "002572",
+       "name": "索菲亚",
+       "price": "8.14",
+       "chg": "-2.28",
+       "note": "股息率9.8%"
+      },
+      {
+       "code": "300533",
+       "name": "冰川网络",
+       "price": "15.24",
+       "chg": "-0.33",
+       "note": "股息率9.4%"
+      },
+      {
+       "code": "600866",
+       "name": "星湖科技",
+       "price": "4.43",
+       "chg": "0.00",
+       "note": "股息率8.6%"
+      },
+      {
+       "code": "600067",
+       "name": "冠城新材",
+       "price": "2.73",
+       "chg": "-1.44",
+       "note": "股息率9.0%"
+      },
+      {
+       "code": "002582",
+       "name": "好想你",
+       "price": "10.02",
+       "chg": "-0.50",
+       "note": "股息率5.9%"
+      },
+      {
+       "code": "601668",
+       "name": "中国建筑",
+       "price": "4.52",
+       "chg": "-1.09",
+       "note": "股息率6.0% PE3.36"
+      },
+      {
+       "code": "601818",
+       "name": "光大银行",
+       "price": "3.05",
+       "chg": "-0.33",
+       "note": "股息率5.7% PE3.93"
+      }
+     ]
     }
    ]
   },
@@ -2002,60 +2074,20 @@ window.MX_CARDS = {
    "name": "板块分析",
    "items": [
     {
-     "title": "半导体板块集体爆发，电子气体龙头20CM涨停，半导体设备ETF易方达（159558）年内规模增速领跑同标的产品",
-     "content": "半导体板块集体爆发，电子气体龙头20CM涨停，半导体设备ETF易方达（159558）年内规模增速领跑同标的产品半导体板块今日集体爆发，中巨芯-U大涨20%封板，有研硅涨超17%，江化微、康强电子、有研新材、金海通均涨停。截至收盘，中证半导体材料设备主题指数上涨9.5%，中证芯片产业指数上涨6.3%，上证科创板芯片指数上涨6.2%，上证科创板芯片设计主题指数上涨5.1%。同花顺iFinD数据显示，截至昨日，半导体设备ETF易方达（159558，联接基金A/C：021893/021894）最新规模超174亿元，较年初增长约10倍，年内规模增速领跑同标的产品。",
-     "date": "2026-08-05 18:34:29",
-     "source": "财联社",
-     "url": "https://www.cls.cn/detail/2446511"
+     "type": "news",
+     "title": "半导体板块集体爆发，ETF领涨",
+     "content": "8月5日半导体板块集体爆发：中证半导体材料设备主题指数涨9.5%，芯片产业指数涨6.3%，科创芯片指数涨6.2%。中巨芯-U涨20%封板，江化微、康强电子、有研新材等多股涨停。半导体设备ETF易方达(159558)最新规模超174亿元，较年初增长约10倍，年内规模增速领跑同标的产品。AI数据中心需求外溢、全球芯片涨价预期升温为主线逻辑。",
+     "source": "证券之星",
+     "date": "2026-08-05",
+     "url": "https://fund.stockstar.com/SS2026080500038998.shtml"
     },
     {
-     "title": "半导体板块盘中走强，机构称AI正驱动全球半导体进入新一轮资本开支上行周期|异动情报",
-     "content": "南方财经8月7日电，8月7日，半导体板块盘中上涨3.16%，相关成分股中，锴威特（688693）上涨19.99%，国科微（300672）上涨13.47%，颀中科技（688352）上涨11.97%，有研新材（600206）上涨10.00%，芯朋微（688508）上涨9.52%。 　　中信证券研报指出，AI正驱动全球半导体进入新一轮资本开支上行周期，先进逻辑与存储形成扩产共振，行业已从传统周期复苏转向AI与存储超级周期主导的结构性扩张；预计到2028年全球半导体设备市场规模将超过2900亿美元，中国市场有望接近1000亿美元，国产设备厂商在技术突破与下游验证加速背景下迎来长期成长机遇。 　　查看原文： （文章来源：南方财经网）",
-     "date": "2026-08-07 12:44:00",
-     "source": "南方财经网",
+     "type": "listen",
+     "title": "人工智能板块：资源品供给收紧主导多空",
+     "content": "AI智能听整体权重85。关键事件：①刚果(金)禁止铜钴精矿出口，LME铜价日内涨1.8%，钴价Q3上行预期；②美国禁止钨废料出口(8/27生效)，钨价暴涨，2026-2028全球供需缺口扩至1.85/1.88/1.92万吨；③钼行业持续景气，2026-2028缺口扩至2.2/3.4/3.9万金属吨。整体利好上游资源与关键材料方向，关注铜钴、钨、钼产业链。",
+     "source": "通达信AI智能听",
+     "date": "2026-08-07",
      "url": ""
-    },
-    {
-     "title": "武汉市经济和信息化局",
-     "content": "国内半导体巨头华中总部落户武汉！来源：发布日期：2026-08-06 11:09分享：近日，中微半导体设备（上海）股份有限公司（简称中微公司）华中总部正式落户光谷，项目聚焦核心半导体设备研发，已于7月28日完成武汉子公司注册，预计明年初正式投入运营。\n中微公司成立于2004年，是国内半导体设备龙头企业，已开发出50多种高端半导体设备，包括26种高能和低能等离子体刻蚀机设备，24种各类薄膜设备、化学机械抛光设备和量检测设备。刻蚀设备已覆盖65纳米到3纳米工艺节点，刻蚀和薄膜设备的加工精度已经达到了原子级水平。累计已有超过8800个反应台在国内外220余条生产线实现量产。2025年实现营收约123.8亿元，经营业绩创历史新高，未来整体生…",
-     "date": "2026-08-06 11:09:00",
-     "source": "武汉市经济和信息化局门户网站",
-     "url": "https://jxj.wuhan.gov.cn:443/xwzx_9/tpxw/202608/t20260807_2831004.html"
-    },
-    {
-     "title": "半导体板块持续吸金，芯片ETF国泰（512760）近30日吸金超19亿元",
-     "content": "资金呈现持续布局的态势。芯片ETF国泰（512760）近30日资金净流入规模高达19.11亿元，凸显了市场资金对半导体产业长期价值的认可。在资金的持续涌入下，该ETF最新规模已达到101.67亿元。\n从产业基本面看，半导体芯片作为数字经济的基石，是推动人工智能、5G通信、物联网、新能源汽车等前沿技术发展的核心驱动力。当前，在全球科技竞争加剧和国内产业升级的双重驱动下，半导体产业链的自主可控和技术突破已成为国家战略的重要组成部分，行业景气度具备长期支撑。\n芯片ETF国泰（512760）跟踪的中华半导体芯片指数，旨在全面追踪沪深市场中半导体芯片行业上市公司的整体表现。其成分股覆盖了从上游的半导体材料、核心设备，到中游的芯片设计、晶圆制造…",
-     "date": "2026-08-05 11:07:01",
-     "source": "每日经济新闻",
-     "url": "http://www.nbd.com.cn/rss/eastmoney/articles/4532629.html"
-    },
-    {
-     "title": "创新药板块10股涨停！领涨龙头4连板，封单18.76万手！风口又回来了？",
-     "content": "本报记者 梁傲男\n7月9日，国家卫生健康委、国家中医药局、国家疾控局联合发布《国家基本药物目录（2026年版）》。新版目录结合医药产业创新发展现状，共收录了16种创新药，其中包括4种国产Ⅰ类新药。\n国家卫生健康委药政司司长龚向光表示，近年来，我国药品研发快速发展，大量创新药上市应用，涉及肿瘤、神经系统疾病、免疫系统疾病等多个疾病领域，让群众用药有了更多的选择。这次国家基本药物目录更新调整，我们尝试将创新药纳入遴选的调整范围，为今后更多的创新药进入基本药物目录探索一条可行的路子。“下一步，国家卫生健康委将结合医药产业创新发展，推进创新药规范应用，让医药创新研发成果更好、更快惠及人民群众。同时，根据《国家基本药物目录管理办法》规定，将在…",
-     "date": "2026-08-07 12:05:00",
-     "source": "证券日报网",
-     "url": "http://www.zqrb.cn/stock/bankuaijujiao/2026-08-07/A1786069057979.html"
-    },
-    {
-     "title": "创新药板块10股涨停！领涨龙头4连板，封单18.76万手！风口又回来了？-证券日报网-证券日报网",
-     "content": "华泰证券研报认为，创新药支持政策正从审评审批、医保准入延伸至基药目录、基层配备、规范使用及上下级医疗机构用药衔接等环节，有望提升国产创新药临床可及性，延续《全链条支持创新药发展实施方案》以来的政策导向。\n（编辑才山丹）-证券日报网•市场快讯|10:30|中复神鹰拟定增募资38.93亿元扩充.\n||-|-||09:57|宇树科技战配名单出炉社保基金位.\n||09:53|福瑞达拟引入山东国投为战略投资者.\n||09:06|大为股份：简易程序定增圆满收官.\n||01:09|小蓝灯停了L3近了智驾标准配套工.\n||01:09|三大维度激活驾驶辅助真实价值||01:09|优化产品体验、筑牢安全体系、打消.\n||01:09|多家公司更新回购进度…",
-     "date": "2026-08-07 12:05:00",
-     "source": "证券日报网",
-     "url": "http://www.zqrb.cn/stock/bankuaijujiao/2026-08-07/A1786069057979.html"
-    },
-    {
-     "title": "创新药板块持续走高，科创创新药ETF、创新药ETF、生物医药ETF涨超4%-财经-金融界",
-     "content": "创新药方面，中国创新药全球竞争力持续加强，政策支持、BD出海及商业化盈利兑现的产业逻辑不变。海外大药企面临专利悬崖及管线补充需求，中国企业研发效率和成本优势突出，Co-Co模式逐步增多，反映中国创新药企业合作话语权持续提升。国内政策端持续鼓励创新，《政府工作报告》将生物医药列为“新兴支柱产业”，《关于健全药品价格形成机制的若干意见》明确优化创新药首发价格机制。当前板块正由“估值驱动”向“业绩+全球化兑现驱动”转变，已达成BD的产品逐步进入海外关键临床、注册上市及商业化分成兑现阶段，2026年ESMO年会重要数据、重磅BD及新技术突破仍将构成催化。\n重点关注具备差异化创新能力、全球BIC潜质及商业化放量能力的企业，同时关注创新转型顺利…",
-     "date": "2026-08-07 11:42:55",
-     "source": "金融界",
-     "url": "https://finance.jrj.com.cn/2026/08/07114258041090.shtml"
-    },
-    {
-     "title": "20cm速递| 创新药板块强势拉升，科创创新药ETF国泰（589720）盘中涨超6%",
-     "content": "创新药作为医药健康领域技术壁垒最高、最具成长潜力的细分赛道，其发展不仅关系到国民健康水平的提升，也是国家科技战略的重要组成部分。科创板作为“硬科技”企业的聚集地，为众多创新药企提供了广阔的融资和发展平台，使其能够持续投入高昂的研发，推动更多创新成果的转化落地。科创创新药ETF国泰（589720）紧密跟踪上证科创板创新药指数，该指数从科创板中精心选取不超过30家在创新药领域具备核心竞争力的上市公司作为样本。通过投资该ETF，投资者不仅可以便捷地一键布局科创板中最具代表性的一批创新药企业，还能有效分散投资单一股票可能面临的研发失败或市场波动风险，从而更好地分享中国生物医药产业创新升级所带来的时代红利。\n风险提示：提及个股仅用于行业事件分…",
-     "date": "2026-08-07 14:29:15",
-     "source": "每日经济新闻",
-     "url": "http://www.nbd.com.cn/rss/eastmoney/articles/4535108.html"
     }
    ]
   },
@@ -2063,143 +2095,53 @@ window.MX_CARDS = {
    "name": "政策解读",
    "items": [
     {
-     "title": "精准施策营造适宜货币金融环境",
-     "content": "近日，两场重要会议接力为下半年货币金融工作锚定航向。\n7月30日，中央政治局召开会议分析研究当前经济形势并部署下半年经济工作，强调“实施好更加积极的财政政策和适度宽松的货币政策”“综合运用并适时调整货币政策工具”。\n8月1日，中国人民银行召开下半年工作会议，对标中央部署细化落实举措。\n结合上半年金融统计数据可以看出，我国货币政策在延续“适度宽松”基调上，正根据经济运行节奏精准调校力度与重点，持续为高质量发展筑牢金融支撑、营造适宜环境。\n政策效果持续显现　　今年以来，中国人民银行出台了一系列货币金融政策，各项工作正有力有效推进。政策落地效果如何，金融数据是最直观的“晴雨表”。近期公布的上半年金融统计数据印证了适度宽松货币政策的支撑作用…",
-     "date": "2026-08-08 08:15:00",
-     "source": "经济日报",
+     "type": "news",
+     "title": "政治局会议：宏观政策重心向稳增长倾斜",
+     "content": "7月30日政治局会议重提逆周期调节，表明宏观政策重心向稳增长进一步倾斜，下半年推出增量政策可能性上升。货币政策方面，降准降息仍在工具箱、注重相机抉择；财政端若修复不及预期有望接续加力；扩内需表述较4月深入挖掘内需潜力更积极。资本市场投融资综合改革将强化市场韧性。",
+     "source": "中国证券报",
+     "date": "2026-08-07",
+     "url": "https://www.cs.com.cn/qs/2026/08/07/detail_2026080710030018.html"
+    },
+    {
+     "type": "macro",
+     "title": "6月金融数据：人民币贷款新增1.77万亿",
+     "content": "6月人民币贷款新增17650亿元，较5月(4965亿)显著放量；贷款核销3188亿元。季末信贷冲量明显，但实体融资需求回暖的持续性仍需观察。社融口径下上半年人民币贷款累计增量可观，货币供应量增长与经济增长、价格总水平预期目标相匹配。",
+     "source": "通达信问小达",
+     "date": "2026-08",
      "url": ""
-    },
-    {
-     "title": "重申“适度宽松”基调  货币政策助力“十五五”良好开局",
-     "content": "政策基调保持稳定 预留增量调控空间\n中国人民大学重阳金融研究院研究员衣英男向《中国经营报》记者分析，重申“适度宽松”基调，作用在于稳定预期，巩固需求修复的基础。放眼全球，主要经济体货币政策走势分化，外部利率环境和跨境资本流动的不确定性仍然较高。坚持以我为主、保持基调稳定，既是国内逆周期调节的需要，也为应对外部冲击保留了政策回旋余地。同时，2026年是“十五五”开局之年，政治局会议提出“努力实现‘十五五’良好开局”，下半年宏观政策加大力度的方向是明确的。对比4月、7月两次政治局会议的政策表述变化，宏观政策从“精准有效实施更加积极的财政政策和适度宽松的货币政策”调整为“实施好更加积极的财政政策和适度宽松的货币政策”。在民生银行首席经济学…",
-     "date": "2026-08-08 02:07:21",
-     "source": "中国经营网",
-     "url": "http://www.cb.com.cn/index/show/bzyc/cv/cv135287521642"
-    },
-    {
-     "title": "精准施策营造适宜货币金融环境",
-     "content": "从融资成本看，6月，新发放企业贷款加权平均利率约为3%，比上年同期低约20个基点；新发放个人住房贷款利率约为3.1%，与上年同期基本持平。从结构上看，一方面，信贷结构持续优化，信贷资金更多向科创、绿色、民营企业等重点领域和薄弱环节倾斜。另一方面，融资结构整体变迁，贷款“降速提质”的同时债券融资明显增加，反映了中国经济结构深度调整和经济增长动能新旧转换，也反映了金融体系的动态适配和金融供给侧结构性改革持续深化，是长期性、趋势性的变化。\n“总体来看，上半年，中国人民银行实施适度宽松的货币政策，总量政策更多以创造适宜的货币金融环境为主，维持社会融资成本低位运行；结构性政策优化加力，与财政政策形成协同配合，支持重点领域发展。同时，继续推进货…",
-     "date": "2026-08-08 08:15:00",
-     "source": "经济日报",
-     "url": ""
-    },
-    {
-     "title": "精准施策营造适宜货币金融环境",
-     "content": "远东资信研究院副院长张林分析，下半年财政政策仍具备较大发力空间，而货币政策在降准降息方面空间相对有限，增量政策预计将以结构性工具为主，突出精细化调节特征。降准降息等总量型工具更可能在出口出现波动、固定资产投资修复偏慢、服务消费扩容效果不及预期等情形下择机使用。“结合央行下半年工作会议的具体举措，可以看出政策更具灵活性。”董希淼说，比如“增强信贷投放均衡性”强调信贷节奏平稳，避免大起大落；“规范信贷市场经营行为，促进降低融资中间费用”着眼微观秩序，压缩隐性融资成本，提高经营主体获得感；“持续评估完善货币政策框架”表明利率调控等机制将持续优化。总体而言，货币政策将继续坚持适度宽松的取向，在“适时调整”中把握好力度与节奏，兼顾稳增长、调结…",
-     "date": "2026-08-08 08:15:00",
-     "source": "经济日报",
-     "url": ""
-    },
-    {
-     "title": "扩内需促消费 多地二季度持续加力_中国商报网",
-     "content": "进入二季度后，已有多个省份出台了促消费相关政策。4月22日，《吉林省提振消费专项行动实施方案》印发，其中提出2025年省级财政安排3亿元，省与市或县1:1配比后，发放6亿元消费券，支持各地开展促销活动；同日，辽宁省印发了《辽宁省提振消费6条政策》，决定在全省商贸领域开展提振消费支持行动，最高给予100万元的激励。广东省召开省政府常务会议，审议《广东省提振消费专项行动实施方案》，强调要全力挖掘新的消费增长点，优化离境退税“即买即退”服务，积极促进入境消费，结合五一、端午假期推出系列文旅促消费活动，抓住十五全运会契机掀起体育消费、健康消费热潮，大力开发人工智能、机器人、低空经济等新技术应用场景，加快培育新型消费。浙江省则强调要抢抓五一消…",
-     "date": "2026-08-08 00:00:00",
-     "source": "中国商报网",
-     "url": "https://www.zgswcn.com/news.html?aid=266631&t=1786129819126"
-    },
-    {
-     "title": "万亿市场！大规模设备更新和消费品以旧换新行动来了！_中国商报网",
-     "content": "@农业领域持续实施好农业机械报废更新补贴政策，结合农业生产需要和农业机械化发展水平阶段，扎实推进老旧农业机械报废更新，加快农业机械结构调整。\n@教育领域推动符合条件的高校、职业院校（含技工院校）更新置换先进教学及科研技术设备，提升教学科研水平。严格落实学科教学装备配置标准，保质保量配置并及时更新教学仪器设备。\n@文旅领域推进索道缆车、游乐设备、演艺设备等文旅设备更新提升。\n@医疗领域加强优质高效医疗卫生服务体系建设，推进医疗卫生机构装备和信息化设施迭代升级，鼓励具备条件的医疗机构加快医学影像、放射治疗、远程诊疗、手术机器人等医疗装备更新改造。推动医疗机构病房改造提升，补齐病房环境与设施短板。这些产品，以旧换新啦！\n@汽车加大政策支持…",
-     "date": "2026-08-08 00:00:00",
-     "source": "中国商报网",
-     "url": "https://www.zgswcn.com/news.html?aid=171830&t=1786129950224"
-    },
-    {
-     "title": "发挥财政金融协同促内需更强效应",
-     "content": "统计显示，上半年，新发放相关领域中小微企业贷款、设备更新贷款、服务业经营主体贷款、个人消费贷款4项贷款合计超17万亿元，同比增长4.6%。2项促消费政策惠及居民消费约1.31万亿元，约9900万人次享受到贴息红利。与此相对应，上半年服务零售额增速突出，明显快于商品零售额；中小微民营企业获得银行授信额度大幅增加，获贷率稳步提升。一系列数据显示，财政金融协同的政策组合拳有效发挥了促消费、扩投资的突出作用。同时还要看到，当前扩大内需依然面临多重挑战，居民消费意愿偏弱，民间投资活力也有待进一步激发，尚需宏观政策的加力支持、提振。对财政金融协同促内需政策而言，作为一项重要创新，也需持续优化、完善，更好地发挥效能。实际上，今年个人消费贷款贴息、…",
-     "date": "2026-08-03 05:55:31",
-     "source": "经济日报",
-     "url": ""
-    },
-    {
-     "title": "澄江市政府信息公开",
-     "content": "（三）升级消费场景载体，培育新型消费增长引擎一是做强特色夜间消费。统筹城区、广龙、右所夜市资源统一规范化运营，集聚湖鲜餐饮、文创、休闲等多元业态，扩大夜间经济规模。二是提质数字消费动能。常态化开展商户线上运营、直播短视频培训，完善蓝莓冷链仓储配链条，拓宽农特产品线上销路。三是补齐中高端消费短板。精准招引各类新新业态，丰富本地多层次消费供给，减少中高端消费外流，挖掘消费全新增长潜力。\n（四）深化促消费政策落地，持续提振消费信心一是拓宽居民增收渠道。依托蓝莓特色农业、抚仙湖文旅两大主导产业，完善本地务工、创业扶持政策，探索有效的联农带农机制，打好保民生与提振消费政策组合拳。二是持续畅通农产品产销对接渠道，线下拓展与商超、景区、商圈等合作…",
-     "date": "2026-08-07 18:06:00",
-     "source": "澄江市人民政府",
-     "url": "https://www.yncj.gov.cn/cjxzfxxgk/cjxtjjtjfxxx/20260807/1674674.html"
     }
    ]
   }
  ]
 };
-/* AI 投研助手：妙想实时对话（前端只 fetch 后端 /api/chat，密钥留后端） */
-let aiMessages=[];let aiThinking=false;
-function aiItemHtml(it){
+/* AI 投研助手：通达信问小达生成快照（助理调用 tdx 工具实时生成后注入，非实时接口） */
+function renderAiCards(){
+  const data=window.TDX_CARDS;
+  const tabsEl=$("aiTabs"),bodyEl=$("aiBody"),upd=$("aiUpdated");
+  if(!data||!data.cats||!data.cats.length){if(bodyEl)bodyEl.innerHTML='<div class="hint">投研内容未加载</div>';return;}
+  if(upd)upd.textContent="更新于 "+(data.updated||"")+" · 数据源 "+(data.source||"通达信问小达");
+  let active=data.cats[0].name;
+  const draw=()=>{
+    const cat=data.cats.find(c=>c.name===active)||data.cats[0];
+    bodyEl.innerHTML=(cat.items||[]).map(renderAiItem).join("")||'<div class="hint">暂无内容</div>';
+  };
+  tabsEl.innerHTML=data.cats.map(c=>`<span class="ai-tab${c.name===active?" on":""}" data-c="${esc(c.name)}">${esc(c.name)}</span>`).join("");
+  tabsEl.querySelectorAll(".ai-tab").forEach(t=>t.onclick=()=>{active=t.dataset.c;tabsEl.querySelectorAll(".ai-tab").forEach(x=>x.classList.toggle("on",x.dataset.c===active));draw();});
+  draw();
+}
+function renderAiItem(it){
+  if(it.type==="screener"){
+    const rows=(it.stocks||[]).map(s=>{
+      const c=Number(s.chg);const cls=c>0?"up":(c<0?"down":"");const sign=c>0?"+":"";
+      return `<tr><td>${esc(s.code)}</td><td>${esc(s.name)}</td><td class="num">${esc(s.price)}</td><td class="num ${cls}">${sign}${esc(s.chg)}%</td><td class="note">${esc(s.note||"")}</td></tr>`;
+    }).join("");
+    return `<div class="ai-item"><div class="ai-item-head"><span class="ai-item-title">${esc(it.title)}</span><span class="ai-tag">选股</span></div><div class="ai-item-content">${esc(it.desc||"")}</div><table class="ai-stocks"><thead><tr><th>代码</th><th>名称</th><th>现价</th><th>涨跌幅</th><th>备注</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
   const meta=[it.source,it.date].filter(Boolean).join(" · ");
   const link=it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener">查看原文 ↗</a>`:"";
-  return `<div class="ai-item"><div class="ai-item-title">${esc(it.title)}</div><div class="ai-item-content">${esc(it.content)}</div><div class="ai-item-meta">${esc(meta)} ${link}</div></div>`;
-}
-function aiItemsBubble(items){
-  const list=(items||[]).map(aiItemHtml).join("")||'<div class="hint">未检索到相关内容</div>';
-  return `<div class="ai-items">${list}</div>`;
-}
-function renderAiMsgs(){
-  const box=$("aiMsgs");if(!box)return;
-  box.innerHTML=aiMessages.map(m=>{
-    if(m.role==="user")return `<div class="ai-msg user"><div class="ai-bubble">${esc(m.text)}</div></div>`;
-    if(m.role==="typing")return `<div class="ai-msg ai"><div class="ai-bubble">思考中…</div></div>`;
-    if(m.role==="ai")return `<div class="ai-msg ai"><div class="ai-bubble">${m.html}</div></div>`;
-    return "";
-  }).join("");
-  box.scrollTop=box.scrollHeight;
-}
-function setAiLive(on){
-  const el=$("aiLive");if(!el)return;
-  el.textContent=on?"● 实时已连接":"● 离线快照";
-  el.classList.toggle("on",on);
-}
-async function fetchAI(q){
-  const ctrl=new AbortController();
-  const t=setTimeout(()=>ctrl.abort(),13000);
-  try{
-    const r=await fetch("/api/chat?q="+encodeURIComponent(q),{signal:ctrl.signal});
-    clearTimeout(t);
-    if(!r.ok)throw new Error("HTTP "+r.status);
-    const d=await r.json();
-    if(d&&d.ok&&d.items){setAiLive(true);return {ok:true,html:aiItemsBubble(d.items)};}
-    if(d&&d.ok)return {ok:true,html:aiItemsBubble([])};
-    throw new Error((d&&d.error)||"空结果");
-  }catch(e){clearTimeout(t);return {ok:false,err:String((e&&e.message)||e)};}
-}
-async function sendToAI(q,fallbackCat){
-  q=(q||"").trim();
-  if(!q||aiThinking)return;
-  aiThinking=true;const btn=$("aiSend");if(btn)btn.disabled=true;
-  aiMessages.push({role:"user",text:q});
-  aiMessages.push({role:"typing"});
-  renderAiMsgs();
-  const res=await fetchAI(q);
-  aiMessages.pop();
-  if(res.ok){
-    aiMessages.push({role:"ai",html:res.html});
-  }else{
-    const fb=window.MX_CARDS;let fbHtml="";
-    if(fallbackCat&&fb&&fb.cats){const cat=fb.cats.find(c=>c.name===fallbackCat);if(cat)fbHtml=aiItemsBubble(cat.items);}
-    const note=fbHtml
-      ? `<div class="ai-fallback">⚠️ 实时对话未连接（未启动本地后端 server.py），已显示离线快照</div>`+fbHtml
-      : `<div class="ai-fallback">⚠️ 实时对话未连接。请在本机运行 <b>server.py</b> 启动后端后重试。</div>`;
-    aiMessages.push({role:"ai",html:note});
-    setAiLive(false);
-  }
-  aiThinking=false;if(btn)btn.disabled=false;
-  renderAiMsgs();
-}
-function renderAiCards(){
-  const tabsEl=$("aiTabs");if(!tabsEl)return;
-  const quick=[
-    {name:"AI选股",q:"请给一些当前市场环境下的AI选股思路和关注方向"},
-    {name:"板块分析",q:"请分析近期热门板块的资金动向、景气度与龙头公司"},
-    {name:"政策解读",q:"请解读近期与A股资本市场相关的政策动向与影响"}
-  ];
-  aiMessages=[{role:"ai",html:'<div class="ai-welcome">你好，我是 <b>AI 投研助手</b>。可以点上方标签，或直接输入你的问题（AI选股 / 板块分析 / 政策解读等）。连接本地后端后为实时对话。</div>'}];
-  tabsEl.innerHTML=quick.map(k=>`<span class="ai-tab" data-q="${esc(k.q)}" data-c="${esc(k.name)}">${esc(k.name)}</span>`).join("");
-  tabsEl.querySelectorAll(".ai-tab").forEach(t=>t.onclick=()=>sendToAI(t.dataset.q,t.dataset.c));
-  const inp=$("aiInput"),btn=$("aiSend");
-  const go=()=>{const v=(inp.value||"").trim();if(v){sendToAI(v,null);inp.value="";}};
-  if(btn)btn.onclick=go;
-  if(inp)inp.onkeydown=e=>{if(e.key==="Enter")go();};
-  renderAiMsgs();
-  fetch("/api/health").then(r=>{if(r.ok)setAiLive(true);else setAiLive(false);}).catch(()=>setAiLive(false));
+  const tagMap={news:"资讯",listen:"多空事件",macro:"宏观数据"};
+  const tag=`<span class="ai-tag">${tagMap[it.type]||"资讯"}</span>`;
+  return `<div class="ai-item"><div class="ai-item-head"><span class="ai-item-title">${esc(it.title)}</span>${tag}</div><div class="ai-item-content">${esc(it.content)}</div><div class="ai-item-meta">${esc(meta)} ${link}</div></div>`;
 }
 loadAll();renderAll();
 /* 板块资金流：首屏先展示本地快照（若有），随后始终尝试实时拉取覆盖 */
