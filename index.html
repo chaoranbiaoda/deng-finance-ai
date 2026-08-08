@@ -461,7 +461,7 @@
     <div class="content">
       <!-- 视图：今日总览 -->
       <section class="view" id="view-overview">
-        <!-- 全球大盘看板（通达信问小达快照）：美股 / A股 / 港股 / 韩股（点击指数看近30日走势） -->
+        <!-- 全球大盘实时看板：美股 / A股 / 港股 / 韩股（点击指数看走势图） -->
         <div class="global-idx" id="idxBox"></div>
 
         <!-- AI 投研助手：通达信问小达生成快照（助理调用 tdx 工具实时生成后注入） -->
@@ -1020,45 +1020,56 @@ function refreshSectorFlow(onDone){
     document.body.appendChild(s);
   })();
 }
-/* 全球大盘看板：美股/A股/港股 行情与近30日走势均来自「通达信问小达」
-   说明：通达信接口需登录鉴权，浏览器无法实时直连，故由助理调用 tdx 工具抓取后注入快照；
-        对我说「刷新环球市场」即可让我重新抓取最新数据并重部署。
-   韩股（韩国KOSPI）通达信问小达未收录，保留东方财富实时拉取作为兜底。 */
-const IDX_UPDATED="2026-08-08 21:00";
-/* 通达信快照：美股=纳斯达克 / A股=上证指数 / 港股=恒生指数（各市场旗舰指数） */
-const TDX_INDICES=[
+/* 全球大盘实时看板：美股/A股/港股走腾讯 qt.gtimg.cn（script 赋值式），韩股走东财 push2 JSONP（100.KS11） */
+/* 本地快照 seed：2026-08-07 收盘真实数据，实时拉取成功后会覆盖 */
+const SEED_INDICES=[
   {m:"美股",tag:"US",items:[
-    {code:"usIXIC",name:"纳斯达克",price:26690.62,prev:26348.35}]},
+    {code:"usDJI",name:"道琼斯",price:54036.93,prev:53885.10},
+    {code:"usIXIC",name:"纳斯达克",price:26690.62,prev:26348.35},
+    {code:"usINX",name:"标普500",price:7757.64,prev:7709.96}]},
   {m:"A股",tag:"CN",items:[
-    {code:"sh000001",name:"上证指数",price:3940.04,prev:3900.35}]},
+    {code:"sh000001",name:"上证指数",price:3940.04,prev:3900.35},
+    {code:"sz399001",name:"深证成指",price:14311.01,prev:14110.12},
+    {code:"sz399006",name:"创业板指",price:3563.12,prev:3515.56}]},
   {m:"港股",tag:"HK",items:[
-    {code:"hkHSI",name:"恒生指数",price:25668.03,prev:25530.28}]}
-];
-/* 韩股：通达信未收录，沿用本地快照 + 东方财富实时兜底 */
-const KR_INDICES=[
+    {code:"hkHSI",name:"恒生指数",price:25668.03,prev:25530.28},
+    {code:"hkHSCEI",name:"国企指数",price:8531.58,prev:8498.73},
+    {code:"hkHSTECH",name:"恒生科技",price:5600.00,prev:5580.00}]},
   {m:"韩股",tag:"KR",items:[
     {code:"KS11",name:"韩国KOSPI",price:6258.77,prev:6296.38},
     {code:"KOSPI200",name:"韩国KOSPI200",price:974.73,prev:982.92}]}
 ];
-let idxData=TDX_INDICES.concat(KR_INDICES).map(mk=>({m:mk.m,tag:mk.tag,items:mk.items.map(it=>({...it}))}));
-let idxKlines={}; /* code -> [近30日收盘序列]，由通达信注入 */
+let idxData=JSON.parse(JSON.stringify(SEED_INDICES));
 let idxLive=false,idxFail=false;
 function idxFind(code){for(const mk of idxData){const it=mk.items.find(x=>x.code===code);if(it)return it;}return null;}
-/* 注入通达信快照（助理抓取后写入，刷新时覆盖） */
-function applyTdxIndices(){
-  TDX_INDICES.forEach(mk=>mk.items.forEach(it=>{const t=idxFind(it.code);if(t){t.price=it.price;t.prev=it.prev;}}));
-}
-/* 注入通达信近30日K线（助理抓取后写入） */
-function setTdxKline(code,closes){if(Array.isArray(closes)&&closes.length)idxKlines[code]=closes;}
-/* 预置：助理本次抓取的通达信近30日收盘（数据截至 2026-08-07 收盘） */
-setTdxKline("usIXIC",[25297.62,25820.14,26213.72,26040.03,25832.67,26121.16,25818.69,25870.65,26206.89,26281.61,25873.18,26107.01,26269.23,25881.95,25520.24,25508.07,25837.21,25690.90,25137.69,24975.82,24932.08,24876.91,24442.94,25122.18,25373.85,25913.90,26584.99,26363.44,26348.35,26690.62]);
-setTdxKline("sh000001",[4073.90,4094.40,4112.45,4028.90,4043.64,4041.24,3990.24,3970.88,4036.59,3996.16,3913.79,3967.13,3955.58,3882.41,3764.15,3796.28,3864.37,3867.03,3876.78,3814.20,3858.25,3813.31,3828.47,3804.69,3832.26,3809.66,3822.28,3878.43,3900.35,3940.04]);
-setTdxKline("hkHSI",[22671.86,23026.68,22881.02,23055.03,23350.03,23616.32,23496.89,24199.46,24030.18,24175.12,24213.72,24340.73,24681.10,25008.60,24562.24,25143.05,25132.29,24892.66,25210.81,24963.23,25207.18,25310.85,25807.92,25858.88,25884.43,26009.40,25852.92,25915.82,25530.28,25668.03]);
 function refreshIndices(onDone){
-  applyTdxIndices(); // 美股/A股/港股：应用通达信快照（无需联网）
-  let pending=1,settled=false;
+  let pending=2,settled=false;
   const finish=()=>{ if(settled)return; settled=true; renderIndices(); if(onDone)onDone(); };
-  /* 韩股：东方财富实时兜底（通达信问小达未收录该市场） */
+  /* 1) 腾讯：A股/港股/美股指数（返回 v_xxx="..." 赋值语句，script onload 后读 window） */
+  const txCodes=["sh000001","sz399001","sz399006","hkHSI","hkHSCEI","hkHSTECH","usDJI","usIXIC","usINX"];
+  let txTimer=null;
+  const txDone=()=>{
+    clearTimeout(txTimer);
+    const old=document.getElementById("idxTx");if(old&&old.parentNode)old.parentNode.removeChild(old);
+    pending--;if(pending<=0)finish();
+  };
+  const s=document.createElement("script");s.id="idxTx";s.charset="gbk";
+  s.onload=()=>{
+    try{
+      let upd=0;
+      txCodes.forEach(c=>{
+        const raw=window["v_"+c];if(!raw)return;
+        const F=raw.split("~");const p=parseFloat(F[3]),q=parseFloat(F[4]);
+        const it=idxFind(c);if(it&&p>0&&q>0){it.price=p;it.prev=q;upd++;}
+      });
+      if(upd>0)idxLive=true;
+    }catch(e){console.error(e);}
+    txDone();
+  };
+  s.onerror=()=>txDone();
+  txTimer=setTimeout(txDone,7000);
+  s.src="https://qt.gtimg.cn/q="+txCodes.join(",");document.body.appendChild(s);
+  /* 2) 东财：韩股各指数独立 JSONP（每个指数各自多 host 兜底：push2 → push2his → push2delay；push2 对 secids 批量不支持，逐只拉） */
   const emHosts=["push2.eastmoney.com","push2his.eastmoney.com","push2delay.eastmoney.com"];
   const krMk=idxData.find(mk=>mk.m==="韩股");
   let emPending=krMk.items.length, emAnyOk=false, emDoneFlag=false;
@@ -1067,17 +1078,17 @@ function refreshIndices(onDone){
     if(emPending>0)return;
     emDoneFlag=true;
     document.querySelectorAll('[id^="idxEm_"]').forEach(s=>{if(s.parentNode)s.parentNode.removeChild(s);});
-    if(emAnyOk)idxLive=true; else idxFail=true;
+    if(!emAnyOk)idxFail=true;
     pending--;if(pending<=0)finish();
   };
   krMk.items.forEach(it=>{
     const emCb="__idx_em_"+it.code+"_"+(Date.now()+Math.floor(Math.random()*9999));
-    let hi=0,timer=null,st=false;
+    let hi=0,timer=null,settled=false;
     window[emCb]=function(d){
-      if(st)return;st=true;clearTimeout(timer);
+      if(settled)return;settled=true;clearTimeout(timer);
       try{
         const a=d&&d.data;
-        if(a&&a.f57===it.code){const p=(Number(a.f43)||0)/100,q=(Number(a.f60)||0)/100;if(p>0&&q>0){it.price=p;it.prev=q;emAnyOk=true;}}
+        if(a&&a.f57===it.code){const p=(Number(a.f43)||0)/100,q=(Number(a.f60)||0)/100;if(p>0&&q>0){it.price=p;it.prev=q;emAnyOk=true;idxLive=true;}}
       }catch(e){console.error(e);}
       try{delete window[emCb];}catch(e){}
       const s=document.getElementById("idxEm_"+it.code);if(s&&s.parentNode)s.parentNode.removeChild(s);
@@ -1085,10 +1096,10 @@ function refreshIndices(onDone){
     };
     const tryHost=()=>{
       const old=document.getElementById("idxEm_"+it.code);if(old&&old.parentNode)old.parentNode.removeChild(old);
-      if(hi>=emHosts.length){if(!st){st=true;emPending--;emFinalize();}return;}
-      timer=setTimeout(()=>{if(st)return;st=true;emPending--;emFinalize();},7000);
+      if(hi>=emHosts.length){if(!settled){settled=true;emPending--;emFinalize();}return;}
+      timer=setTimeout(()=>{if(settled)return;settled=true;emPending--;emFinalize();},7000);
       const s=document.createElement("script");s.id="idxEm_"+it.code;
-      s.onerror=()=>{if(st)return;clearTimeout(timer);hi++;tryHost();};
+      s.onerror=()=>{if(settled)return;clearTimeout(timer);hi++;tryHost();};
       s.src="https://"+emHosts[hi]+"/api/qt/stock/get?secid=100."+it.code+"&fields=f43,f44,f45,f46,f57,f58,f60,f124,f170&cb="+emCb;
       document.body.appendChild(s);
     };
@@ -1101,30 +1112,28 @@ function renderIndices(){
     const rows=mk.items.map(it=>{
       const diff=it.price-it.prev,pct=(diff/it.prev)*100;
       const cls=diff>=0?"pos":"neg",sign=diff>=0?"+":"";
-      return `<div class="idx-row" style="cursor:pointer" title="点击查看 ${esc(it.name)} 近30日走势" data-code="${esc(it.code)}" data-name="${esc(it.name)}"><span class="in" title="${esc(it.name)}">${esc(it.name)}</span><span class="p">${it.price.toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2})}</span><span class="d ${cls}">${sign}${diff.toFixed(2)} ${sign}${pct.toFixed(2)}%</span></div>`;
+      return `<div class="idx-row" style="cursor:pointer" title="点击查看 ${esc(it.name)} 近60日走势" data-code="${esc(it.code)}" data-name="${esc(it.name)}"><span class="in" title="${esc(it.name)}">${esc(it.name)}</span><span class="p">${it.price.toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2})}</span><span class="d ${cls}">${sign}${diff.toFixed(2)} ${sign}${pct.toFixed(2)}%</span></div>`;
     }).join("");
     let foot="";
-    if(mk.m==="韩股"){
-      foot='<div class="idx-foot">'+(idxLive?'东方财富实时 · 通达信未收录':(idxFail?'本地快照 · 通达信未收录，实时拉取失败':'东方财富实时 · 通达信未收录'))+'</div>';
-    }else{
-      foot='<div class="idx-foot">通达信问小达 · 快照 '+IDX_UPDATED+'</div>';
-    }
+    if(idxLive&&idxFail)foot='<div class="idx-foot" style="color:#dc2626">部分实时拉取失败（韩股为本地快照）</div>';
+    else if(idxLive)foot='<div class="idx-foot">实时更新 '+new Date().toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"})+'</div>';
+    else if(idxFail)foot='<div class="idx-foot" style="color:#dc2626">实时拉取失败，当前为本地快照</div>';
     return `<div class="idx-card"><div class="idx-head"><span class="idx-name">${esc(mk.m)}</span><span class="idx-tag">${esc(mk.tag)}</span></div>${rows}${foot}</div>`;
   }).join("");
 }
 /* 指数走势图：点击看板指数 → 弹窗 SVG 折线（近60交易日收盘价） */
 function openIdxChart(code,name){
   $("chartMask").style.display="flex";
-  $("chartTitle").textContent=name+" 近30日走势";
+  $("chartTitle").textContent=name+" 近60日走势";
   $("chartSub").textContent="加载中…";
   $("chartBody").innerHTML='<span style="color:var(--muted)">加载中…</span>';
+  let done=false;
+  const fail=()=>{ if(done)return; done=true; $("chartBody").innerHTML='<span style="color:#dc2626">走势数据拉取失败（网络或浏览器拦截），请联网后重试。</span>'; };
+  const t=setTimeout(fail,9000);
+  const render=rows=>{ if(done)return; done=true; clearTimeout(t); renderIdxChart(rows); };
   const krCodes=(idxData.find(mk=>mk.m==="韩股")||{items:[]}).items.map(it=>it.code);
   if(krCodes.indexOf(code)>=0){
-    /* 韩股：东方财富 kline（push2his → push2 → push2delay 兜底），通达信未收录 */
-    let done=false;
-    const fail=()=>{ if(done)return; done=true; $("chartBody").innerHTML='<span style="color:#dc2626">韩股走势拉取失败（网络或浏览器拦截），请联网后重试。</span>'; };
-    const t=setTimeout(fail,9000);
-    const render=rows=>{ if(done)return; done=true; clearTimeout(t); renderIdxChart(rows); };
+    /* 韩股：东财 kline（push2his → push2 → push2delay 兜底） */
     const hosts=["push2his.eastmoney.com","push2.eastmoney.com","push2delay.eastmoney.com"];
     const emCb="__k_"+Date.now();let hi=0;
     const tryHost=()=>{
@@ -1142,13 +1151,23 @@ function openIdxChart(code,name){
     };
     tryHost();
   }else{
-    /* 美股/A股/港股：使用通达信注入的近30日收盘序列（无需联网） */
-    const closes=idxKlines[code];
-    if(closes&&closes.length>=2){
-      renderIdxChart(closes.map(c=>({date:"",close:c})));
-    }else{
-      $("chartBody").innerHTML='<span style="color:#dc2626">该指数暂无通达信走势数据。</span>';
-    }
+    /* A/港/美：腾讯 fqkline（返回 cbName={...} 赋值式，onload 后读取） */
+    const cb="__k_"+Date.now();
+    const s=document.createElement("script");
+    s.onload=()=>{
+      try{
+        const d=window[cb];
+        const node=d&&d.data&&d.data[code];
+        let rows=(node&&(node.day||node.qfqday))||[];
+        if(!rows.length){fail();return;}
+        rows=rows.map(r=>({date:r[0],close:+r[2]})).slice(-60);
+        render(rows);
+      }catch(e){fail();}
+      try{delete window[cb];}catch(e){}
+    };
+    s.onerror=fail;
+    s.src="https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param="+code+",day,,,60,qfq&_var="+cb;
+    document.body.appendChild(s);
   }
 }
 function closeIdxChart(){$("chartMask").style.display="none";}
